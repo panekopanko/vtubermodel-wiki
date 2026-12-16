@@ -57,3 +57,11 @@ Spotted something wrong or out of date? Open an issue or a pull request.
 
 The previous version of the site served `/live2d/perfectsync`; Hugo serves `/live2d/perfectsync/`. nginx's
 `try_files $uri $uri/` redirects the old form. Renamed pages keep their old address with `aliases` in their front matter.
+
+## License
+
+- **Code** (layouts, shortcodes, scripts, styles, config): [MIT](LICENSE)
+- **Written content** (`content/`, `data/`): [CC BY-SA 4.0](LICENSE-CONTENT). Reuse and adapt it, credit "vtubermodel.wiki by panekopanko" with a link, and share changes under the same license.
+- **Artwork** (`assets/img/`, `static/live2dgifs/`, logos and icons): all rights reserved.
+
+See [LICENSE](LICENSE) for details. The Blowfish theme has its own MIT license.

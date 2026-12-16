@@ -1,0 +1,42 @@
+vtubermodel.wiki is licensed in three parts:
+
+1. Code: MIT License (below)
+   Layouts, shortcodes, scripts, styles and configuration:
+   layouts/, assets/js/, assets/css/, config/, Dockerfile, docker-compose.yml, nginx.conf
+
+2. Written content: Creative Commons Attribution-ShareAlike 4.0 International
+   Wiki pages and their data: content/ and data/
+   Full text in LICENSE-CONTENT, or https://creativecommons.org/licenses/by-sa/4.0/
+   Attribution: "vtubermodel.wiki by panekopanko" with a link to https://vtubermodel.wiki/
+
+3. Artwork: all rights reserved
+   Illustrations, logos, icons and model animations:
+   assets/img/, static/live2dgifs/, static/*.png, static/favicon.ico
+   These may not be reused without permission.
+
+The Blowfish theme in themes/blowfish is a separate project under its own MIT license.
+Linked third-party tools, videos and guides belong to their creators.
+
+-------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 panekopanko
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
