@@ -1,0 +1,281 @@
+{
+ "columns": [
+  {
+   "label": "Hardware",
+   "nodes": [
+    {
+     "id": "iphone",
+     "label": "iPhone",
+     "sub": "Face tracking",
+     "path": "/live2d/vbridger/",
+     "color": "#ff9fd0"
+    },
+    {
+     "id": "webcam",
+     "label": "Webcam",
+     "sub": "Face tracking",
+     "path": "/live2d/face-tracking-comparison/",
+     "color": "#ff9fd0"
+    },
+    {
+     "id": "leapmotion",
+     "label": "Leap Motion",
+     "sub": "Hand tracking",
+     "path": "/tracking/leap-motion/",
+     "color": "#ff9fd0"
+    },
+    {
+     "id": "slimevr",
+     "label": "SlimeVR",
+     "sub": "Full body tracking",
+     "path": "/bodytracking/slimevr/",
+     "color": "#ff9fd0"
+    }
+   ]
+  },
+  {
+   "label": "Tracking",
+   "nodes": [
+    {
+     "id": "arkit",
+     "label": "ARKit",
+     "sub": "52 blendshapes",
+     "path": "/live2d/arkit/",
+     "color": "#d480ff"
+    },
+    {
+     "id": "mediapipe",
+     "label": "MediaPipe",
+     "sub": "Webcam face",
+     "path": "/live2d/face-tracking-comparison/",
+     "color": "#d480ff"
+    },
+    {
+     "id": "nvidiaar",
+     "label": "NVIDIA AR",
+     "sub": "RTX webcam",
+     "path": "/live2d/face-tracking-comparison/",
+     "color": "#d480ff"
+    },
+    {
+     "id": "xranimator",
+     "label": "XR Animator",
+     "sub": "Body via VMC",
+     "path": "/bodytracking/xranimator/",
+     "color": "#d480ff"
+    }
+   ]
+  },
+  {
+   "label": "Middleware",
+   "nodes": [
+    {
+     "id": "vbridger",
+     "label": "VBridger",
+     "sub": "ARKit → VTS bridge",
+     "path": "/live2d/vbridger/",
+     "color": "#ff6eb4"
+    },
+    {
+     "id": "vitamins",
+     "label": "Vitamins",
+     "sub": "JS scripting plugin",
+     "path": "/live2d/vitamins/",
+     "color": "#ff6eb4"
+    },
+    {
+     "id": "vrcft",
+     "label": "VRCFT",
+     "sub": "Unified expressions",
+     "path": "/live2d/vrcft-unified-expressions/",
+     "color": "#ff6eb4"
+    }
+   ]
+  },
+  {
+   "label": "VTubing App",
+   "nodes": [
+    {
+     "id": "vts",
+     "label": "VTube Studio",
+     "sub": "Live2D / tracking hub",
+     "path": "/live2d/vbridger/",
+     "color": "#7ec8ff"
+    },
+    {
+     "id": "nizima",
+     "label": "NizimaLIVE",
+     "sub": "Official Live2D app",
+     "path": "/live2d/nizimalive/",
+     "color": "#7ec8ff"
+    },
+    {
+     "id": "warudo",
+     "label": "Warudo",
+     "sub": "3D scene & blueprints",
+     "path": "/warudo/",
+     "color": "#7ec8ff"
+    },
+    {
+     "id": "vrchat",
+     "label": "VRChat",
+     "sub": "Social VR platform",
+     "path": "/vrchat-model/",
+     "color": "#7ec8ff"
+    }
+   ]
+  },
+  {
+   "label": "Capture",
+   "nodes": [
+    {
+     "id": "spout2",
+     "label": "Spout2",
+     "sub": "GPU texture share",
+     "path": "/streaming/obs-settings/",
+     "color": "#98ffb3"
+    },
+    {
+     "id": "vcam",
+     "label": "Virtual Camera",
+     "sub": "V-cam output",
+     "path": "/streaming/obs-settings/",
+     "color": "#98ffb3"
+    },
+    {
+     "id": "gamecap",
+     "label": "Game Capture",
+     "sub": "Window / display",
+     "path": "/streaming/obs-settings/",
+     "color": "#98ffb3"
+    }
+   ]
+  },
+  {
+   "label": "Output",
+   "nodes": [
+    {
+     "id": "obs",
+     "label": "OBS",
+     "sub": "Stream & record",
+     "path": "/streaming/obs-settings/",
+     "color": "#ffd166"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "iphone",
+   "to": "arkit"
+  },
+  {
+   "from": "webcam",
+   "to": "mediapipe"
+  },
+  {
+   "from": "webcam",
+   "to": "nvidiaar"
+  },
+  {
+   "from": "arkit",
+   "to": "vbridger"
+  },
+  {
+   "from": "arkit",
+   "to": "vrcft"
+  },
+  {
+   "from": "arkit",
+   "to": "nizima"
+  },
+  {
+   "from": "mediapipe",
+   "to": "vts"
+  },
+  {
+   "from": "mediapipe",
+   "to": "vbridger"
+  },
+  {
+   "from": "mediapipe",
+   "to": "warudo"
+  },
+  {
+   "from": "nvidiaar",
+   "to": "vts"
+  },
+  {
+   "from": "vbridger",
+   "to": "vts"
+  },
+  {
+   "from": "vitamins",
+   "to": "vts"
+  },
+  {
+   "from": "vrcft",
+   "to": "vrchat"
+  },
+  {
+   "from": "leapmotion",
+   "to": "warudo"
+  },
+  {
+   "from": "leapmotion",
+   "to": "vrchat"
+  },
+  {
+   "from": "slimevr",
+   "to": "warudo"
+  },
+  {
+   "from": "slimevr",
+   "to": "vrchat"
+  },
+  {
+   "from": "webcam",
+   "to": "xranimator"
+  },
+  {
+   "from": "xranimator",
+   "to": "warudo"
+  },
+  {
+   "from": "xranimator",
+   "to": "vrchat"
+  },
+  {
+   "from": "vts",
+   "to": "spout2"
+  },
+  {
+   "from": "vts",
+   "to": "vcam"
+  },
+  {
+   "from": "nizima",
+   "to": "spout2"
+  },
+  {
+   "from": "warudo",
+   "to": "spout2"
+  },
+  {
+   "from": "vrchat",
+   "to": "gamecap"
+  },
+  {
+   "from": "spout2",
+   "to": "obs"
+  },
+  {
+   "from": "vcam",
+   "to": "obs"
+  },
+  {
+   "from": "gamecap",
+   "to": "obs"
+  }
+ ]
+}

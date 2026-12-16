@@ -1,0 +1,19 @@
+{{- $cur := .RelPermalink -}}
+<nav class="wiki-nav" aria-label="Wiki sections">
+  {{- range hugo.Data.nav }}
+    {{- if eq .type "link" }}
+      <a class="wiki-nav__top{{ if eq .path $cur }} is-active{{ end }}" href="{{ .path }}"{{ if eq .path $cur }} aria-current="page"{{ end }}>{{ .label }}</a>
+    {{- else }}
+      {{- $open := false -}}
+      {{- range .items }}{{ if eq .path $cur }}{{ $open = true }}{{ end }}{{ end }}
+      <details class="wiki-nav__group"{{ if $open }} open{{ end }}>
+        <summary>{{ .label }}</summary>
+        <ul>
+          {{- range .items }}
+          <li><a href="{{ .path }}"{{ if eq .path $cur }} class="is-active" aria-current="page"{{ end }}>{{ .label }}</a></li>
+          {{- end }}
+        </ul>
+      </details>
+    {{- end }}
+  {{- end }}
+</nav>

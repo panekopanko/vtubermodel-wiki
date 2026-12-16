@@ -1,0 +1,13 @@
+{{- $src := .Get "data" | default "checklist" -}}
+{{- $key := .Get "key" | default "vtw-before-you-buy-2" -}}
+{{- $items := index hugo.Data $src -}}
+<div class="wiki-checklist not-prose" data-checklist="{{ $key }}">
+  <div class="wiki-checklist__bar"><span class="wiki-checklist__fill"></span></div>
+  <p class="wiki-checklist__count"><span data-done>0</span> / {{ len $items }} done · <button type="button" data-reset>Reset</button></p>
+  {{- $last := "" -}}
+  {{- range $items }}
+    {{- if ne .group $last }}{{ if $last }}</ul>{{ end }}<h3>{{ .group }}</h3><ul>{{ $last = .group }}{{ end }}
+    <li><label><input type="checkbox" value="{{ .id }}"> <span>{{ .text | markdownify }}{{ with .link }} <a href="{{ .path }}">{{ .label }}</a>{{ end }}</span></label></li>
+  {{- end }}
+  </ul>
+</div>

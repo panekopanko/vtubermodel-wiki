@@ -1,0 +1,6 @@
+{{- $v := dict "video" (.Get "id") "title" (.Get "title") "author" (.Get "author") "authorUrl" (.Get "authorUrl") -}}
+{{- with .Get "note" }}{{ $v = merge $v (dict "note" .) }}{{ end -}}
+{{- with .Get "list" }}{{ $v = merge $v (dict "list" .) }}{{ end -}}
+<div class="wiki-videos wiki-videos--inline not-prose">
+  <div class="wiki-videos__grid">{{ partial "wiki/video-card.html" $v }}</div>
+</div>

@@ -1,0 +1,54 @@
+colorScheme = "cyberspace"
+defaultAppearance = "dark"
+autoSwitchAppearance = false
+
+enableSearch = true
+enableCodeCopy = true
+
+disableImageOptimization = true
+disableImageOptimizationMD = true
+
+defaultSocialImage = "img/og-banner.jpg"
+
+[header]
+  layout = "fixed-fill-blur"
+
+[footer]
+  showMenu = true
+  showCopyright = true
+  showThemeAttribution = false
+  showAppearanceSwitcher = true
+  showScrollToTop = true
+
+[homepage]
+  layout = "custom"
+  showRecent = false
+
+[article]
+  showDate = false
+  showAuthor = false
+  showReadingTime = false
+  showWordCount = false
+  showHero = false
+  showBreadcrumbs = true
+  showPagination = false
+  showTableOfContents = true
+  showTaxonomies = false
+  showHeadingAnchors = true
+  showRelatedContent = false
+
+[list]
+  showHero = false
+  showBreadcrumbs = true
+  showSummary = true
+  showCards = false
+  cardView = false
+  orderByWeight = true
+  groupByYear = false
+  showTableOfContents = true
+
+[seo]
+  metaDescriptionOrder = ["description", "summary", "site"]
+
+[sitemap]
+  excludedKinds = ["taxonomy", "term"]

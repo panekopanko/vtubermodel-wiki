@@ -1,0 +1,470 @@
+{
+ "quick": [
+  {
+   "title": "I want to commission a model",
+   "description": "Find the right artist, avoid scams, and order safely.",
+   "path": "/buying/before-you-buy/",
+   "color": "#ff6eb4"
+  },
+  {
+   "title": "I want to learn to rig",
+   "description": "PSD prep through Live2D parameters and PerfectSync.",
+   "path": "/live2d/art-separation/",
+   "color": "#b44fff"
+  },
+  {
+   "title": "I want to build a 3D model",
+   "description": "VRM format, Blender workflow, spring bones.",
+   "path": "/3d-modelling/vrm/",
+   "color": "#d480ff"
+  },
+  {
+   "title": "I just want to stream",
+   "description": "Get any 2D or 3D model into OBS with Spout2, plus alerts and bots.",
+   "path": "/streaming/obs-settings/",
+   "color": "#ff9fd0"
+  }
+ ],
+ "sections": [
+  {
+   "id": "resources",
+   "label": "Resources",
+   "path": "/resources/",
+   "color": "#d480ff",
+   "description": "Every tool, app and community link in the wiki, filterable by tag.",
+   "items": [
+    {
+     "label": "Resources",
+     "path": "/resources/"
+    }
+   ]
+  },
+  {
+   "id": "getting-started",
+   "label": "Getting Started",
+   "path": "/start-here/",
+   "color": "#ff6eb4",
+   "description": "New to VTubing? Pick your path and get oriented fast.",
+   "items": [
+    {
+     "label": "Start Here",
+     "path": "/start-here/"
+    },
+    {
+     "label": "FAQ",
+     "path": "/tldr/"
+    }
+   ]
+  },
+  {
+   "id": "concept",
+   "label": "Concept & Design",
+   "path": "/concept/",
+   "color": "#ff9fd0",
+   "description": "Design a character that translates well to a model. Reference sheet prep.",
+   "items": [
+    {
+     "label": "Making a Good Concept",
+     "path": "/concept/"
+    },
+    {
+     "label": "Reference Sheets",
+     "path": "/buying/reference-sheet/"
+    }
+   ]
+  },
+  {
+   "id": "pngtuber",
+   "label": "PNGtuber",
+   "path": "/pngtuber/",
+   "color": "#ff6eb4",
+   "description": "veadotube, PNGtuber Remix and Fuji Reactive for PNGtubing and Discord collab overlays.",
+   "items": [
+    {
+     "label": "Overview",
+     "path": "/pngtuber/"
+    },
+    {
+     "label": "PNGtuber Remix",
+     "path": "/pngtuber/remix/",
+     "description": "Setup guide for PNGtuber Remix, bounce physics, OBS game capture, state keybinds"
+    },
+    {
+     "label": "Fuji Reactive",
+     "path": "/pngtuber/fuji-reactive/",
+     "description": "Discord VC overlay: shows who's talking during collabs with their PNG model"
+    }
+   ]
+  },
+  {
+   "id": "vtuber",
+   "label": "Model Types",
+   "path": "/vtuber/",
+   "color": "#d480ff",
+   "description": "2D, 3D, chibi and PNGtuber: how each works and what it costs.",
+   "items": [
+    {
+     "label": "Overview",
+     "path": "/vtuber/"
+    },
+    {
+     "label": "2D / Live2D",
+     "path": "/vtuber/2d/"
+    },
+    {
+     "label": "3D",
+     "path": "/vtuber/3d/"
+    },
+    {
+     "label": "Chibi",
+     "path": "/vtuber/chibi/"
+    },
+    {
+     "label": "Customizable Models",
+     "path": "/vtuber/customizable-models/"
+    }
+   ]
+  },
+  {
+   "id": "buying",
+   "label": "Commissioning",
+   "path": "/buying/",
+   "color": "#b44fff",
+   "description": "How to buy art, rigs, and 3D models safely. Scam red flags, vetting artists.",
+   "items": [
+    {
+     "label": "Overview",
+     "path": "/buying/"
+    },
+    {
+     "label": "Before You Buy",
+     "path": "/buying/before-you-buy/"
+    },
+    {
+     "label": "How Not to Get Scammed",
+     "path": "/buying/scams/"
+    },
+    {
+     "label": "Good vs Bad Artists",
+     "path": "/buying/good-vs-bad-artists/"
+    },
+    {
+     "label": "Working with Studios",
+     "path": "/buying/working-with-studios/"
+    },
+    {
+     "label": "Buying Art",
+     "path": "/buying/art/"
+    },
+    {
+     "label": "Buying a Rig",
+     "path": "/buying/rigging/"
+    },
+    {
+     "label": "Buying a 3D Model",
+     "path": "/buying/3d-model/"
+    },
+    {
+     "label": "Checking the Model",
+     "path": "/buying/checking-the-model/"
+    },
+    {
+     "label": "Hardware",
+     "path": "/buying/hardware/"
+    }
+   ]
+  },
+  {
+   "id": "art-prep",
+   "label": "Art Preparation",
+   "path": "/live2d/art-separation/",
+   "color": "#ff6eb4",
+   "description": "PSD layer separation, PerfectSync prep, underfill, and Photoshop scripts.",
+   "items": [
+    {
+     "label": "Art Separation Basics",
+     "path": "/live2d/art-separation/"
+    },
+    {
+     "label": "Separation for PerfectSync",
+     "path": "/live2d/vbridger-art-separation/"
+    },
+    {
+     "label": "Back-face Fill (Underfill)",
+     "path": "/live2d/backface-fill/"
+    },
+    {
+     "label": "Photoshop Scripts",
+     "path": "/live2d/photoshop-scripts/"
+    },
+    {
+     "label": "live2d-utils Scripts",
+     "path": "/live2d/live2d-utils/"
+    }
+   ]
+  },
+  {
+   "id": "live2d",
+   "label": "Live2D Rigging",
+   "path": "/live2d/",
+   "color": "#ff9fd0",
+   "description": "Parameters, physics, ARKit blendshapes, PerfectSync, VBridger scripting.",
+   "items": [
+    {
+     "label": "Overview",
+     "path": "/live2d/"
+    },
+    {
+     "label": "Universal Parameters",
+     "path": "/live2d/universal-parameters/"
+    },
+    {
+     "label": "Face Parameters",
+     "path": "/live2d/face-parameters/"
+    },
+    {
+     "label": "Head & Body Parameters",
+     "path": "/live2d/head-body-parameters/"
+    },
+    {
+     "label": "ARKit 52 Blendshapes",
+     "path": "/live2d/arkit/"
+    },
+    {
+     "label": "PerfectSync",
+     "path": "/live2d/perfectsync/"
+    },
+    {
+     "label": "VBridger Scripting & Editor",
+     "path": "/live2d/vbridger-scripting/"
+    },
+    {
+     "label": "Emotion Triggers",
+     "path": "/live2d/vbridger-cat-ears/",
+     "description": "Auto-trigger expressions from your real face using approx() and if() formulas"
+    },
+    {
+     "label": "Vitamins",
+     "path": "/live2d/vitamins/",
+     "description": "Free VTube Studio plugin for JavaScript parameter scripting, alternative to VBridger Editor"
+    },
+    {
+     "label": "NizimaLIVE",
+     "path": "/live2d/nizimalive/",
+     "description": "Official Live2D tracking app: standalone alternative to VTube Studio + VBridger"
+    },
+    {
+     "label": "Resources & Study Files",
+     "path": "/live2d/resources/"
+    }
+   ]
+  },
+  {
+   "id": "tracking",
+   "label": "Face & Body Tracking",
+   "path": "/tracking/",
+   "color": "#d480ff",
+   "description": "Webcam, ARKit, VBridger, VRCFT, SlimeVR, XRAnimator, MMD motion.",
+   "items": [
+    {
+     "label": "Overview",
+     "path": "/tracking/"
+    },
+    {
+     "label": "Tracking Comparison",
+     "path": "/live2d/face-tracking-comparison/"
+    },
+    {
+     "label": "VBridger",
+     "path": "/live2d/vbridger/"
+    },
+    {
+     "label": "VRCFT Unified Expressions",
+     "path": "/live2d/vrcft-unified-expressions/"
+    },
+    {
+     "label": "Tuning Face Tracking",
+     "path": "/tracking/tuning/"
+    },
+    {
+     "label": "Hardware Minimums",
+     "path": "/tracking/hardware-minimums/"
+    },
+    {
+     "label": "Eye Tracking",
+     "path": "/tracking/eye-tracking/",
+     "description": "Tobii, EyeTrackVR and headset eye tracking for 3D avatars"
+    },
+    {
+     "label": "Leap Motion / Hand Tracking",
+     "path": "/tracking/leap-motion/",
+     "description": "IR hand tracking for fully articulated fingers on 3D avatars"
+    },
+    {
+     "label": "SlimeVR",
+     "path": "/bodytracking/slimevr/"
+    },
+    {
+     "label": "XR Animator",
+     "path": "/bodytracking/xranimator/"
+    },
+    {
+     "label": "MMD Motion Data",
+     "path": "/bodytracking/mmd-motion/"
+    }
+   ]
+  },
+  {
+   "id": "3d-modelling",
+   "label": "3D Modelling",
+   "path": "/3d-modelling/",
+   "color": "#b44fff",
+   "description": "VRM format, Blender workflow, spring bones, MagicaCloth 2, platform comparison.",
+   "items": [
+    {
+     "label": "Overview",
+     "path": "/3d-modelling/"
+    },
+    {
+     "label": "Preparing Art for 3D",
+     "path": "/3d-modelling/art-prep-3d/",
+     "description": "Angles, clothing physics, design rules, and how to brief an artist clearly"
+    },
+    {
+     "label": "VRM File Format",
+     "path": "/3d-modelling/vrm/"
+    },
+    {
+     "label": "VRM in Blender",
+     "path": "/3d-modelling/vrm-blender/"
+    },
+    {
+     "label": "Spring Bones",
+     "path": "/3d-modelling/springbones/"
+    },
+    {
+     "label": "Spring Bones vs MagicaCloth 2",
+     "path": "/3d-modelling/springbones-vs-magicacloth2/"
+    },
+    {
+     "label": "VRM: Warudo vs VRChat vs MMD",
+     "path": "/3d-modelling/vrm-platforms/"
+    }
+   ]
+  },
+  {
+   "id": "streaming",
+   "label": "Streaming",
+   "path": "/streaming/",
+   "color": "#ff6eb4",
+   "description": "OBS, overlays, automation, chatbots, multistreaming, and hardware for VTuber streams.",
+   "items": [
+    {
+     "label": "Overview",
+     "path": "/streaming/"
+    },
+    {
+     "label": "OBS Settings & Spout2",
+     "path": "/streaming/obs-settings/",
+     "description": "Encoder settings, Spout2 for Warudo output, and mic sync offset"
+    },
+    {
+     "label": "Multistreaming",
+     "path": "/streaming/multistreaming/",
+     "description": "Broadcast to Twitch, YouTube, Kick, and more simultaneously from one stream"
+    },
+    {
+     "label": "Streamer.bot",
+     "path": "/streaming/streamerbot/",
+     "description": "Event-driven automation with C# scripting, WebSocket integrations, and Warudo support"
+    },
+    {
+     "label": "Chatbots",
+     "path": "/streaming/chatbots/",
+     "description": "Nightbot, SE bot, Fossabot and Moobot compared"
+    },
+    {
+     "label": "SAMMI",
+     "path": "/streaming/sammi/",
+     "description": "Visual stream automation: trigger avatar effects from channel points, subs, and chat"
+    },
+    {
+     "label": "Speaker.bot",
+     "path": "/streaming/speakerbot/",
+     "description": "TTS queue manager with Azure/ElevenLabs voices, integrates with Streamer.bot"
+    },
+    {
+     "label": "swolekat's Tools",
+     "path": "/streaming/swolekat/",
+     "description": "Free SE widgets, SAMMI extensions, VTuber utilities, and OBS helpers from swolekat"
+    },
+    {
+     "label": "StreamElements",
+     "path": "/streaming/streamelements/",
+     "description": "Cloud overlays, alerts, tips, loyalty points and a chatbot in one"
+    },
+    {
+     "label": "Horaiken Lab Filters",
+     "path": "/streaming/horaiken-lab/",
+     "description": "OBS filter packs, V+FX tool, Marshmallow Reader, VTS Keybind Connector"
+    },
+    {
+     "label": "Stream Deck",
+     "path": "/streaming/streamdeck/",
+     "description": "Elgato Stream Deck setup: expressions, scene switches, prop toggles"
+    },
+    {
+     "label": "VTuber Nook",
+     "path": "/resources/vtuber-nook/",
+     "description": "Free curated directory of overlays, alerts, BGM, emotes, models, and tools"
+    }
+   ]
+  },
+  {
+   "id": "warudo",
+   "label": "Warudo",
+   "path": "/warudo/",
+   "color": "#ff9fd0",
+   "description": "Scene setup, expressions, props, blueprints, scripting, and ready-to-use scripts.",
+   "items": [
+    {
+     "label": "Overview",
+     "path": "/warudo/"
+    },
+    {
+     "label": "Getting Started",
+     "path": "/warudo/getting-started/"
+    },
+    {
+     "label": "Scene Setup",
+     "path": "/warudo/scenes/"
+    },
+    {
+     "label": "Tracking",
+     "path": "/warudo/tracking/"
+    },
+    {
+     "label": "Expressions & Toggles",
+     "path": "/warudo/expressions-toggles/"
+    },
+    {
+     "label": "Props & Assets",
+     "path": "/warudo/props/"
+    },
+    {
+     "label": "Streaming & Output",
+     "path": "/warudo/streaming/"
+    },
+    {
+     "label": "Scripting 101",
+     "path": "/warudo/scripting/"
+    },
+    {
+     "label": "Blueprints to Steal",
+     "path": "/warudo/blueprints/",
+     "description": "Ready-to-use blueprint recipes: prop toggles, camera cuts, idle animations, alerts"
+    }
+   ]
+  }
+ ]
+}

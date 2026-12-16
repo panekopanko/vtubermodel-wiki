@@ -1,0 +1,441 @@
+{
+ "buying": [
+  {
+   "label": "Tools",
+   "items": [
+    {
+     "label": "Cost Estimator",
+     "path": "/buying/cost-estimator/",
+     "description": "Pick a model, extras, hardware and software for a rough total"
+    },
+    {
+     "label": "Scope Document",
+     "path": "/buying/scope-document/",
+     "description": "Fill out your commission details and save a PDF to send to your artist"
+    }
+   ]
+  },
+  {
+   "label": "Before you spend anything",
+   "description": "Read these first. The difference between a good and bad commission is almost entirely in preparation.",
+   "items": [
+    {
+     "label": "Before You Buy",
+     "path": "/buying/before-you-buy/",
+     "description": "What to have ready, how to think about the process, setting expectations"
+    },
+    {
+     "label": "How Not to Get Scammed",
+     "path": "/buying/scams/",
+     "description": "Red flags, payment rules, what to do if things go wrong"
+    },
+    {
+     "label": "Good vs Bad Artists",
+     "path": "/buying/good-vs-bad-artists/",
+     "description": "Portfolio tells, communication tells, what separates a professional"
+    },
+    {
+     "label": "Working with Studios",
+     "path": "/buying/working-with-studios/",
+     "description": "How studios differ from solo artists on timelines, contact and revisions"
+    }
+   ]
+  },
+  {
+   "label": "What to commission",
+   "description": "What's included, what to look for and what to pay, per commission type.",
+   "items": [
+    {
+     "label": "Buying Art",
+     "path": "/buying/art/",
+     "description": "Reference sheets, character sheets, and model-ready PSD files"
+    },
+    {
+     "label": "Buying a Rig",
+     "path": "/buying/rigging/",
+     "description": "Live2D rigging: portfolios, questions, pricing, delivery"
+    },
+    {
+     "label": "Buying a 3D Model",
+     "path": "/buying/3d-model/",
+     "description": "What to check in a 3D commission: topology, blendshapes, physics, shading"
+    },
+    {
+     "label": "Checking the Model",
+     "path": "/buying/checking-the-model/",
+     "description": "What to test at delivery: talking, mouth shapes, angles, neck, elbows and clipping"
+    }
+   ]
+  },
+  {
+   "label": "Art & design prep",
+   "items": [
+    {
+     "label": "Reference Sheets",
+     "path": "/buying/reference-sheet/",
+     "description": "What goes in a reference sheet and how to brief an artist"
+    }
+   ]
+  },
+  {
+   "label": "Hardware",
+   "items": [
+    {
+     "label": "Hardware Guide",
+     "path": "/buying/hardware/",
+     "description": "Webcam recommendations, iPhone model guide, body trackers, PC specs"
+    }
+   ]
+  }
+ ],
+ "live2d": [
+  {
+   "label": "Parameters",
+   "description": "What parameters a Live2D rig has and what they control.",
+   "items": [
+    {
+     "label": "Universal Parameters",
+     "path": "/live2d/universal-parameters/",
+     "description": "Standard parameter names, IDs and ranges"
+    },
+    {
+     "label": "Face Parameters",
+     "path": "/live2d/face-parameters/",
+     "description": "Eyes, brows, mouth and cheeks"
+    },
+    {
+     "label": "Head & Body Parameters",
+     "path": "/live2d/head-body-parameters/",
+     "description": "Head rotation, body sway, breathing, arm and hand poses"
+    },
+    {
+     "label": "ARKit 52 Blendshapes",
+     "path": "/live2d/arkit/",
+     "description": "All 52 ARKit shapes and what they do"
+    }
+   ]
+  },
+  {
+   "label": "Tracking apps",
+   "description": "Software that sends face tracking data to your Live2D model.",
+   "items": [
+    {
+     "label": "Face Tracking Comparison",
+     "path": "/live2d/face-tracking-comparison/",
+     "description": "Webcam vs iPhone vs Android vs NizimaLIVE"
+    },
+    {
+     "label": "VTube Studio",
+     "path": "/live2d/vtubestudio/",
+     "description": "Twitch integration, TITS throws, Collab DLC, and the plugin API"
+    },
+    {
+     "label": "VBridger",
+     "path": "/live2d/vbridger/",
+     "description": "iPhone ARKit to VTube Studio: setup, calibration, curves"
+    },
+    {
+     "label": "NizimaLIVE",
+     "path": "/live2d/nizimalive/",
+     "description": "Official Live2D tracking app: standalone alternative to VTube Studio + VBridger"
+    },
+    {
+     "label": "Vitamins",
+     "path": "/live2d/vitamins/",
+     "description": "Free VTube Studio plugin for JavaScript parameter scripting"
+    },
+    {
+     "label": "VRCFT Unified Expressions",
+     "path": "/live2d/vrcft-unified-expressions/",
+     "description": "Cross-platform expression standard for VRChat and eye tracking"
+    }
+   ]
+  },
+  {
+   "label": "Advanced rigging",
+   "description": "Physics, PerfectSync, scripting, and expression automation.",
+   "items": [
+    {
+     "label": "Physics & Secondary Motion",
+     "path": "/live2d/physics/",
+     "description": "Hair, bust, clothing and arm physics settings"
+    },
+    {
+     "label": "PerfectSync",
+     "path": "/live2d/perfectsync/",
+     "description": "Rigging all 52 ARKit blendshapes in Live2D"
+    },
+    {
+     "label": "VBridger Scripting & Editor",
+     "path": "/live2d/vbridger-scripting/",
+     "description": "Custom parameter formulas with examples"
+    },
+    {
+     "label": "Emotion Triggers",
+     "path": "/live2d/vbridger-cat-ears/",
+     "description": "Auto-trigger expressions from your real face using approx() and if() formulas"
+    }
+   ]
+  },
+  {
+   "label": "Resources",
+   "items": [
+    {
+     "label": "Resources & Tools",
+     "path": "/live2d/resources/",
+     "description": "Reference links, masking tips, blendshape depth, community"
+    }
+   ]
+  }
+ ],
+ "streaming": [
+  {
+   "label": "OBS & output",
+   "items": [
+    {
+     "label": "OBS Settings & Spout2",
+     "path": "/streaming/obs-settings/",
+     "description": "Spout2 capture for any 2D or 3D app, encoder settings and mic sync"
+    },
+    {
+     "label": "Multistreaming",
+     "path": "/streaming/multistreaming/",
+     "description": "Aitum Multistream: every platform at once, straight from OBS"
+    }
+   ]
+  },
+  {
+   "label": "Bots & automation",
+   "description": "Runs on your own PC: commands, alerts, TTS and avatar triggers.",
+   "items": [
+    {
+     "label": "Streamer.bot",
+     "path": "/streaming/streamerbot/",
+     "description": "Recommended. Commands, alerts and automation for Twitch, YouTube and Kick"
+    },
+    {
+     "label": "Chatbots",
+     "path": "/streaming/chatbots/",
+     "description": "Commands, timers and moderation, and when a cloud bot still helps"
+    },
+    {
+     "label": "SAMMI",
+     "path": "/streaming/sammi/",
+     "description": "Visual alternative to Streamer.bot"
+    },
+    {
+     "label": "Speaker.bot",
+     "path": "/streaming/speakerbot/",
+     "description": "Local text-to-speech for chat"
+    },
+    {
+     "label": "swolekat's Tools",
+     "path": "/streaming/swolekat/",
+     "description": "Open-source widgets and Chaterator"
+    },
+    {
+     "label": "StreamElements",
+     "path": "/streaming/streamelements/",
+     "description": "Cloud overlays, tipping and bot"
+    }
+   ]
+  },
+  {
+   "label": "Overlays & effects",
+   "description": "Tools and filter packs that add visual effects and reactive elements to your stream.",
+   "items": [
+    {
+     "label": "Horaiken Lab Filters",
+     "path": "/streaming/horaiken-lab/",
+     "description": "OBS filter packs, V+FX tool, Marshmallow Reader, VTS Keybind Connector"
+    },
+    {
+     "label": "Fuji Reactive",
+     "path": "/pngtuber/fuji-reactive/",
+     "description": "Discord-integrated PNG overlay: shows who's talking in your VC on stream"
+    }
+   ]
+  },
+  {
+   "label": "Hardware",
+   "items": [
+    {
+     "label": "Stream Deck",
+     "path": "/streaming/streamdeck/",
+     "description": "Elgato Stream Deck setup: expressions, scene switches, prop toggles"
+    }
+   ]
+  },
+  {
+   "label": "Resources",
+   "items": [
+    {
+     "label": "VTuber Nook",
+     "path": "/resources/vtuber-nook/",
+     "description": "Free curated directory of overlays, alerts, BGM, emotes, models, and tools"
+    }
+   ]
+  }
+ ],
+ "warudo": [
+  {
+   "label": "Start here",
+   "items": [
+    {
+     "label": "Getting Started",
+     "path": "/warudo/getting-started/",
+     "description": "Install, load your model, set up tracking, first stream"
+    }
+   ]
+  },
+  {
+   "label": "Scene",
+   "description": "Build your streaming environment: cameras, environments, props, and output.",
+   "items": [
+    {
+     "label": "Scene Setup",
+     "path": "/warudo/scenes/",
+     "description": "Environments, lighting, cameras, anchors, and scene switching"
+    },
+    {
+     "label": "Props & Assets",
+     "path": "/warudo/props/",
+     "description": "Adding props, attaching to bones, screen captures, particles, Unity pipeline"
+    },
+    {
+     "label": "Streaming & Output",
+     "path": "/warudo/streaming/",
+     "description": "Spout2, OBS, NDI, recording, and performance tips"
+    }
+   ]
+  },
+  {
+   "label": "Tracking",
+   "items": [
+    {
+     "label": "Tracking in Warudo",
+     "path": "/warudo/tracking/",
+     "description": "iFacialMocap, MediaPipe, VMC, body tracking, and calibration"
+    }
+   ]
+  },
+  {
+   "label": "Expressions",
+   "items": [
+    {
+     "label": "Expressions & Toggles",
+     "path": "/warudo/expressions-toggles/",
+     "description": "VRM expressions, Live2D expressions, prop toggles, outfit switching"
+    }
+   ]
+  },
+  {
+   "label": "Scripting & blueprints",
+   "description": "Warudo's Blueprint system lets you wire together logic nodes to automate anything in your scene.",
+   "items": [
+    {
+     "label": "Blueprints 101",
+     "path": "/warudo/scripting/",
+     "description": "Blueprints overview, common nodes, and C# SDK intro"
+    },
+    {
+     "label": "Blueprints to Steal",
+     "path": "/warudo/blueprints/",
+     "description": "Ready-to-use blueprint recipes: prop toggles, camera cuts, effects, alerts"
+    }
+   ]
+  }
+ ],
+ "3d-modelling": [
+  {
+   "label": "Before you commission",
+   "description": "Design decisions you need to make before talking to an artist.",
+   "items": [
+    {
+     "label": "Preparing Art for 3D",
+     "path": "/3d-modelling/art-prep-3d/",
+     "description": "Required angles, clothing physics, design rules, and how to brief an artist clearly"
+    }
+   ]
+  },
+  {
+   "label": "VRM format",
+   "description": "VRM is the standard open avatar format for VTuber streaming, built on glTF 2.0.",
+   "items": [
+    {
+     "label": "VRM File Format",
+     "path": "/3d-modelling/vrm/",
+     "description": "Spec overview, bone system, expressions, MToon material"
+    },
+    {
+     "label": "VRM in Blender",
+     "path": "/3d-modelling/vrm-blender/",
+     "description": "Full setup guide: bones, materials, expressions, export"
+    },
+    {
+     "label": "VRM: Warudo vs VRChat vs MMD",
+     "path": "/3d-modelling/vrm-platforms/",
+     "description": "What works where: platform-specific VRM compatibility"
+    }
+   ]
+  },
+  {
+   "label": "Physics",
+   "description": "Hair, clothing and accessory movement.",
+   "items": [
+    {
+     "label": "Spring Bones",
+     "path": "/3d-modelling/springbones/",
+     "description": "VRM spring bone settings and colliders"
+    },
+    {
+     "label": "Spring Bones vs MagicaCloth 2",
+     "path": "/3d-modelling/springbones-vs-magicacloth2/",
+     "description": "When to use each, performance implications, workflow differences"
+    }
+   ]
+  }
+ ],
+ "vtuber": [
+  {
+   "label": "2D",
+   "items": [
+    {
+     "label": "2D / Live2D",
+     "path": "/vtuber/2d/",
+     "description": "Illustrated art rigged in Live2D. The most common format, with the most riggers."
+    }
+   ]
+  },
+  {
+   "label": "3D",
+   "items": [
+    {
+     "label": "3D",
+     "path": "/vtuber/3d/",
+     "description": "A VRM or FBX model for Warudo, VRChat or VSeeFace. More setup, more freedom."
+    },
+    {
+     "label": "Chibi",
+     "path": "/vtuber/chibi/",
+     "description": "Super-deformed proportions, usually 3D. Lower complexity, distinct visual style."
+    },
+    {
+     "label": "Customizable Models",
+     "path": "/vtuber/customizable-models/",
+     "description": "Bases you retexture and customise. The cheapest, fastest way to a 3D model."
+    }
+   ]
+  },
+  {
+   "label": "No tracking required",
+   "items": [
+    {
+     "label": "PNGtuber",
+     "path": "/pngtuber/",
+     "description": "Static or animated PNG that reacts to your mic. Minimal setup, very low hardware requirements."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{{- /* Previous / next follow the sidebar order, not Hugo's section order */ -}}
+{{- $cur := .RelPermalink -}}
+{{- $flat := slice -}}
+{{- $labels := dict -}}
+{{- range hugo.Data.nav }}
+  {{- with .path }}{{ if not (in $flat .) }}{{ $flat = $flat | append . }}{{ end }}{{ end -}}
+  {{- $sec := .label -}}
+  {{- range .items }}
+    {{- if not (in $flat .path) }}
+      {{- $flat = $flat | append .path -}}
+      {{- $labels = merge $labels (dict .path (cond (eq .label "Overview") (printf "%s overview" $sec) .label)) -}}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $i := -1 -}}
+{{- range $k, $p := $flat }}{{ if eq $p $cur }}{{ $i = $k }}{{ end }}{{ end -}}
+{{- if ge $i 0 }}
+<nav class="wiki-pn" aria-label="Previous and next page">
+  {{- if gt $i 0 }}
+    {{- $p := index $flat (sub $i 1) }}
+    {{- $pg := site.GetPage $p }}
+    <a class="wiki-pn__link" href="{{ $p }}" rel="prev"><span>← Previous</span><strong>{{ index $labels $p | default ($pg.LinkTitle) }}</strong></a>
+  {{- else }}<span></span>{{ end }}
+  {{- if lt (add $i 1) (len $flat) }}
+    {{- $n := index $flat (add $i 1) }}
+    {{- $pg := site.GetPage $n }}
+    <a class="wiki-pn__link wiki-pn__link--next" href="{{ $n }}" rel="next"><span>Next →</span><strong>{{ index $labels $n | default ($pg.LinkTitle) }}</strong></a>
+  {{- end }}
+</nav>
+{{- end }}

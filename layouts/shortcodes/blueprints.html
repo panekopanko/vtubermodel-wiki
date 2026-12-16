@@ -1,0 +1,23 @@
+{{- $d := hugo.Data.blueprints -}}
+<h2 id="how-to-import">How to import</h2>
+<ol>{{ range $d.howto }}<li>{{ . | htmlEscape | markdownify }}</li>{{ end }}</ol>
+{{- range $d.groups }}
+<h2 id="{{ .id }}">{{ .label }}</h2>
+{{ with .description }}<p>{{ . }}</p>{{ end }}
+{{- range .items }}
+<div class="wiki-bp not-prose">
+  <div class="wiki-bp__head">
+    <div>
+      <h3 id="{{ .label | anchorize }}">{{ .label }}</h3>
+      <p>{{ .description }}</p>
+      <div class="cs-tags">{{ range .tags }}<span class="cs-chip">{{ . }}</span>{{ end }}</div>
+    </div>
+    <div class="wiki-bp__actions">
+      <button type="button" class="cs-btn cs-btn--solid cs-btn--sm" data-copy>Copy JSON</button>
+      <button type="button" class="cs-btn cs-btn--ghost cs-btn--sm" data-download="{{ .label | urlize }}.json">Download</button>
+    </div>
+  </div>
+  <details><summary>Show JSON</summary><pre><code>{{ .json }}</code></pre></details>
+</div>
+{{- end }}
+{{- end }}

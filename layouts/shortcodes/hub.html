@@ -1,0 +1,14 @@
+{{- $groups := index hugo.Data.hubs (.Get 0) -}}
+<div class="wiki-hub not-prose">
+  {{- range $groups }}
+  <section class="wiki-hub__group">
+    <h2 class="wiki-hub__label" id="{{ .label | anchorize }}">{{ .label }}</h2>
+    {{ with .description }}<p class="wiki-hub__desc">{{ . }}</p>{{ end }}
+    <div class="wiki-cards">
+      {{- range .items }}
+      <a class="wiki-card" href="{{ .path }}"><strong>{{ .label }}</strong>{{ with .description }}<span>{{ . }}</span>{{ end }}</a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</div>

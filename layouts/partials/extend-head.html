@@ -1,0 +1,22 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="twitter:site" content="@panekopanko">
+<meta name="twitter:creator" content="@panekopanko">
+<meta name="author" content="panekopanko">
+{{- $base := site.BaseURL | strings.TrimSuffix "/" -}}
+{{- $author := dict "@type" "Person" "@id" "https://panekopanko.se/#person" "name" "panekopanko" "url" "https://panekopanko.se/" -}}
+{{- $site := dict "@type" "WebSite" "@id" (printf "%s/#website" $base) "url" (printf "%s/" $base) "name" "vtubermodel.wiki" "alternateName" "VTuber Model Wiki" "inLanguage" "en" "author" $author "publisher" $author -}}
+{{- $graph := slice $site -}}
+{{- if not .IsHome }}
+  {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" (printf "%s/" $base)) -}}
+  {{- $pos := 2 -}}
+  {{- with .Parent }}{{ if not .IsHome }}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+    {{- $pos = add $pos 1 -}}
+  {{- end }}{{ end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+  {{- $graph = $graph | append (dict "@type" "TechArticle" "headline" .Title "description" .Description "url" .Permalink "inLanguage" "en" "author" $author "isPartOf" (dict "@id" (printf "%s/#website" $base))) -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

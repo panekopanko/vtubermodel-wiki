@@ -1,0 +1,370 @@
+{
+ "items": [
+  {
+   "title": "VTube Studio",
+   "author": "Denchi",
+   "url": "https://denchisoft.com/",
+   "description": "The standard app for running Live2D models while streaming. Face tracking via webcam or iPhone, hotkey expressions, VBridger support, OBS integration.",
+   "tags": [
+    "tracking",
+    "live2d",
+    "streaming",
+    "free",
+    "paid"
+   ],
+   "color": "#ff6eb4"
+  },
+  {
+   "title": "VBridger",
+   "author": "Virtual Dime",
+   "url": "https://store.steampowered.com/app/1898830/VBridger/",
+   "description": "iPhone ARKit → VTube Studio bridge delivering all 52 ARKit blendshapes. Required for PerfectSync-quality face tracking on Live2D models.",
+   "tags": [
+    "tracking",
+    "live2d",
+    "paid",
+    "plugin"
+   ],
+   "color": "#ff6eb4"
+  },
+  {
+   "title": "nizima LIVE",
+   "author": "Live2D Inc.",
+   "url": "https://nizima.com/en/nizimaLIVE/",
+   "description": "Official Live2D streaming app. Better native ARKit support than VTube Studio and direct Cubism integration. Less community adoption but technically strong.",
+   "tags": [
+    "tracking",
+    "live2d",
+    "streaming",
+    "paid"
+   ],
+   "color": "#ff6eb4"
+  },
+  {
+   "title": "Warudo",
+   "author": "TigerLily",
+   "url": "https://warudo.app/",
+   "description": "3D VTubing app with full-body tracking, blueprint automation, props, shaders, and streaming output via Spout2. Free base app with paid add-ons.",
+   "tags": [
+    "tracking",
+    "3d",
+    "streaming",
+    "free",
+    "paid"
+   ],
+   "color": "#d480ff"
+  },
+  {
+   "title": "Live2D Cubism Editor",
+   "author": "Live2D Inc.",
+   "url": "https://www.live2d.com/en/cubism/download/editor/",
+   "description": "The software used to rig Live2D models. Free tier covers most indie use cases; Pro license required for commercial use above a revenue threshold.",
+   "tags": [
+    "live2d",
+    "free",
+    "paid",
+    "software"
+   ],
+   "color": "#ff9fd0"
+  },
+  {
+   "title": "live2dnote",
+   "author": "Community",
+   "url": "https://live2dnote.com/",
+   "description": "Unofficial community wiki covering parameter specs, physics settings, rigging guides, and technical details. Good secondary reference alongside official docs.",
+   "tags": [
+    "live2d",
+    "reference",
+    "free"
+   ],
+   "color": "#b44fff"
+  },
+  {
+   "title": "live2dnote Discord",
+   "author": "Community",
+   "url": "https://discord.gg/JjKuR74FZU",
+   "description": "Active English-language rigger community Discord. Good for rigging questions, WIP feedback, and finding resources.",
+   "tags": [
+    "live2d",
+    "community",
+    "free"
+   ],
+   "color": "#b44fff"
+  },
+  {
+   "title": "OBS Studio",
+   "author": "OBS Project",
+   "url": "https://obsproject.com/",
+   "description": "The standard streaming and recording software. Scene management, audio mixing, browser sources, and plugin ecosystem.",
+   "tags": [
+    "streaming",
+    "free",
+    "open-source",
+    "software"
+   ],
+   "color": "#ff6eb4"
+  },
+  {
+   "title": "StreamElements",
+   "author": "StreamElements",
+   "url": "https://streamelements.com/",
+   "description": "Cloud platform for overlays, alerts, chatbot, tipping, loyalty points, and merch. Browser-source overlays, no local software required.",
+   "tags": [
+    "streaming",
+    "overlay",
+    "chatbot",
+    "free",
+    "paid"
+   ],
+   "color": "#ff9fd0"
+  },
+  {
+   "title": "Aitum Multistream",
+   "author": "Aitum",
+   "url": "https://obsproject.com/forum/resources/aitum-multistream.1991/",
+   "description": "Free, open-source OBS plugin that streams to Twitch, YouTube, Kick and TikTok at once, straight from your PC. No subscription, no re-encoding.",
+   "tags": [
+    "streaming",
+    "free"
+   ],
+   "color": "#ff9fd0"
+  },
+  {
+   "title": "DECtalk",
+   "author": "DECtalk community",
+   "url": "https://github.com/dectalk/dectalk",
+   "description": "The classic 90s robot text-to-speech voice, rebuilt for modern Windows, macOS and Linux. Free, runs locally, very funny on stream.",
+   "tags": [
+    "streaming",
+    "free"
+   ],
+   "color": "#ff9fd0"
+  },
+  {
+   "title": "SAMMI",
+   "author": "SAMMI Team",
+   "url": "https://sammi.solutions/",
+   "description": "Visual stream automation. Buttons triggered by channel points, subs, chat or timers fire OBS changes, VTube Studio hotkeys and sounds.",
+   "tags": [
+    "streaming",
+    "automation",
+    "free"
+   ],
+   "color": "#ff6eb4"
+  },
+  {
+   "title": "Streamer.bot",
+   "author": "Streamer.bot",
+   "url": "https://streamer.bot/",
+   "description": "Event-driven automation with C#. Reacts to Twitch and YouTube events and controls OBS, VTube Studio, Warudo and more.",
+   "tags": [
+    "streaming",
+    "automation",
+    "free"
+   ],
+   "color": "#ff6eb4"
+  },
+  {
+   "title": "Speaker.bot",
+   "author": "Streamer.bot",
+   "url": "https://speaker.bot/",
+   "description": "TTS queue manager for streams. Supports Azure, ElevenLabs, Amazon Polly, and Windows SAPI voices. Integrates tightly with Streamer.bot.",
+   "tags": [
+    "streaming",
+    "free"
+   ],
+   "color": "#ff6eb4"
+  },
+  {
+   "title": "Elgato Stream Deck",
+   "author": "Elgato",
+   "url": "https://www.elgato.com/en/stream-deck",
+   "description": "Physical control surface with LCD buttons. Trigger expressions, switch OBS scenes, fire Warudo blueprints, and control audio from a dedicated device.",
+   "tags": [
+    "streaming",
+    "hardware",
+    "paid"
+   ],
+   "color": "#ff9fd0"
+  },
+  {
+   "title": "Horaiken Lab",
+   "author": "Horaiken",
+   "url": "https://horaiken.booth.pm/",
+   "description": "OBS filter packs and tools: V+FX, Marshmallow Reader, VTS Keybind Connector.",
+   "tags": [
+    "streaming",
+    "overlay",
+    "free",
+    "paid"
+   ],
+   "color": "#ff9fd0"
+  },
+  {
+   "title": "Nightbot",
+   "author": "Nightbot",
+   "url": "https://nightbot.tv/",
+   "description": "The most popular cloud chatbot. Custom commands, timers, spam filters. Works on Twitch and YouTube. Easiest setup of any chatbot.",
+   "tags": [
+    "chatbot",
+    "streaming",
+    "free"
+   ],
+   "color": "#d480ff"
+  },
+  {
+   "title": "Fossabot",
+   "author": "Fossabot",
+   "url": "https://fossabot.com/",
+   "description": "Cloud chatbot with more advanced command scripting than Nightbot. Conditional logic, user-specific responses, detailed spam filters.",
+   "tags": [
+    "chatbot",
+    "streaming",
+    "free"
+   ],
+   "color": "#d480ff"
+  },
+  {
+   "title": "veadotube mini",
+   "author": "olmewe",
+   "url": "https://olmewe.itch.io/veadotube-mini",
+   "description": "The standard PNGtuber app. Drag in your PNG states, set mic threshold, add to OBS via plugin. Free, simple, and reliable.",
+   "tags": [
+    "pngtuber",
+    "free"
+   ],
+   "color": "#ff6eb4"
+  },
+  {
+   "title": "PNGtuber Remix",
+   "author": "MudkipWorld",
+   "url": "https://github.com/MudkipWorld/PNGTuber-Remix/releases",
+   "description": "PNGtuber app with physics bounce, per-state keyboard shortcuts, and OBS game capture support. Free and open-source.",
+   "tags": [
+    "pngtuber",
+    "free",
+    "open-source"
+   ],
+   "color": "#ff6eb4"
+  },
+  {
+   "title": "Fuji Reactive",
+   "author": "Fuji",
+   "url": "https://fuji.lol/",
+   "description": "Discord voice overlay that shows each speaker's PNG and switches it when they talk.",
+   "tags": [
+    "pngtuber",
+    "streaming",
+    "free"
+   ],
+   "color": "#ff9fd0"
+  },
+  {
+   "title": "VRoid Studio",
+   "author": "Pixiv",
+   "url": "https://vroid.com/en/studio",
+   "description": "Free character creator that exports VRM. The easiest way into 3D, no modelling needed.",
+   "tags": [
+    "3d",
+    "free"
+   ],
+   "color": "#d480ff"
+  },
+  {
+   "title": "Blender",
+   "author": "Blender Foundation",
+   "url": "https://www.blender.org/",
+   "description": "The standard open-source 3D modelling and animation software. Used for creating and editing VRM models, rigging, and custom assets.",
+   "tags": [
+    "3d",
+    "free",
+    "open-source",
+    "software"
+   ],
+   "color": "#d480ff"
+  },
+  {
+   "title": "VSeeFace",
+   "author": "Emiliana",
+   "url": "https://www.vseeface.icu/",
+   "description": "Free face and hand tracking app for VRM 3D models. Works with webcam, iPhone, and Leap Motion. Outputs via VMC protocol.",
+   "tags": [
+    "tracking",
+    "3d",
+    "free"
+   ],
+   "color": "#d480ff"
+  },
+  {
+   "title": "VTuber Nook",
+   "author": "Community",
+   "url": "https://vtubernook.com/",
+   "description": "Curated free directory of overlays, alerts, BGM, emotes, models, and tools for VTubers.",
+   "tags": [
+    "reference",
+    "community",
+    "free"
+   ],
+   "color": "#b44fff"
+  },
+  {
+   "title": "swolekat's Tools",
+   "author": "swolekat",
+   "url": "https://github.com/swolekat",
+   "description": "30+ free MIT-licensed tools: StreamElements widgets, SAMMI extensions, OBS helpers, TTS and multichat.",
+   "tags": [
+    "streaming",
+    "overlay",
+    "automation",
+    "pngtuber",
+    "free",
+    "open-source"
+   ],
+   "color": "#ff9fd0"
+  },
+  {
+   "title": "Brian Tsui Live2D Community Discord",
+   "author": "Brian Tsui",
+   "url": "https://discord.gg/live2d",
+   "description": "The main English Live2D community Discord. Marketplace for commissioning art and rigging, learning resources, and verified vendor listings.",
+   "tags": [
+    "live2d",
+    "community",
+    "reference",
+    "free"
+   ],
+   "color": "#b44fff"
+  },
+  {
+   "title": "vtuber.gg",
+   "author": "Community",
+   "url": "https://vtuber.gg/",
+   "description": "Listings site for the Live2D Discord Marketplace. Browse verified artists and riggers, filter by style and price.",
+   "tags": [
+    "live2d",
+    "reference",
+    "community",
+    "free"
+   ],
+   "color": "#b44fff"
+  }
+ ],
+ "tags": [
+  "free",
+  "paid",
+  "open-source",
+  "live2d",
+  "pngtuber",
+  "3d",
+  "tracking",
+  "streaming",
+  "automation",
+  "chatbot",
+  "overlay",
+  "hardware",
+  "software",
+  "plugin",
+  "reference",
+  "community"
+ ]
+}

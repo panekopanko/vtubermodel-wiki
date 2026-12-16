@@ -1,0 +1,14 @@
+{{- range hugo.Data.live2d_resources }}
+<h3 id="{{ .id }}">{{ .label }}</h3>
+{{ with .description }}<p>{{ . }}</p>{{ end }}
+<div class="wiki-cards wiki-cards--wide not-prose">
+  {{- range .resources }}
+  <a class="wiki-card" href="{{ .url }}" target="_blank" rel="noopener">
+    <strong>{{ .title }}</strong>
+    <em class="wiki-card__meta">{{ with .author }}by {{ . }} · {{ end }}{{ .type }}{{ with .price }} · {{ . }}{{ end }}{{ with .level }} · {{ . }}{{ end }}</em>
+    <span>{{ .description }}</span>
+    {{ with .tags }}<div class="cs-tags">{{ range . }}<span class="cs-chip">{{ . }}</span>{{ end }}</div>{{ end }}
+  </a>
+  {{- end }}
+</div>
+{{- end }}

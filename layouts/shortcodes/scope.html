@@ -1,0 +1,52 @@
+{{- $d := hugo.Data.scope -}}
+<h2 id="how-commissioning-works">How commissioning works</h2>
+<ol class="wiki-steps not-prose">
+  {{- range $d.process }}<li{{ if .highlight }} class="is-hl"{{ end }}><span>{{ .num }}</span><div><strong>{{ .title }}</strong><p>{{ .body }}</p></div></li>{{ end }}
+</ol>
+
+<h2 id="your-scope-document">Your scope document</h2>
+<form class="wiki-scope not-prose" data-scope autocomplete="off">
+  <fieldset>
+    <legend>You</legend>
+    <label>Your name / handle<input name="commissionerName"></label>
+    <label>Date<input type="date" name="commissionDate"></label>
+    <label>Contact platform<input name="communicationPlatform" placeholder="Discord, email, X…"></label>
+  </fieldset>
+  <fieldset>
+    <legend>The character</legend>
+    <label>Character name<input name="characterName"></label>
+    <label>Commission type<input name="commissionType" placeholder="Live2D model, 3D VRM, PNGtuber…"></label>
+    <label class="wide">Character description<textarea name="characterDescription" rows="4" placeholder="Personality, key features, colours, vibe"></textarea></label>
+    <label>Reference status<select name="referenceStatus"><option value=""></option><option>Full reference sheet ready</option><option>Partial references / moodboard</option><option>Concept only, no visuals yet</option></select></label>
+    <label class="wide">Style notes<textarea name="styleNotes" rows="3" placeholder="Artists or styles you like, things to avoid"></textarea></label>
+  </fieldset>
+  <fieldset>
+    <legend>Deliverables</legend>
+    <div class="wiki-scope__checks" data-multi="deliverables">{{ range $d.deliverables }}<label><input type="checkbox" value="{{ . }}"> {{ . }}</label>{{ end }}</div>
+    <label class="wide">Extra items<textarea name="extraItems" rows="2" placeholder="Extra outfits, toggles, props, emotes…"></textarea></label>
+    <label>File formats<input name="fileFormats" placeholder="PSD, .moc3, VRM, .unitypackage…"></label>
+    <label>Revisions included<input name="revisionCount"></label>
+  </fieldset>
+  <fieldset>
+    <legend>Software &amp; tracking</legend>
+    <div class="wiki-scope__checks" data-multi="targetApp">{{ range $d.apps }}<label><input type="checkbox" value="{{ . }}"> {{ . }}</label>{{ end }}</div>
+    <div class="wiki-scope__checks" data-multi="trackingSetup">{{ range $d.tracking }}<label><input type="checkbox" value="{{ . }}"> {{ . }}</label>{{ end }}</div>
+  </fieldset>
+  <fieldset>
+    <legend>Budget, timeline &amp; terms</legend>
+    <label>Budget from (USD)<input name="budgetLow" inputmode="numeric"></label>
+    <label>Budget to (USD)<input name="budgetHigh" inputmode="numeric"></label>
+    <label>Timeline / deadline<input name="timeline"></label>
+    <label>Payment method<select name="paymentMethod"><option value=""></option>{{ range $d.payment }}<option>{{ . }}</option>{{ end }}</select></label>
+    <label class="wide">Usage rights<input name="usageRights" placeholder="Personal streaming, commercial merch, can the artist post it?"></label>
+  </fieldset>
+  <fieldset>
+    <legend>Anything else</legend>
+    <label class="wide">Questions for the artist<textarea name="questionsForArtist" rows="3"></textarea></label>
+    <label class="wide">Additional notes<textarea name="additionalNotes" rows="3"></textarea></label>
+  </fieldset>
+  <div class="wiki-scope__actions print:hidden">
+    <button type="button" class="cs-btn cs-btn--solid" data-scope-print>Print / save as PDF</button>
+    <button type="button" class="cs-btn cs-btn--ghost" data-scope-reset>Clear form</button>
+  </div>
+</form>

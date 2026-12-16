@@ -1,0 +1,491 @@
+[
+ {
+  "type": "link",
+  "label": "Home",
+  "path": "/"
+ },
+ {
+  "type": "link",
+  "label": "About / panko",
+  "path": "/about/"
+ },
+ {
+  "type": "link",
+  "label": "Resources",
+  "path": "/resources/"
+ },
+ {
+  "type": "section",
+  "label": "Getting Started",
+  "items": [
+   {
+    "label": "Start Here",
+    "path": "/start-here/"
+   },
+   {
+    "label": "FAQ",
+    "path": "/tldr/"
+   },
+   {
+    "label": "The Full Pipeline",
+    "path": "/pipeline/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "Concept & Design",
+  "items": [
+   {
+    "label": "Making a Good Concept",
+    "path": "/concept/"
+   },
+   {
+    "label": "Reference Sheets",
+    "path": "/buying/reference-sheet/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "Model Types",
+  "items": [
+   {
+    "label": "Overview",
+    "path": "/vtuber/"
+   },
+   {
+    "label": "2D / Live2D",
+    "path": "/vtuber/2d/"
+   },
+   {
+    "label": "3D",
+    "path": "/vtuber/3d/"
+   },
+   {
+    "label": "Chibi",
+    "path": "/vtuber/chibi/"
+   },
+   {
+    "label": "Customizable Models",
+    "path": "/vtuber/customizable-models/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "Commissioning",
+  "items": [
+   {
+    "label": "Overview",
+    "path": "/buying/"
+   },
+   {
+    "label": "Before You Buy",
+    "path": "/buying/before-you-buy/"
+   },
+   {
+    "label": "How Not to Get Scammed",
+    "path": "/buying/scams/"
+   },
+   {
+    "label": "Good vs Bad Artists",
+    "path": "/buying/good-vs-bad-artists/"
+   },
+   {
+    "label": "Working with Studios",
+    "path": "/buying/working-with-studios/"
+   },
+   {
+    "label": "Buying Art",
+    "path": "/buying/art/"
+   },
+   {
+    "label": "Buying a Rig",
+    "path": "/buying/rigging/"
+   },
+   {
+    "label": "Buying a 3D Model",
+    "path": "/buying/3d-model/"
+   },
+   {
+    "label": "Checking the Model",
+    "path": "/buying/checking-the-model/"
+   },
+   {
+    "label": "Hardware",
+    "path": "/buying/hardware/"
+   },
+   {
+    "label": "Cost Estimator",
+    "path": "/buying/cost-estimator/"
+   },
+   {
+    "label": "Scope Document",
+    "path": "/buying/scope-document/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "PNGtuber",
+  "items": [
+   {
+    "label": "Overview",
+    "path": "/pngtuber/"
+   },
+   {
+    "label": "PNGtuber Remix",
+    "path": "/pngtuber/remix/"
+   },
+   {
+    "label": "Fuji Reactive",
+    "path": "/pngtuber/fuji-reactive/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "Art Preparation",
+  "items": [
+   {
+    "label": "Art Separation Basics",
+    "path": "/live2d/art-separation/"
+   },
+   {
+    "label": "Separation for PerfectSync",
+    "path": "/live2d/vbridger-art-separation/"
+   },
+   {
+    "label": "Back-face Fill (Underfill)",
+    "path": "/live2d/backface-fill/"
+   },
+   {
+    "label": "Photoshop Scripts",
+    "path": "/live2d/photoshop-scripts/"
+   },
+   {
+    "label": "live2d-utils Scripts",
+    "path": "/live2d/live2d-utils/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "Live2D Rigging",
+  "items": [
+   {
+    "label": "Overview",
+    "path": "/live2d/"
+   },
+   {
+    "label": "Universal Parameters",
+    "path": "/live2d/universal-parameters/"
+   },
+   {
+    "label": "Face Parameters",
+    "path": "/live2d/face-parameters/"
+   },
+   {
+    "label": "Head & Body Parameters",
+    "path": "/live2d/head-body-parameters/"
+   },
+   {
+    "label": "Physics & Secondary Motion",
+    "path": "/live2d/physics/"
+   },
+   {
+    "label": "Augmented Physics",
+    "path": "/live2d/augmented-physics/"
+   },
+   {
+    "label": "ARKit 52 Blendshapes",
+    "path": "/live2d/arkit/"
+   },
+   {
+    "label": "PerfectSync",
+    "path": "/live2d/perfectsync/"
+   },
+   {
+    "label": "VBridger Scripting & Editor",
+    "path": "/live2d/vbridger-scripting/"
+   },
+   {
+    "label": "Emotion Triggers",
+    "path": "/live2d/vbridger-cat-ears/"
+   },
+   {
+    "label": "VTube Studio",
+    "path": "/live2d/vtubestudio/"
+   },
+   {
+    "label": "Vitamins",
+    "path": "/live2d/vitamins/"
+   },
+   {
+    "label": "NizimaLIVE",
+    "path": "/live2d/nizimalive/"
+   },
+   {
+    "label": "Resources & Study Files",
+    "path": "/live2d/resources/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "Face & Body Tracking",
+  "items": [
+   {
+    "label": "Overview",
+    "path": "/tracking/"
+   },
+   {
+    "label": "Tracking Comparison",
+    "path": "/live2d/face-tracking-comparison/"
+   },
+   {
+    "label": "VBridger",
+    "path": "/live2d/vbridger/"
+   },
+   {
+    "label": "VRCFT Unified Expressions",
+    "path": "/live2d/vrcft-unified-expressions/"
+   },
+   {
+    "label": "Tuning Face Tracking",
+    "path": "/tracking/tuning/"
+   },
+   {
+    "label": "Hardware Minimums",
+    "path": "/tracking/hardware-minimums/"
+   },
+   {
+    "label": "Eye Tracking",
+    "path": "/tracking/eye-tracking/"
+   },
+   {
+    "label": "Leap Motion / Hand Tracking",
+    "path": "/tracking/leap-motion/"
+   },
+   {
+    "label": "SlimeVR",
+    "path": "/bodytracking/slimevr/"
+   },
+   {
+    "label": "XR Animator",
+    "path": "/bodytracking/xranimator/"
+   },
+   {
+    "label": "MMD Motion Data",
+    "path": "/bodytracking/mmd-motion/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "3D Modelling",
+  "items": [
+   {
+    "label": "Overview",
+    "path": "/3d-modelling/"
+   },
+   {
+    "label": "Preparing Art for 3D",
+    "path": "/3d-modelling/art-prep-3d/"
+   },
+   {
+    "label": "VRM File Format",
+    "path": "/3d-modelling/vrm/"
+   },
+   {
+    "label": "VRM in Blender",
+    "path": "/3d-modelling/vrm-blender/"
+   },
+   {
+    "label": "Spring Bones",
+    "path": "/3d-modelling/springbones/"
+   },
+   {
+    "label": "Spring Bones vs MagicaCloth 2",
+    "path": "/3d-modelling/springbones-vs-magicacloth2/"
+   },
+   {
+    "label": "VRM: Warudo vs VRChat vs MMD",
+    "path": "/3d-modelling/vrm-platforms/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "VRM",
+  "items": [
+   {
+    "label": "Overview",
+    "path": "/vrm/"
+   },
+   {
+    "label": "VRM 0.x vs 1.0",
+    "path": "/vrm/versions/"
+   },
+   {
+    "label": "Humanoid Bones",
+    "path": "/vrm/bones/"
+   },
+   {
+    "label": "Expressions",
+    "path": "/vrm/expressions/"
+   },
+   {
+    "label": "MToon Material",
+    "path": "/vrm/mtoon/"
+   },
+   {
+    "label": "First Person",
+    "path": "/vrm/first-person/"
+   },
+   {
+    "label": "Node Constraints",
+    "path": "/vrm/node-constraints/"
+   },
+   {
+    "label": "Metadata & Licensing",
+    "path": "/vrm/metadata/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "VRChat",
+  "items": [
+   {
+    "label": "Overview",
+    "path": "/vrchat-model/"
+   },
+   {
+    "label": "Avatars 3.0",
+    "path": "/vrchat-model/avatar3/"
+   },
+   {
+    "label": "PhysBones",
+    "path": "/vrchat-model/physbones/"
+   },
+   {
+    "label": "VRCFaceTracking",
+    "path": "/vrchat-model/vrcft/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "Warudo",
+  "items": [
+   {
+    "label": "Overview",
+    "path": "/warudo/"
+   },
+   {
+    "label": "Getting Started",
+    "path": "/warudo/getting-started/"
+   },
+   {
+    "label": "Scene Setup",
+    "path": "/warudo/scenes/"
+   },
+   {
+    "label": "Tracking",
+    "path": "/warudo/tracking/"
+   },
+   {
+    "label": "Expressions & Toggles",
+    "path": "/warudo/expressions-toggles/"
+   },
+   {
+    "label": "Props & Assets",
+    "path": "/warudo/props/"
+   },
+   {
+    "label": "Streaming & Output",
+    "path": "/warudo/streaming/"
+   },
+   {
+    "label": "Scripting 101",
+    "path": "/warudo/scripting/"
+   },
+   {
+    "label": "Blueprints to Steal",
+    "path": "/warudo/blueprints/"
+   },
+   {
+    "label": "Blueprint Recipes",
+    "path": "/warudo/scripts/"
+   },
+   {
+    "label": "lilToon Shader",
+    "path": "/warudo-model/liltoon/"
+   },
+   {
+    "label": "Poiyomi Shader",
+    "path": "/warudo-model/poiyomi/"
+   },
+   {
+    "label": "MagicaCloth 2",
+    "path": "/warudo-model/magicacloth2/"
+   }
+  ]
+ },
+ {
+  "type": "section",
+  "label": "Streaming",
+  "items": [
+   {
+    "label": "Overview",
+    "path": "/streaming/"
+   },
+   {
+    "label": "OBS Settings & Spout2",
+    "path": "/streaming/obs-settings/"
+   },
+   {
+    "label": "Multistreaming",
+    "path": "/streaming/multistreaming/"
+   },
+   {
+    "label": "Streamer.bot",
+    "path": "/streaming/streamerbot/"
+   },
+   {
+    "label": "Chatbots",
+    "path": "/streaming/chatbots/"
+   },
+   {
+    "label": "SAMMI",
+    "path": "/streaming/sammi/"
+   },
+   {
+    "label": "Speaker.bot",
+    "path": "/streaming/speakerbot/"
+   },
+   {
+    "label": "swolekat's Tools",
+    "path": "/streaming/swolekat/"
+   },
+   {
+    "label": "StreamElements",
+    "path": "/streaming/streamelements/"
+   },
+   {
+    "label": "Horaiken Lab Filters",
+    "path": "/streaming/horaiken-lab/"
+   },
+   {
+    "label": "Stream Deck",
+    "path": "/streaming/streamdeck/"
+   },
+   {
+    "label": "VTuber Nook",
+    "path": "/resources/vtuber-nook/"
+   }
+  ]
+ }
+]

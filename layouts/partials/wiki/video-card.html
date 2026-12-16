@@ -1,0 +1,13 @@
+{{- $q := cond (isset . "list") (printf "?list=%s&autoplay=1" .list) "?autoplay=1" -}}
+<figure class="wiki-video">
+  <button type="button" class="wiki-video__play" data-yt="https://www.youtube-nocookie.com/embed/{{ .video }}{{ $q }}" aria-label="Play {{ .title }}">
+    <img src="https://i.ytimg.com/vi/{{ .video }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="wiki-video__btn" aria-hidden="true"></span>
+    {{ with .list }}<span class="wiki-video__badge">Playlist</span>{{ end }}
+  </button>
+  <figcaption>
+    <strong>{{ .title }}</strong>
+    <span>by <a href="{{ .authorUrl }}" target="_blank" rel="noopener">{{ .author }}</a>{{ with .note }} · {{ . }}{{ end }}</span>
+    <a class="wiki-video__yt" href="https://www.youtube.com/watch?v={{ .video }}{{ with .list }}&list={{ . }}{{ end }}" target="_blank" rel="noopener">Open on YouTube ↗</a>
+  </figcaption>
+</figure>

@@ -1,0 +1,119 @@
+{{- $d := hugo.Data.home -}}
+{{- $pages := len (where site.RegularPages "Section" "!=" "") | add (len site.Sections) -}}
+{{- $icons := dict
+  "concept" "lightbulb" "pngtuber" "image" "vtuber" "list" "buying" "shield"
+  "art-prep" "pencil" "live2d" "wand-magic-sparkles" "tracking" "eye"
+  "3d-modelling" "globe" "streaming" "signal" "warudo" "fire" -}}
+{{- $pathIcons := slice "shield" "pencil" "globe" "signal" -}}
+{{- $art := resources.Get "img/hero-art.png" -}}
+{{- $artW := $art.Resize "640x webp q85" -}}
+
+{{/* ── Hero ─────────────────────────────────────────────── */}}
+<section class="wh-hero">
+  <div class="wh-hero__bg" aria-hidden="true"><span></span><span></span></div>
+  <div class="wh-hero__text">
+    <p class="wh-pill"><span class="wh-pill__dot"></span> Free, open, no ads · {{ $pages }} guides</p>
+    <h1 class="wh-hero__title">Everything about<br><span>VTuber models.</span></h1>
+    <p class="wh-hero__lead">Commission safely, rig in Live2D, build in 3D, set up tracking and go live. A practical wiki written by a working rigger.</p>
+    <button type="button" class="wh-search" onclick="document.getElementById('search-button').click()">
+      {{ partial "icon.html" "search" }}
+      <span>Search PerfectSync, VRM, scams…</span>
+      <kbd>/</kbd>
+    </button>
+    <p class="wh-popular">Popular:
+      <a href="/buying/scams/">Avoiding scams</a>
+      <a href="/live2d/perfectsync/">PerfectSync</a>
+      <a href="/buying/cost-estimator/">Cost estimator</a>
+      <a href="/warudo/getting-started/">Warudo</a>
+    </p>
+  </div>
+  <div class="wh-hero__art">
+    <div class="wh-art">
+      <img src="{{ $artW.RelPermalink }}" width="{{ $artW.Width }}" height="{{ $artW.Height }}" alt="panko, the wiki's author, drawn as a pink-haired elf surrounded by terminal text" fetchpriority="high">
+    </div>
+    <a class="wh-float wh-float--a" href="/live2d/arkit/"><b>52</b> ARKit blendshapes</a>
+    <a class="wh-float wh-float--b" href="/live2d/augmented-physics/">⚙ Augmented physics</a>
+    <a class="wh-float wh-float--c" href="/3d-modelling/vrm/">◆ VRM 1.0</a>
+  </div>
+</section>
+
+{{/* ── Paths ────────────────────────────────────────────── */}}
+<section class="wh-section">
+  <header class="wh-head">
+    <p class="wh-eyebrow">Start here</p>
+    <h2>What do you want to do?</h2>
+  </header>
+  <div class="wh-paths">
+    {{- range $i, $q := $d.quick }}
+    <a class="wh-path" href="{{ .path }}" style="--accent: {{ .color | safeCSS }}">
+      <span class="wh-icon">{{ partial "icon.html" (index $pathIcons $i) }}</span>
+      <strong>{{ .title | replaceRE "^I (want to|just want to) " "" | strings.FirstUpper }}</strong>
+      <span>{{ .description }}</span>
+      <span class="wh-path__go" aria-hidden="true">→</span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+
+{{/* ── Tools ────────────────────────────────────────────── */}}
+<section class="wh-section">
+  <header class="wh-head">
+    <p class="wh-eyebrow">Interactive</p>
+    <h2>Tools that do the work for you</h2>
+  </header>
+  <div class="wh-tools">
+    <a class="wh-tool wh-tool--big" href="/buying/cost-estimator/">
+      <span class="wh-icon">{{ partial "icon.html" "scale-balanced" }}</span>
+      <strong>Cost estimator</strong>
+      <span>Pick a model type, extras, hardware and software and get a realistic budget range.</span>
+      <span class="wh-tool__demo" aria-hidden="true"><em>Live2D · standard rig · emotes</em><b>$750 – $2,000</b></span>
+    </a>
+    <a class="wh-tool" href="/buying/scope-document/"><span class="wh-icon">{{ partial "icon.html" "file-lines" }}</span><strong>Scope document</strong><span>Fill in your commission brief and save it as a PDF.</span></a>
+    <a class="wh-tool" href="/buying/before-you-buy/"><span class="wh-icon">{{ partial "icon.html" "list-check" }}</span><strong>Pre-commission checklist</strong><span>22 checks, saved as you tick.</span></a>
+    <a class="wh-tool" href="/warudo/blueprints/"><span class="wh-icon">{{ partial "icon.html" "code" }}</span><strong>Warudo blueprints</strong><span>Copy-paste JSON for props, cameras and alerts.</span></a>
+    <a class="wh-tool" href="/pipeline/"><span class="wh-icon">{{ partial "icon.html" "worktree" }}</span><strong>Pipeline map</strong><span>How phone, tracking, app and OBS connect.</span></a>
+  </div>
+</section>
+
+{{/* ── Sections ─────────────────────────────────────────── */}}
+<section class="wh-section">
+  <header class="wh-head wh-head--row">
+    <div>
+      <p class="wh-eyebrow">Browse</p>
+      <h2>Every section</h2>
+    </div>
+    <a class="wh-link" href="/resources/">All resources →</a>
+  </header>
+  <div class="wh-grid">
+    {{- range $d.sections }}
+      {{- if index $icons .id }}
+      <article class="wh-card{{ if in (slice "buying" "live2d") .id }} wh-card--wide{{ end }}" style="--accent: {{ .color | safeCSS }}">
+        <a class="wh-card__head" href="{{ .path }}">
+          <span class="wh-icon wh-icon--sm">{{ partial "icon.html" (index $icons .id) }}</span>
+          <strong>{{ .label }}</strong>
+          <span class="wh-count">{{ len .items }}</span>
+        </a>
+        <p>{{ .description }}</p>
+        {{- if gt (len .items) 1 }}
+        <ul>
+          {{- range first (cond (in (slice "buying" "live2d") .id) 9 4) (where .items "label" "!=" "Overview") }}<li><a href="{{ .path }}">{{ .label }}</a></li>{{ end }}
+        </ul>
+        {{- end }}
+      </article>
+      {{- end }}
+    {{- end }}
+  </div>
+</section>
+
+{{/* ── CTA ──────────────────────────────────────────────── */}}
+<section class="wh-cta">
+  <div>
+    <p class="wh-eyebrow">Made by panko</p>
+    <h2>Need a model rigged?</h2>
+    <p>panko does Live2D rigging, 3D models and model-ready art. The wiki stays free thanks to Patreon supporters.</p>
+  </div>
+  <div class="wh-cta__actions">
+    <a class="cs-btn cs-btn--solid" href="https://panekopanko.se" target="_blank" rel="noopener">Commissions</a>
+    <a class="cs-btn cs-btn--ghost" href="https://patreon.com/panekopanko" target="_blank" rel="noopener">{{ partial "icon.html" "patreon" }} Support the wiki</a>
+  </div>
+</section>

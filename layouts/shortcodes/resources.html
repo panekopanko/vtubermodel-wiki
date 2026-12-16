@@ -1,0 +1,18 @@
+{{- $d := hugo.Data.resources -}}
+<div class="wiki-res not-prose" data-filter>
+  <div class="wiki-res__filters" role="group" aria-label="Filter by tag">
+    <button type="button" class="is-on" data-tag="">All</button>
+    {{- range $d.tags }}<button type="button" data-tag="{{ . }}">{{ . }}</button>{{ end }}
+  </div>
+  <p class="wiki-res__count"><span data-count>{{ len $d.items }}</span> resources</p>
+  <div class="wiki-cards wiki-cards--wide">
+    {{- range $d.items }}
+    <a class="wiki-card" href="{{ .url }}" target="_blank" rel="noopener" data-tags="{{ delimit .tags " " }}" style="--accent: {{ .color | default "#fd84ef" | safeCSS }}">
+      <strong>{{ .title }}</strong>
+      {{ with .author }}<em class="wiki-card__meta">by {{ . }}</em>{{ end }}
+      <span>{{ .description }}</span>
+      <div class="cs-tags">{{ range .tags }}<span class="cs-chip">{{ . }}</span>{{ end }}</div>
+    </a>
+    {{- end }}
+  </div>
+</div>

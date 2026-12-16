@@ -1,0 +1,37 @@
+/* Cyberspace, sampled from panko's pixel banners (Pankobanner / pankobanner2 / hangingaround)
+   neutral: night-sky navy, 800 = #060730 page bg, 700 = #141452 surface
+   primary: bubblegum pink #fd84ef at 400   secondary: violet #8a37db at 500
+   extra accents in custom.css: sky cyan #87e1fe, star orange #ff8a3d */
+:root {
+  --color-neutral: 255, 255, 255;
+  --color-neutral-50: 249, 246, 255;
+  --color-neutral-100: 240, 232, 253;
+  --color-neutral-200: 226, 212, 250;
+  --color-neutral-300: 190, 172, 237;
+  --color-neutral-400: 150, 136, 210;
+  --color-neutral-500: 105, 92, 170;
+  --color-neutral-600: 62, 52, 130;
+  --color-neutral-700: 20, 20, 82;
+  --color-neutral-800: 6, 7, 48;
+  --color-neutral-900: 2, 3, 30;
+  --color-primary-50: 253, 242, 255;
+  --color-primary-100: 249, 225, 254;
+  --color-primary-200: 248, 197, 253;
+  --color-primary-300: 248, 159, 248;
+  --color-primary-400: 253, 132, 239;
+  --color-primary-500: 232, 100, 222;
+  --color-primary-600: 196, 72, 190;
+  --color-primary-700: 150, 50, 150;
+  --color-primary-800: 100, 30, 105;
+  --color-primary-900: 56, 18, 67;
+  --color-secondary-50: 246, 236, 255;
+  --color-secondary-100: 233, 194, 250;
+  --color-secondary-200: 220, 170, 245;
+  --color-secondary-300: 194, 104, 225;
+  --color-secondary-400: 160, 72, 230;
+  --color-secondary-500: 138, 55, 219;
+  --color-secondary-600: 110, 40, 190;
+  --color-secondary-700: 82, 30, 150;
+  --color-secondary-800: 50, 24, 103;
+  --color-secondary-900: 30, 14, 70;
+}

@@ -1,0 +1,645 @@
+[
+ {
+  "id": "vts",
+  "label": "VTube Studio",
+  "description": "Standard Live2D parameters for VTube Studio face tracking. Works with webcam or iPhone. Covers eyes, brows, mouth, head rotation, body, and hair.",
+  "groups": [
+   {
+    "group": "Eyes",
+    "note": "Keep L/R independent: enables winks and asymmetric expressions. Link via expression blend, not parameter lock.",
+    "rows": [
+     {
+      "param": "EyeOpen",
+      "range": "0 – 1",
+      "notes": "0 = fully closed, 1 = fully open. Blink drives this to 0."
+     },
+     {
+      "param": "EyeSmile",
+      "range": "0 – 1",
+      "notes": "Happy crescent shape. Layered on top of open value."
+     },
+     {
+      "param": "EyeBallX",
+      "range": "-1 – 1",
+      "notes": "Pupil left/right. Keep range subtle (~±0.8) for natural look."
+     },
+     {
+      "param": "EyeBallY",
+      "range": "-1 – 1",
+      "notes": "Pupil up/down. Invert if tracking feels backwards."
+     }
+    ]
+   },
+   {
+    "group": "Eyebrows",
+    "note": "Keep L/R independent! Brows carry most of the emotional weight. Spend time on FORM and ANGLE for expressive range.",
+    "rows": [
+     {
+      "param": "BrowY",
+      "range": "-1 – 1",
+      "notes": "Up/down, the main expression driver. -1 angry, 1 surprised."
+     },
+     {
+      "param": "BrowX",
+      "range": "-1 – 1",
+      "notes": "Horizontal shift (inward/outward)."
+     },
+     {
+      "param": "BrowForm",
+      "range": "-1 – 1",
+      "notes": "Shape: flat, arched or angry."
+     },
+     {
+      "param": "BrowAngle",
+      "range": "-1 – 1",
+      "notes": "Tilts the brow so the inner end moves on its own."
+     }
+    ]
+   },
+   {
+    "group": "Mouth",
+    "note": "Basic lipsync uses MouthOpen. VBridger and PerfectSync use separate viseme params (see the VBridger tab).",
+    "rows": [
+     {
+      "param": "MouthForm",
+      "range": "-1 – 1",
+      "notes": "-1 = sad frown, 0 = neutral flat, 1 = smile."
+     },
+     {
+      "param": "MouthOpen",
+      "range": "0 – 1",
+      "notes": "Jaw drop for talking/singing. Main lipsync driver."
+     },
+     {
+      "param": "MouthX",
+      "range": "0 – 1",
+      "notes": "mouth side to side."
+     }
+    ]
+   },
+   {
+    "group": "Head",
+    "note": "VTube Studio maps head rotation from tracking directly to these params.",
+    "rows": [
+     {
+      "param": "AngleX",
+      "range": "-30 – 30",
+      "notes": "Head turn left/right (yaw). -30 = left, 30 = right."
+     },
+     {
+      "param": "AngleY",
+      "range": "-30 – 30",
+      "notes": "Head tilt up/down (pitch). -30 = down, 30 = up."
+     },
+     {
+      "param": "AngleZ",
+      "range": "-30 – 30",
+      "notes": "Head roll left/right. -30 = tilt left, 30 = tilt right."
+     }
+    ]
+   },
+   {
+    "group": "Body",
+    "note": "Body movement is usually driven by head angle with a reduced multiplier for natural feel.",
+    "rows": [
+     {
+      "param": "BodyAngleX",
+      "range": "-10 – 10",
+      "notes": "Body sway left/right. Usually mapped from AngleX at ~30%."
+     },
+     {
+      "param": "BodyAngleY",
+      "range": "-10 – 10",
+      "notes": "Body lean forward/back."
+     },
+     {
+      "param": "BodyAngleZ",
+      "range": "-10 – 10",
+      "notes": "Body roll. Follows head roll, reduced ratio."
+     },
+     {
+      "param": "Breath",
+      "range": "0 – 1",
+      "notes": "Breathing cycle. VTS drives this automatically with idle animation."
+     }
+    ]
+   },
+   {
+    "group": "Hair & accessories",
+    "note": "Physics handles these at runtime in VTS. eter values set rest positions and blend shapes.",
+    "rows": [
+     {
+      "param": "HairFront",
+      "range": "-1 – 1",
+      "notes": "Front hair swing. Used with physics pendulum."
+     },
+     {
+      "param": "HairSide",
+      "range": "-1 – 1",
+      "notes": "Side hair swing. Independent L/R if rigged separately."
+     },
+     {
+      "param": "HairBack",
+      "range": "-1 – 1",
+      "notes": "Back hair swing."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vbridger",
+  "label": "VBridger",
+  "description": "VBridger by pipuproductions routes iPhone ARKit data through a custom pipeline into VTube Studio. It uses a specific set of simplified output parameters, not all 52 raw ARKit blendshapes.",
+  "groups": [
+   {
+    "group": "Eyes",
+    "note": "ARKit blink 1 = closed, Live2D EyeOpen 1 = open. VBridger inverts this for you; check it in the curve editor.",
+    "rows": [
+     {
+      "param": "EyeOpen",
+      "formula": ".5 + ((eyeBlink_L * - .8) + (eyeWide_L * .8)) ",
+      "range": "0 – 1",
+      "notes": "Left eye blink (inverted → EyeLOpen). 1 = fully closed in ARKit."
+     },
+     {
+      "param": "EyeSmile",
+      "formula": "0 – 1",
+      "notes": "Happy crescent shape. Layered on top of open value."
+     },
+     {
+      "param": "EyeballX",
+      "formula": "MATH BASED",
+      "range": "0 – 1",
+      "notes": "Eye Left Right"
+     },
+     {
+      "param": "EyeballY",
+      "formula": "MATH BASED",
+      "range": "0 – 1",
+      "notes": "Eye look up down."
+     },
+     {
+      "param": "EyeSquint",
+      "formula": "eyeSquint",
+      "range": "0 – 1",
+      "notes": "eye squint / narrowing."
+     },
+     {
+      "param": "EyeWide",
+      "formula": "eyeWide",
+      "range": "0 – 1",
+      "notes": "eye wide / surprised open."
+     }
+    ]
+   },
+   {
+    "group": "Eyebrows",
+    "note": "Inner and outer brow move separately. Use both for arching and frowning.",
+    "rows": [
+     {
+      "param": "BrowDownLeft",
+      "formula": "browDownLeft",
+      "range": "0 – 1",
+      "notes": "Left brow pull down (angry, concerned)."
+     },
+     {
+      "param": "BrowDownRight",
+      "formula": "browDownRight",
+      "range": "0 – 1",
+      "notes": "Right brow pull down."
+     },
+     {
+      "param": "BrowInnerUp",
+      "formula": "browInnerUp",
+      "range": "0 – 1",
+      "notes": "Inner brow raise (worried, surprised inner)."
+     },
+     {
+      "param": "BrowOuterUpLeft",
+      "formula": "browOuterUpLeft",
+      "range": "0 – 1",
+      "notes": "Left outer brow raise."
+     },
+     {
+      "param": "BrowOuterUpRight",
+      "formula": "browOuterUpRight",
+      "range": "0 – 1",
+      "notes": "Right outer brow raise."
+     }
+    ]
+   },
+   {
+    "group": "Cheeks & nose",
+    "note": "Cheeks rise with a smile. Link to MouthSmile for automatic squish.",
+    "rows": [
+     {
+      "param": "CheekPuff",
+      "formula": "cheekPuff",
+      "range": "0 – 1",
+      "notes": "Cheek inflation."
+     },
+     {
+      "param": "CheekSquintLeft",
+      "formula": "cheekSquintLeft",
+      "range": "0 – 1",
+      "notes": "Left cheek raise / smile squish."
+     },
+     {
+      "param": "CheekSquintRight",
+      "formula": "cheekSquintRight",
+      "range": "0 – 1",
+      "notes": "Right cheek raise."
+     },
+     {
+      "param": "NoseSneerLeft",
+      "formula": "noseSneerLeft",
+      "range": "0 – 1",
+      "notes": "Left nostril flare / sneer."
+     },
+     {
+      "param": "NoseSneerRight",
+      "formula": "noseSneerRight",
+      "range": "0 – 1",
+      "notes": "Right nostril flare."
+     }
+    ]
+   },
+   {
+    "group": "Mouth & jaw",
+    "note": "The core VBridger params. Give each its own deformation; don't reuse deformers between shapes.",
+    "rows": [
+     {
+      "param": "JawOpen",
+      "range": "0 – 1",
+      "notes": "Jaw drop. Main lipsync driver. Controls the lowering of the jaw."
+     },
+     {
+      "param": "MouthOpen",
+      "range": "0 – 1",
+      "notes": "Jaw drop. Main lipsync driver. Controls the lowering of the jaw."
+     },
+     {
+      "param": "MouthSmile",
+      "range": "0 – 1",
+      "notes": "Lips pucker forward, as in \"woo\"."
+     },
+     {
+      "param": "MouthFunnel",
+      "range": "0 – 1",
+      "notes": "Lips pucker forward, as in \"woo\"."
+     },
+     {
+      "param": "MouthPucker",
+      "range": "-1 – 1",
+      "notes": "How tightly the lips are pursed together. Negative = relaxed, positive = tight."
+     },
+     {
+      "param": "MouthPressLipOpen",
+      "range": "-1 – 1",
+      "notes": "Pressure/tension of lips pressed together while slightly open."
+     },
+     {
+      "param": "MouthShrug",
+      "range": "0 – 1",
+      "notes": "Vertical movement of the lips, pulling them up or down."
+     },
+     {
+      "param": "MouthX",
+      "range": "-1 – 1",
+      "notes": "Horizontal movement of the mouth. -1 = left, 1 = right."
+     },
+     {
+      "param": "MouthPuckerWiden",
+      "range": "-1 – 1",
+      "notes": "Shapes and widens the mouth at once. -1 = wide, 1 = puckered."
+     }
+    ]
+   },
+   {
+    "group": "Tongue",
+    "note": "Requires a separate tongue mesh layer in the model. ARKit only gives one tongue blendshape, so rig it into the face angle or mouth x",
+    "rows": [
+     {
+      "param": "TongueOut",
+      "formula": "tongueOut",
+      "range": "0 – 1",
+      "notes": "Tongue protrusion. Needs ParamTongueOut in the model."
+     }
+    ]
+   }
+  ],
+  "attribution": {
+   "label": "VBridger by pipuproductions",
+   "url": "https://store.steampowered.com/app/1898830/VBridger/"
+  }
+ },
+ {
+  "id": "perfectsync",
+  "label": "PerfectSync",
+  "description": "PerfectSync by soultyragevin is a different approach, it maps all 52 raw ARKit blendshapes directly to individually-rigged Live2D parameters. Every blendshape needs its own mesh deformation in Cubism.",
+  "groups": [
+   {
+    "group": "Eyes",
+    "note": "7 blendshapes per eye, each with its own deformation. eyeBlink 1 = closed, so invert it for eye open.",
+    "rows": [
+     {
+      "param": "eyeBlinkLeft",
+      "range": "0 – 1",
+      "notes": "Left eye blink. 1 = fully closed. Invert to drive EyeLOpen."
+     },
+     {
+      "param": "eyeBlinkRight",
+      "range": "0 – 1",
+      "notes": "Right eye blink."
+     },
+     {
+      "param": "eyeLookUpLeft",
+      "range": "0 – 1",
+      "notes": "Left eye look up."
+     },
+     {
+      "param": "eyeLookUpRight",
+      "range": "0 – 1",
+      "notes": "Right eye look up."
+     },
+     {
+      "param": "eyeLookDownLeft",
+      "range": "0 – 1",
+      "notes": "Left eye look down."
+     },
+     {
+      "param": "eyeLookDownRight",
+      "range": "0 – 1",
+      "notes": "Right eye look down."
+     },
+     {
+      "param": "eyeLookInLeft",
+      "range": "0 – 1",
+      "notes": "Left eye look inward (toward nose)."
+     },
+     {
+      "param": "eyeLookInRight",
+      "range": "0 – 1",
+      "notes": "Right eye look inward."
+     },
+     {
+      "param": "eyeLookOutLeft",
+      "range": "0 – 1",
+      "notes": "Left eye look outward."
+     },
+     {
+      "param": "eyeLookOutRight",
+      "range": "0 – 1",
+      "notes": "Right eye look outward."
+     },
+     {
+      "param": "eyeSquintLeft",
+      "range": "0 – 1",
+      "notes": "Left eye squint, top lid presses down."
+     },
+     {
+      "param": "eyeSquintRight",
+      "range": "0 – 1",
+      "notes": "Right eye squint."
+     },
+     {
+      "param": "eyeWideLeft",
+      "range": "0 – 1",
+      "notes": "Left eye wide / surprised open."
+     },
+     {
+      "param": "eyeWideRight",
+      "range": "0 – 1",
+      "notes": "Right eye wide."
+     }
+    ]
+   },
+   {
+    "group": "Eyebrows",
+    "note": "5 brow blendshapes. BrowInnerUp is shared (both inner brows), outer ups are per-side.",
+    "rows": [
+     {
+      "param": "browDownLeft",
+      "range": "0 – 1",
+      "notes": "Left brow pulls down (angry, worried)."
+     },
+     {
+      "param": "browDownRight",
+      "range": "0 – 1",
+      "notes": "Right brow pull down."
+     },
+     {
+      "param": "browInnerUp",
+      "range": "0 – 1",
+      "notes": "Both inner brows rise (worried, surprised)."
+     },
+     {
+      "param": "browOuterUpLeft",
+      "range": "0 – 1",
+      "notes": "Left outer brow raise."
+     },
+     {
+      "param": "browOuterUpRight",
+      "range": "0 – 1",
+      "notes": "Right outer brow raise."
+     }
+    ]
+   },
+   {
+    "group": "Cheeks & nose",
+    "note": "5 shapes. Link cheekSquint to mouthSmile for automatic squish.",
+    "rows": [
+     {
+      "param": "cheekPuff",
+      "range": "0 – 1",
+      "notes": "Both cheeks inflate simultaneously."
+     },
+     {
+      "param": "cheekSquintLeft",
+      "range": "0 – 1",
+      "notes": "Left cheek rises under the eye when smiling."
+     },
+     {
+      "param": "cheekSquintRight",
+      "range": "0 – 1",
+      "notes": "Right cheek raise."
+     },
+     {
+      "param": "noseSneerLeft",
+      "range": "0 – 1",
+      "notes": "Left nostril flare / sneer."
+     },
+     {
+      "param": "noseSneerRight",
+      "range": "0 – 1",
+      "notes": "Right nostril flare."
+     }
+    ]
+   },
+   {
+    "group": "Jaw",
+    "note": "4 jaw blendshapes. jawOpen is the main lipsync driver.",
+    "rows": [
+     {
+      "param": "jawOpen",
+      "range": "0 – 1",
+      "notes": "Jaw drop. Main lipsync driver."
+     },
+     {
+      "param": "jawForward",
+      "range": "0 – 1",
+      "notes": "Jaw jut forward."
+     },
+     {
+      "param": "jawLeft",
+      "range": "0 – 1",
+      "notes": "Jaw shift left."
+     },
+     {
+      "param": "jawRight",
+      "range": "0 – 1",
+      "notes": "Jaw shift right."
+     }
+    ]
+   },
+   {
+    "group": "Mouth",
+    "note": "24 mouth blendshapes, each its own deformation. Shared warp deformers will fight each other.",
+    "rows": [
+     {
+      "param": "mouthClose",
+      "range": "0 – 1",
+      "notes": "Lips pressing together against jaw drop."
+     },
+     {
+      "param": "mouthFunnel",
+      "range": "0 – 1",
+      "notes": "Lips round forward (\"woo\")."
+     },
+     {
+      "param": "mouthPucker",
+      "range": "0 – 1",
+      "notes": "Lips tightly pursed (kiss)."
+     },
+     {
+      "param": "mouthLeft",
+      "range": "0 – 1",
+      "notes": "Whole mouth shifts left."
+     },
+     {
+      "param": "mouthRight",
+      "range": "0 – 1",
+      "notes": "Whole mouth shifts right."
+     },
+     {
+      "param": "mouthSmileLeft",
+      "range": "0 – 1",
+      "notes": "Left corner smile pull up."
+     },
+     {
+      "param": "mouthSmileRight",
+      "range": "0 – 1",
+      "notes": "Right corner smile pull up."
+     },
+     {
+      "param": "mouthFrownLeft",
+      "range": "0 – 1",
+      "notes": "Left corner frown pull down."
+     },
+     {
+      "param": "mouthFrownRight",
+      "range": "0 – 1",
+      "notes": "Right corner frown pull down."
+     },
+     {
+      "param": "mouthDimpleLeft",
+      "range": "0 – 1",
+      "notes": "Left cheek dimple on smile."
+     },
+     {
+      "param": "mouthDimpleRight",
+      "range": "0 – 1",
+      "notes": "Right cheek dimple."
+     },
+     {
+      "param": "mouthStretchLeft",
+      "range": "0 – 1",
+      "notes": "Left corner pulls outward (grimace)."
+     },
+     {
+      "param": "mouthStretchRight",
+      "range": "0 – 1",
+      "notes": "Right corner pull outward."
+     },
+     {
+      "param": "mouthRollLower",
+      "range": "0 – 1",
+      "notes": "Lower lip tucks inward."
+     },
+     {
+      "param": "mouthRollUpper",
+      "range": "0 – 1",
+      "notes": "Upper lip tucks inward."
+     },
+     {
+      "param": "mouthShrugLower",
+      "range": "0 – 1",
+      "notes": "Lower lip pushes out (pout)."
+     },
+     {
+      "param": "mouthShrugUpper",
+      "range": "0 – 1",
+      "notes": "Upper lip pushes outward."
+     },
+     {
+      "param": "mouthPressLeft",
+      "range": "0 – 1",
+      "notes": "Left lip press upward."
+     },
+     {
+      "param": "mouthPressRight",
+      "range": "0 – 1",
+      "notes": "Right lip press upward."
+     },
+     {
+      "param": "mouthLowerDownLeft",
+      "range": "0 – 1",
+      "notes": "Lower lip pulls down left."
+     },
+     {
+      "param": "mouthLowerDownRight",
+      "range": "0 – 1",
+      "notes": "Lower lip pulls down right."
+     },
+     {
+      "param": "mouthUpperUpLeft",
+      "range": "0 – 1",
+      "notes": "Upper lip pulls up on the left (sneer)."
+     },
+     {
+      "param": "mouthUpperUpRight",
+      "range": "0 – 1",
+      "notes": "Upper lip pulls up right."
+     }
+    ]
+   },
+   {
+    "group": "Tongue",
+    "note": "Single blendshape. Requires a dedicated tongue mesh layer in the model.",
+    "rows": [
+     {
+      "param": "tongueOut",
+      "range": "0 – 1",
+      "notes": "Tongue protrusion. Needs its own mesh layer."
+     }
+    ]
+   }
+  ],
+  "attribution": {
+   "label": "PerfectSync by soultyragevin",
+   "url": "https://soultyragevin.itch.io/perfectsync-live2d"
+  },
+  "note": "PerfectSync uses the same 52 ARKit blendshape names as the table below. The difference from VBridger is the pipeline: PerfectSync maps blendshapes directly without VBridger's curve/formula layer. Each param must be individually rigged, do not reuse deformers."
+ }
+]

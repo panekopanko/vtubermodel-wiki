@@ -1,0 +1,171 @@
+[
+ {
+  "id": "live",
+  "group": "1. Set up the check",
+  "text": "Ask for a **live check**: a video call or screen share with the model running on real face tracking. A pre-made showcase video is animated by hand and hides problems."
+ },
+ {
+  "id": "physics",
+  "group": "1. Set up the check",
+  "text": "Ask the rigger to keep physics normal and ignore the hair bounce for now. Watch the face, mouth and body, not the movement around them."
+ },
+ {
+  "id": "talk",
+  "group": "2. The one-minute talk test",
+  "text": "Ask the rigger to **talk for a full minute straight**, normally, like they would on stream. Don't let them perform or exaggerate."
+ },
+ {
+  "id": "keepup",
+  "group": "2. The one-minute talk test",
+  "text": "The mouth keeps up with the speech, with no jitter, flicker or freezing half-open."
+ },
+ {
+  "id": "close",
+  "group": "2. The one-minute talk test",
+  "text": "The mouth closes fully between words, with no gap, stray line or teeth showing."
+ },
+ {
+  "id": "inside",
+  "group": "2. The one-minute talk test",
+  "text": "Teeth, tongue and the inside of the mouth stay inside the lips the whole time."
+ },
+ {
+  "id": "natural",
+  "group": "2. The one-minute talk test",
+  "text": "It looks like someone talking, not a mouth flapping open and shut. If it bothers you after a minute, it'll bother you after a three-hour stream."
+ },
+ {
+  "id": "shapes",
+  "group": "3. Mouth shapes",
+  "text": "Ask for each shape one at a time: smile, frown, wide open (A), rounded (O), stretched (E), and talking while smiling."
+ },
+ {
+  "id": "corners",
+  "group": "3. Mouth shapes",
+  "text": "Mouth **corners** stay attached and soft: no sharp points, gaps or lines breaking at the edges."
+ },
+ {
+  "id": "lines",
+  "group": "3. Mouth shapes",
+  "text": "Line weight stays even, and the lips don't thin out or tear at the extremes."
+ },
+ {
+  "id": "combo",
+  "group": "3. Mouth shapes",
+  "text": "Mixed shapes (smile + open, frown + open) still look like one mouth, not two shapes fighting."
+ },
+ {
+  "id": "method",
+  "group": "3. Mouth shapes",
+  "text": "The mouth opens the way you agreed: upward (Japanese method) or following the jaw (Western method).",
+  "link": {
+   "label": "Mouth methods",
+   "path": "/live2d/face-parameters/#mouth-opening-japanese-vs-western-method"
+  }
+ },
+ {
+  "id": "angles",
+  "group": "4. The four angles and the corners",
+  "text": "Turn the head fully **left, right, up and down**. Hold each one for a few seconds."
+ },
+ {
+  "id": "diag",
+  "group": "4. The four angles and the corners",
+  "text": "Then the **corners**: up-left, up-right, down-left, down-right. These diagonal angles are where cheap rigs break."
+ },
+ {
+  "id": "features",
+  "group": "4. The four angles and the corners",
+  "text": "Eyes, nose, mouth and brows stay on the face and keep their shape. Nothing slides off the edge or flattens."
+ },
+ {
+  "id": "outline",
+  "group": "4. The four angles and the corners",
+  "text": "The face outline stays smooth, with no dents, bulges or a chin that changes shape."
+ },
+ {
+  "id": "talkangle",
+  "group": "4. The four angles and the corners",
+  "text": "Talk and make mouth shapes **at each angle and corner**. Mouth shapes that look fine facing forward often fall apart when turned."
+ },
+ {
+  "id": "hairgap",
+  "group": "4. The four angles and the corners",
+  "text": "Hair layers stay together at every angle, with no gaps showing the head or background between them."
+ },
+ {
+  "id": "neckjoin",
+  "group": "5. Neck",
+  "text": "Tilt and turn the head: the neck stays joined to the head and body, with no visible seam or gap under the chin."
+ },
+ {
+  "id": "neckjaw",
+  "group": "5. Neck",
+  "text": "Open the mouth wide at each angle. The chin and jaw don't pull away from the neck."
+ },
+ {
+  "id": "collar",
+  "group": "5. Neck",
+  "text": "Collars, chokers and hair don't cut into the neck or float in front of it."
+ },
+ {
+  "id": "shoulder",
+  "group": "6. Shoulders, armpits and elbows",
+  "text": "Turn and lean the body: shoulders stay round and don't pinch, flatten or pop out of the sleeve."
+ },
+ {
+  "id": "armpit",
+  "group": "6. Shoulders, armpits and elbows",
+  "text": "**Armpits**: no holes, stretched texture or background showing where the arm meets the body."
+ },
+ {
+  "id": "elbow",
+  "group": "6. Shoulders, armpits and elbows",
+  "text": "**Elbows** (if the arms move): they bend without folding flat, thinning into a noodle or detaching the forearm."
+ },
+ {
+  "id": "hands",
+  "group": "6. Shoulders, armpits and elbows",
+  "text": "Hands and sleeves stay attached to the arm at every position."
+ },
+ {
+  "id": "cliphair",
+  "group": "7. Clipping",
+  "text": "Hair doesn't pass through the face, ears or shoulders in any position."
+ },
+ {
+  "id": "clipbody",
+  "group": "7. Clipping",
+  "text": "Arms, hands and accessories don't pass through the body or clothes."
+ },
+ {
+  "id": "cliplayer",
+  "group": "7. Clipping",
+  "text": "Clothing layers stay in order: the jacket stays over the shirt, the shirt over the body."
+ },
+ {
+  "id": "blink",
+  "group": "7. Clipping",
+  "text": "Blink both eyes and each one alone: lids close fully, with no eye white or lash gaps showing."
+ },
+ {
+  "id": "toggles",
+  "group": "8. Wrap up",
+  "text": "Every expression, toggle and outfit you paid for turns on **and off** cleanly."
+ },
+ {
+  "id": "physicslast",
+  "group": "8. Wrap up",
+  "text": "Now check the physics: hair and accessories settle, don't jitter at rest and don't fly through the body."
+ },
+ {
+  "id": "notes",
+  "group": "8. Wrap up",
+  "text": "Write down every problem with a screenshot or timestamp and send it as **one list** within the revision window."
+ },
+ {
+  "id": "files",
+  "group": "8. Wrap up",
+  "text": "Before paying the final part, confirm you'll get every file you agreed on: model files, textures, physics, VTube Studio settings, and the PSD if included."
+ }
+]

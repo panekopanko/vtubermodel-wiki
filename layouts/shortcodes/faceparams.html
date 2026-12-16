@@ -1,0 +1,20 @@
+{{- $sets := hugo.Data.faceparams -}}
+<div class="wiki-tabs not-prose" data-tabs>
+  <div class="wiki-tabs__bar" role="tablist">
+    {{- range $i, $s := $sets }}<button type="button" role="tab" aria-selected="{{ cond (eq $i 0) "true" "false" }}" data-tab="{{ .id }}">{{ .label }}</button>{{ end }}
+  </div>
+  {{- range $i, $s := $sets }}
+  <div class="wiki-tabs__panel" role="tabpanel" data-panel="{{ .id }}"{{ if ne $i 0 }} hidden{{ end }}>
+    <p class="wiki-tabs__desc">{{ .description }}{{ with .attribution }} <a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>.{{ end }}</p>
+    {{ with .note }}<p class="wiki-tabs__note">{{ . }}</p>{{ end }}
+    {{- range .groups }}
+    <h4>{{ .group }}</h4>
+    {{ with .note }}<p class="wiki-tabs__note">{{ . }}</p>{{ end }}
+    <div class="wiki-table"><table>
+      <thead><tr><th>Parameter</th>{{ if (index .rows 0).formula }}<th>VBridger formula</th>{{ end }}<th>Range</th><th>Notes</th></tr></thead>
+      <tbody>{{ range .rows }}<tr><td><code>{{ .param }}</code></td>{{ with .formula }}<td><code>{{ . }}</code></td>{{ end }}<td>{{ .range }}</td><td>{{ .notes }}</td></tr>{{ end }}</tbody>
+    </table></div>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>

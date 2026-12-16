@@ -1,0 +1,241 @@
+{
+ "live2dRig": {
+  "low": 200,
+  "high": 700
+ },
+ "rigTiers": [
+  {
+   "id": "basic",
+   "label": "Basic",
+   "desc": "Face tracking, core expressions, body toggle",
+   "low": 200,
+   "high": 450
+  },
+  {
+   "id": "standard",
+   "label": "Standard",
+   "desc": "+ physics hair/clothing, expressions, idle animations",
+   "low": 400,
+   "high": 800
+  },
+  {
+   "id": "advanced",
+   "label": "Advanced",
+   "desc": "+ PerfectSync, custom physics chains, full-body lean",
+   "low": 800,
+   "high": 1600
+  }
+ ],
+ "model3d": {
+  "low": 500,
+  "high": 2500
+ },
+ "modelTypes": [
+  {
+   "id": "pngtuber",
+   "label": "PNGtuber",
+   "emoji": "🖼",
+   "desc": "Static or reactive PNGs, no rigging",
+   "low": 50,
+   "high": 300
+  },
+  {
+   "id": "premade",
+   "label": "Premade / Adopt",
+   "emoji": "🛍",
+   "desc": "Buy an existing fully-made model design",
+   "low": 50,
+   "high": 500
+  },
+  {
+   "id": "live2d",
+   "label": "Live2D",
+   "emoji": "🎭",
+   "desc": "Custom art and a 2D rig. The most common choice",
+   "low": 500,
+   "high": 1500
+  },
+  {
+   "id": "3d",
+   "label": "3D Model",
+   "emoji": "🧊",
+   "desc": "Custom 3D VRM. Needs a stronger PC",
+   "low": 500,
+   "high": 3000
+  }
+ ],
+ "extras": [
+  {
+   "id": "refsheet",
+   "label": "Reference sheet",
+   "desc": "Full-colour character reference for artists",
+   "low": 80,
+   "high": 300
+  },
+  {
+   "id": "outfit",
+   "label": "Extra outfit (×1)",
+   "desc": "Additional art + rig for Live2D, or alt skin",
+   "low": 150,
+   "high": 450
+  },
+  {
+   "id": "emotes",
+   "label": "Emote pack (×10)",
+   "desc": "Twitch / Discord emote set",
+   "low": 150,
+   "high": 500
+  },
+  {
+   "id": "overlay",
+   "label": "Stream overlay set",
+   "desc": "Panels, webcam frame, lower thirds, scene bg",
+   "low": 100,
+   "high": 350
+  },
+  {
+   "id": "alerts",
+   "label": "Animated alerts",
+   "desc": "Follow / sub / donation animations",
+   "low": 50,
+   "high": 200
+  },
+  {
+   "id": "intro",
+   "label": "Stream intro / outro",
+   "desc": "Animated video bumper",
+   "low": 100,
+   "high": 400
+  },
+  {
+   "id": "subbage",
+   "label": "Sub badges (×5)",
+   "desc": "Twitch subscriber badge set",
+   "low": 50,
+   "high": 200
+  },
+  {
+   "id": "thumbnail",
+   "label": "Thumbnail art",
+   "desc": "Custom art for YouTube / stream thumbnails",
+   "low": 60,
+   "high": 200
+  }
+ ],
+ "hardware": [
+  {
+   "id": "webcam",
+   "label": "Webcam",
+   "desc": "Basic face tracking via webcam",
+   "low": 30,
+   "high": 100
+  },
+  {
+   "id": "iphone",
+   "label": "iPhone (used, ARKit)",
+   "desc": "Best face tracking (52 blendshapes)",
+   "low": 250,
+   "high": 550
+  },
+  {
+   "id": "bodytrack",
+   "label": "Full-body tracker set",
+   "desc": "SlimeVR or Vive trackers",
+   "low": 100,
+   "high": 350
+  },
+  {
+   "id": "streamdeck",
+   "label": "Stream Deck",
+   "desc": "Hardware macro pad for hotkeys",
+   "low": 80,
+   "high": 200
+  },
+  {
+   "id": "mic",
+   "label": "Microphone",
+   "desc": "Entry-level USB to XLR + interface",
+   "low": 50,
+   "high": 300
+  },
+  {
+   "id": "lighting",
+   "label": "Ring light / key light",
+   "desc": "Improves webcam tracking in low light",
+   "low": 20,
+   "high": 100
+  }
+ ],
+ "software": [
+  {
+   "id": "vtuberstudio",
+   "label": "VTube Studio",
+   "desc": "One-time in-app purchase",
+   "low": 0,
+   "high": 30
+  },
+  {
+   "id": "warudo",
+   "label": "Warudo (annual)",
+   "desc": "Advanced streaming app with blueprints",
+   "low": 0,
+   "high": 0
+  },
+  {
+   "id": "vbridger",
+   "label": "VBridger (annual)",
+   "desc": "ARKit bridge for PerfectSync",
+   "low": 10,
+   "high": 20
+  },
+  {
+   "id": "obs",
+   "label": "OBS / Streamlabs",
+   "desc": "Free streaming software",
+   "low": 0,
+   "high": 0
+  }
+ ],
+ "ranges": [
+  {
+   "label": "PNGtuber",
+   "range": "$50 – $300",
+   "note": "Lowest cost entry, no rigging"
+  },
+  {
+   "label": "Premade / Adopt",
+   "range": "$50 – $500",
+   "note": "Ready-made, limited customization"
+  },
+  {
+   "label": "Live2D (basic rig)",
+   "range": "$600 – $1,250",
+   "note": "Art + basic rigging bundle"
+  },
+  {
+   "label": "Live2D (full rig)",
+   "range": "$1,000 – $2,300",
+   "note": "Art + advanced PerfectSync rig"
+  },
+  {
+   "label": "3D Model",
+   "range": "$500 – $3,000+",
+   "note": "Highly variable, check topology"
+  },
+  {
+   "label": "Emote pack (×10)",
+   "range": "$150 – $500",
+   "note": "Per artist, style varies a lot"
+  },
+  {
+   "label": "Stream overlay",
+   "range": "$100 – $350",
+   "note": "Panels + frames + alerts"
+  },
+  {
+   "label": "iPhone (ARKit)",
+   "range": "$250 – $550",
+   "note": "Used. Best face tracking"
+  }
+ ]
+}

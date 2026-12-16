@@ -1,0 +1,8 @@
+{{- with index hugo.Data.videos .RelPermalink }}
+<section class="wiki-videos" aria-label="Video tutorials">
+  <p class="wiki-videos__title">{{ partial "icon.html" "youtube" }} Video tutorials</p>
+  <div class="wiki-videos__grid">
+    {{- range . }}{{ partial "wiki/video-card.html" . }}{{ end }}
+  </div>
+</section>
+{{- end }}

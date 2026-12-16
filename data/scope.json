@@ -1,0 +1,62 @@
+{
+ "deliverables": [
+  "Art / character design",
+  "Live2D rig",
+  "3D model",
+  "Art + Live2D rig (bundle)",
+  "Art + 3D model (bundle)",
+  "PNGtuber art",
+  "Emote pack",
+  "Stream overlays",
+  "Other"
+ ],
+ "apps": [
+  "VTube Studio",
+  "Warudo",
+  "VSeeFace",
+  "NizimaLIVE",
+  "VRChat",
+  "Multiple / not decided"
+ ],
+ "tracking": [
+  "Webcam (basic)",
+  "iPhone + VBridger (PerfectSync)",
+  "Android + Meowface",
+  "Not applicable",
+  "Not decided yet"
+ ],
+ "payment": [
+  "PayPal Goods & Services",
+  "Ko-fi",
+  "Stripe / card",
+  "Other"
+ ],
+ "process": [
+  {
+   "num": "01",
+   "title": "Find an artist",
+   "body": "Browse VGen, X or Cara. Look for consistent recent work, not one standout piece. For rigs, watch motion demos."
+  },
+  {
+   "num": "02",
+   "title": "Send an interest message",
+   "body": "A short message asking about availability before sending your full brief. This respects their time and checks if they're even open.",
+   "highlight": true
+  },
+  {
+   "num": "03",
+   "title": "Send your scope",
+   "body": "If they're open, send your scope document so they can quote a price, timeline and what's included."
+  },
+  {
+   "num": "04",
+   "title": "Get a quote",
+   "body": "The artist responds with a price and timeline based on your scope. Ask any clarifying questions here before agreeing."
+  },
+  {
+   "num": "05",
+   "title": "Pay & commission",
+   "body": "Agree terms in writing, pay a deposit or in full via a protected method (PayPal Goods & Services, not Friends & Family), and keep records."
+  }
+ ]
+}

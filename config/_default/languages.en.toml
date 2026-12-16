@@ -1,0 +1,25 @@
+disabled = false
+locale = "en-GB"
+label = "English"
+weight = 1
+title = "vtubermodel.wiki"
+copyright = "© 2026 vtubermodel.wiki · free and open, written by [panekopanko](https://panekopanko.se)"
+
+[params]
+  displayName = "EN"
+  isoCode = "en"
+  rtl = false
+  dateFormat = "2 January 2006"
+  description = "The free guide to VTuber models: commissioning Live2D and 3D models safely, rigging parameters, PerfectSync, face tracking, Warudo, VRM and streaming. By panekopanko."
+
+[params.author]
+  name = "panekopanko"
+  image = "img/panekopanko.webp"
+  headline = "Swedish hacker VTuber and 3D artist from Stockholm"
+  links = [
+    { link = "https://panekopanko.se" },
+    { twitch = "https://twitch.tv/panekopanko" },
+    { youtube = "https://youtube.com/@panekopanko" },
+    { x-twitter = "https://twitter.com/panekopanko" },
+    { discord = "https://discord.gg/panekopanko" },
+  ]

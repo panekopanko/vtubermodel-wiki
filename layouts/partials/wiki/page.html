@@ -1,0 +1,51 @@
+{{- $showToc := in .TableOfContents "<li" -}}
+<div class="wiki{{ if not $showToc }} wiki--notoc{{ end }}">
+  <aside class="wiki__side print:hidden">
+    <button class="wiki__navtoggle" type="button" aria-expanded="false" aria-controls="wiki-nav-panel">☰ Browse the wiki</button>
+    <div id="wiki-nav-panel" class="wiki__navpanel">
+      {{ partial "wiki/sidebar.html" . }}
+    </div>
+  </aside>
+
+  <article class="wiki__main">
+    <header class="wiki__head">
+      {{ partial "breadcrumbs.html" . }}
+      <h1 class="wiki__title">{{ .Title | emojify }}</h1>
+      {{ with .Params.lead }}<p class="wiki__lead">{{ . }}</p>{{ end }}
+    </header>
+    {{ if $showToc }}
+      <details class="wiki__toc-mobile print:hidden">
+        <summary>On this page</summary>
+        {{ .TableOfContents }}
+      </details>
+    {{ end }}
+    {{ partial "wiki/videos.html" . }}
+    <div class="article-content prose dark:prose-invert max-w-none wiki__body">
+      {{ .Content }}
+    </div>
+    {{ if and .IsSection (not .IsHome) (not (index hugo.Data.hubs .Section)) .RegularPages }}
+      <section class="wiki-children">
+        <h2 class="wiki-children__title">Pages in this section</h2>
+        <div class="wiki-cards">
+          {{ range .RegularPages.ByWeight }}
+            <a class="wiki-card" href="{{ .RelPermalink }}">
+              <strong>{{ .LinkTitle }}</strong>
+              {{ with .Description }}<span>{{ . }}</span>{{ end }}
+            </a>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+    {{ partial "wiki/prevnext.html" . }}
+    <p class="wiki__edit print:hidden">Spotted something wrong or out of date? Tell <a href="https://panekopanko.se" target="_blank" rel="noopener">panko</a> on <a href="https://discord.gg/panekopanko" target="_blank" rel="noopener">Discord</a>.</p>
+  </article>
+
+  {{ if $showToc }}
+  <aside class="wiki__toc print:hidden">
+    <div class="wiki__toc-inner">
+      <p class="wiki__toc-title">On this page</p>
+      {{ .TableOfContents }}
+    </div>
+  </aside>
+  {{ end }}
+</div>

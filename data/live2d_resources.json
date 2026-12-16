@@ -1,0 +1,340 @@
+[
+ {
+  "id": "art-prep",
+  "label": "Art preparation guides",
+  "description": "Guides on how to separate, name, and clean up PSD layers before handing off to a rigger.",
+  "resources": [
+   {
+    "title": "Faf's Live2D Commission & Model Art Guide",
+    "author": "Faf",
+    "url": "https://docs.google.com/document/d/1Qjz_KVuqrRUH0VhQioC5GRN0k6qNzJm1U7CijYMTe5g/",
+    "type": "Guide",
+    "price": "Free",
+    "level": "Beginner – Intermediate",
+    "color": "#ff6eb4",
+    "description": "Comprehensive guide written from a rigger's perspective. Covers canvas setup, layer naming rules, folder hierarchy, blend mode compatibility, part-by-part separation (hair, eyes, mouth, body, shadows), cleanup, and commission advice for clients.",
+    "tags": [
+     "Art prep",
+     "Separation",
+     "Canvas",
+     "Layer naming"
+    ]
+   },
+   {
+    "title": "Mika's Hair Splitting & Layering Guide",
+    "author": "Mika",
+    "url": "https://twitter.com/mikakoart",
+    "type": "Guide",
+    "price": "Free",
+    "level": "Intermediate",
+    "color": "#ff9fd0",
+    "description": "In-depth thread on separating hair for Live2D rigging. Goes into strand-level splitting strategy, how to achieve a convincing 3D look through layering, and void filling at strand roots.",
+    "tags": [
+     "Hair",
+     "Separation",
+     "Physics"
+    ]
+   },
+   {
+    "title": "Himono's From-Scratch Live2D Model Course",
+    "author": "Himono",
+    "url": "https://www.youtube.com/playlist?list=PLs_wb_SkYSmx6bOI9LFDmQTfHmwVOuN6a",
+    "type": "Video series",
+    "price": "Free",
+    "level": "Intermediate – Advanced",
+    "color": "#d480ff",
+    "description": "Full model creation from sketch through rigging. Teaches art prep and rigging together so you understand why each separation decision matters. Aimed at users already comfortable with Live2D basics.",
+    "tags": [
+     "Art prep",
+     "Rigging",
+     "Full model",
+     "Video"
+    ]
+   },
+   {
+    "title": "Enma's Drawing for Live2D Playlist",
+    "author": "Enma",
+    "url": "https://www.youtube.com/@enmaart",
+    "type": "Video series",
+    "price": "Free",
+    "level": "Beginner",
+    "color": "#ff9fd0",
+    "description": "Playlist on drawing for Live2D: what to separate, converting flat art, 3D objects and face parts.",
+    "tags": [
+     "Art prep",
+     "Beginner",
+     "Video"
+    ]
+   },
+   {
+    "title": "Yueko's Cutting for Live2D Rigging VOD",
+    "author": "Yueko",
+    "url": "https://www.twitch.tv/yueko",
+    "type": "Video",
+    "price": "Free",
+    "level": "Beginner – Intermediate",
+    "color": "#ff6eb4",
+    "description": "Long-form walkthrough of cutting and void filling in practice. Shows not just what to cut but why each cut matters when the rigger starts deforming parts, good for understanding the downstream consequences of art decisions.",
+    "tags": [
+     "Art prep",
+     "Void filling",
+     "Cutting"
+    ]
+   },
+   {
+    "title": "Kujamori's Furry Model Guide",
+    "author": "Kujamori",
+    "url": "https://twitter.com/kujamori",
+    "type": "Guide",
+    "price": "Free",
+    "level": "Beginner – Intermediate",
+    "color": "#b44fff",
+    "description": "Art separation guide specifically for furry and anthropomorphic model art. Covers snouts, animal ears, tails, fur overlaps, and how non-humanoid proportions affect separation strategy.",
+    "tags": [
+     "Furry",
+     "Art prep",
+     "Separation"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sample-psds",
+  "label": "Sample models & PSDs",
+  "description": "Download these and open the PSDs to see how experienced artists name, organize, and cut their layers.",
+  "resources": [
+   {
+    "title": "Live2D Official Sample Models",
+    "author": "Live2D Inc.",
+    "url": "https://www.live2d.com/en/learn/sample/",
+    "type": "Sample files",
+    "price": "Free",
+    "level": null,
+    "color": "#b44fff",
+    "description": "Live2D's official sample models. Pick ones with PSDs to see how the layers were set up.",
+    "tags": [
+     "PSD",
+     "Sample",
+     "Official"
+    ]
+   },
+   {
+    "title": "Live2D Study Material List",
+    "author": "Community",
+    "url": "https://docs.google.com/spreadsheets/d/1M3EBfPvguUjTUNJ7HmJnuCMjGiNtJCjn5qFgfIMDfWA/",
+    "type": "Resource list",
+    "price": "Free / Mixed",
+    "level": null,
+    "color": "#b44fff",
+    "description": "Community-maintained spreadsheet of models released specifically for learning. Includes free and paid entries with notes on what each model demonstrates.",
+    "tags": [
+     "PSD",
+     "Sample",
+     "Community"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "study",
+  "label": "Study files & example projects",
+  "description": "Live2D project files made for learning. Open them in Cubism Editor to see how the rig is built.",
+  "resources": [
+   {
+    "title": "Hair Physics Example Project & Tutorial",
+    "author": "Kuroama / Cozy Forge",
+    "url": "https://kuroama-cozy-forge.itch.io/live2d-hair-physics-example-project-tutorial",
+    "type": "Study file",
+    "level": "Intermediate – Advanced",
+    "color": "#d480ff",
+    "description": "The most thorough hair physics study resource available. Covers meshing, warp deformer hierarchy, rigging technique, and physics settings for two different hair types. Includes PSD files, example CMO3 files, and tutorial videos with English voiceover.",
+    "tags": [
+     "Hair",
+     "Physics",
+     "Deformers",
+     "Meshing"
+    ]
+   },
+   {
+    "title": "Lean Example CMO3",
+    "author": "Kuroama / Cozy Forge",
+    "url": "https://kuroama-cozy-forge.itch.io/live2d-lean",
+    "type": "Study file",
+    "price": "Free / PWYW",
+    "level": "Intermediate",
+    "color": "#d480ff",
+    "description": "Open example project demonstrating forward lean rigging, head and body angles, body lean mechanics with physics linking, and shadow toggles. Pay-what-you-want. A clean, inspectable file for understanding how lean parameters are structured.",
+    "tags": [
+     "Lean",
+     "Body",
+     "Physics linking",
+     "Toggles"
+    ]
+   },
+   {
+    "title": "PerfectSync Mouth File",
+    "author": "Soulty Ragevin",
+    "url": "https://soultyragevin.itch.io/perfectsync-live2d",
+    "type": "Study file",
+    "level": "Advanced",
+    "color": "#ff6eb4",
+    "description": "2025-updated study file focused on ARKit PerfectSync mouth rigging. Includes a Live2D project file, HTML rigging guide, runtime files for VTube Studio and nizima LIVE, and preset configurations. For riggers already familiar with blendshapes who want to study a real PerfectSync mouth implementation.",
+    "tags": [
+     "PerfectSync",
+     "ARKit",
+     "Mouth",
+     "VBridger"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "video",
+  "label": "Video tutorials",
+  "description": null,
+  "resources": [
+   {
+    "title": "Live2D Tutorial",
+    "author": "YouTube",
+    "url": "https://www.youtube.com/watch?v=8epLxcu4DA0",
+    "type": "Video",
+    "price": "Free",
+    "level": null,
+    "color": "#ff9fd0",
+    "description": "Video tutorial covering Live2D rigging techniques.",
+    "tags": [
+     "Video",
+     "Tutorial"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "refs",
+  "label": "Reference & documentation",
+  "description": null,
+  "resources": [
+   {
+    "title": "live2dnote",
+    "author": "Community",
+    "url": "https://live2dnote.com/",
+    "type": "Wiki",
+    "price": "Free",
+    "level": null,
+    "color": "#b44fff",
+    "description": "Unofficial community wiki covering parameter specs, rigging guides, and technical details. Good secondary reference alongside the official Live2D Cubism docs.",
+    "tags": [
+     "Parameters",
+     "Rigging",
+     "Reference"
+    ]
+   },
+   {
+    "title": "Live2D Cubism Docs",
+    "author": "Live2D Inc.",
+    "url": "https://docs.live2d.com/en/cubism-editor-manual/",
+    "type": "Official docs",
+    "price": "Free",
+    "level": null,
+    "color": "#b44fff",
+    "description": "The official Cubism Editor manual. Authoritative source for parameter specs, mesh editor behaviour, physics settings, and SDK integration.",
+    "tags": [
+     "Official",
+     "Parameters",
+     "Physics",
+     "SDK"
+    ]
+   },
+   {
+    "title": "FACS (Facial Action Coding System)",
+    "author": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Facial_Action_Coding_System",
+    "type": "Reference",
+    "price": "Free",
+    "level": null,
+    "color": "#b44fff",
+    "description": "Maps facial muscles to action units. Helps you decide which expression parameters to build.",
+    "tags": [
+     "Expressions",
+     "Anatomy",
+     "Reference"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tools",
+  "label": "Tools & software",
+  "description": null,
+  "resources": [
+   {
+    "title": "VTube Studio",
+    "author": "Denchi",
+    "url": "https://denchisoft.com/",
+    "type": "App",
+    "price": "Free (paid unlock)",
+    "level": null,
+    "color": "#ff9fd0",
+    "description": "The standard app for running Live2D models for streaming. Face tracking via webcam or iPhone, hotkey-driven expressions, OBS integration. Most Live2D rigs are tested in VTube Studio.",
+    "tags": [
+     "Streaming",
+     "Face tracking",
+     "iOS"
+    ]
+   },
+   {
+    "title": "VBridger",
+    "author": "Virtual Dime",
+    "url": "https://virtualdime.com/vbridger",
+    "type": "Plugin",
+    "price": "Paid",
+    "level": null,
+    "color": "#ff9fd0",
+    "description": "iPhone ARKit → VTube Studio bridge delivering all 52 ARKit blendshapes. Required for PerfectSync-level face tracking on Live2D models.",
+    "tags": [
+     "ARKit",
+     "PerfectSync",
+     "iPhone",
+     "Blendshapes"
+    ]
+   },
+   {
+    "title": "nizima LIVE",
+    "author": "Live2D Inc.",
+    "url": "https://nizima.com/en/nizimaLIVE/",
+    "type": "App",
+    "price": "Subscription",
+    "level": null,
+    "color": "#ff9fd0",
+    "description": "Official Live2D streaming app. Better native ARKit support than VTube Studio, direct Cubism integration. Less community adoption but technically superior for face tracking.",
+    "tags": [
+     "Streaming",
+     "ARKit",
+     "Official"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "community",
+  "label": "Community",
+  "description": null,
+  "resources": [
+   {
+    "title": "live2dnote Discord",
+    "author": "Community",
+    "url": "https://discord.gg/JjKuR74FZU",
+    "type": "Discord",
+    "price": "Free",
+    "level": null,
+    "color": "#d480ff",
+    "description": "Active rigger community Discord. Good for asking rigging questions, sharing WIPs, and finding resources. Most active English-language Live2D rigger space.",
+    "tags": [
+     "Community",
+     "Discord",
+     "Q&A"
+    ]
+   }
+  ]
+ }
+]

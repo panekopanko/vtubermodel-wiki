@@ -1,0 +1,54 @@
+[[main]]
+  name = "Start here"
+  pageRef = "start-here"
+  weight = 10
+
+[[main]]
+  name = "Commissioning"
+  pageRef = "buying"
+  weight = 20
+
+[[main]]
+  name = "Live2D"
+  pageRef = "live2d"
+  weight = 30
+
+[[main]]
+  name = "3D"
+  pageRef = "3d-modelling"
+  weight = 40
+
+[[main]]
+  name = "Warudo"
+  pageRef = "warudo"
+  weight = 50
+
+[[main]]
+  name = "Resources"
+  pageRef = "resources"
+  weight = 60
+
+[[main]]
+  name = "panekopanko.se"
+  url = "https://panekopanko.se"
+  weight = 90
+
+[[footer]]
+  name = "About"
+  pageRef = "about"
+  weight = 10
+
+[[footer]]
+  name = "Pipeline"
+  pageRef = "pipeline"
+  weight = 20
+
+[[footer]]
+  name = "Cost estimator"
+  pageRef = "buying/cost-estimator"
+  weight = 30
+
+[[footer]]
+  name = "panekopanko.se"
+  url = "https://panekopanko.se"
+  weight = 40

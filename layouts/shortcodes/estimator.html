@@ -1,0 +1,47 @@
+{{- $d := hugo.Data.estimator -}}
+<div class="wiki-est not-prose" data-estimator>
+  <script type="application/json" data-est-data>{{ $d | jsonify | safeJS }}</script>
+  <div class="wiki-est__form">
+    <fieldset>
+      <legend>Step 1: model type</legend>
+      <div class="wiki-est__opts wiki-est__opts--types">
+        {{- range $d.modelTypes }}
+        <label class="wiki-opt"><input type="radio" name="est-type" value="{{ .id }}"><span><b>{{ .emoji }} {{ .label }}</b><small>{{ .desc }}</small><em>${{ lang.FormatNumber 0 .low }}–${{ lang.FormatNumber 0 .high }}</em></span></label>
+        {{- end }}
+      </div>
+      <div class="wiki-est__tiers" data-est-tiers hidden>
+        <p class="wiki-est__sub">Live2D rig tier</p>
+        <div class="wiki-est__opts">
+          {{- range $d.rigTiers }}
+          <label class="wiki-opt"><input type="radio" name="est-tier" value="{{ .id }}"{{ if eq .id "standard" }} checked{{ end }}><span><b>{{ .label }}</b><small>{{ .desc }}</small><em>${{ lang.FormatNumber 0 .low }}–${{ lang.FormatNumber 0 .high }}</em></span></label>
+          {{- end }}
+        </div>
+        <p class="wiki-est__hint">Live2D total = model art (${{ lang.FormatNumber 0 $d.live2dRig.low }}–${{ lang.FormatNumber 0 $d.live2dRig.high }}) + the rig tier above.</p>
+      </div>
+    </fieldset>
+    {{- range slice (slice "Step 2: stream assets & extras" "extras") (slice "Step 3: hardware" "hardware") (slice "Step 4: software" "software") }}
+    <fieldset>
+      <legend>{{ index . 0 }}</legend>
+      <div class="wiki-est__opts">
+        {{- range index $d (index . 1) }}
+        <label class="wiki-opt"><input type="checkbox" name="est-{{ .id }}" value="{{ .id }}"><span><b>{{ .label }}</b><small>{{ .desc }}</small><em>{{ if and (eq .low 0) (eq .high 0) }}Free{{ else }}${{ lang.FormatNumber 0 .low }}–${{ lang.FormatNumber 0 .high }}{{ end }}</em></span></label>
+        {{- end }}
+      </div>
+    </fieldset>
+    {{- end }}
+  </div>
+  <aside class="wiki-est__total">
+    <p class="wiki-est__sub">Estimated total</p>
+    <p class="wiki-est__sum" data-est-sum>$0</p>
+    <ul class="wiki-est__lines" data-est-lines><li class="cs-muted">Pick a model type to start.</li></ul>
+    <button type="button" class="cs-btn cs-btn--ghost cs-btn--sm" data-est-reset>Reset</button>
+    <p class="wiki-est__hint">Low–high range based on typical market rates.</p>
+  </aside>
+</div>
+
+<h2 id="typical-price-ranges">Typical price ranges</h2>
+<table>
+  <thead><tr><th>Item</th><th>Range (USD)</th><th>Note</th></tr></thead>
+  <tbody>{{ range $d.ranges }}<tr><td>{{ .label }}</td><td>{{ .range }}</td><td>{{ .note }}</td></tr>{{ end }}</tbody>
+</table>
+<p>Ready to commission? Fill out a <a href="/buying/scope-document/">scope document</a> and read <a href="/buying/scams/">How Not to Get Scammed</a> first.</p>

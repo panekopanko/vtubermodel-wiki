@@ -1,0 +1,175 @@
+{
+ "groups": [
+  {
+   "id": "props",
+   "label": "Props & toggles",
+   "description": null,
+   "items": [
+    {
+     "label": "Toggle prop on keypress",
+     "description": "Show/hide a prop, hat, or accessory with a hotkey or Stream Deck button.",
+     "tags": [
+      "Props",
+      "Hotkey",
+      "Toggle"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000001\",\n  \"name\": \"Toggle prop on keypress\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Interactions.OnKeystrokeNode\",\n      \"title\": \"On Keystroke\",\n      \"properties\": {\n        \"key\": \"F5\"\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetActiveNode\",\n      \"title\": \"Set Asset Active\",\n      \"properties\": {\n        \"assetPath\": \"<your_prop>\",\n        \"activeMode\": \"Toggle\"\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": []\n}"
+    },
+    {
+     "label": "Auto-hide prop after N seconds",
+     "description": "Spawn a prop (glasses, a headset) that disappears on its own.",
+     "tags": [
+      "Props",
+      "Timer",
+      "Toggle"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000002\",\n  \"name\": \"Auto-hide prop after N seconds\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Interactions.OnKeystrokeNode\",\n      \"title\": \"On Keystroke\",\n      \"properties\": {\n        \"key\": \"F7\"\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetActiveNode\",\n      \"title\": \"Set Asset Active (show)\",\n      \"properties\": {\n        \"assetPath\": \"<your_prop>\",\n        \"activeMode\": \"True\"\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-3\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.WaitNode\",\n      \"title\": \"Wait\",\n      \"properties\": {\n        \"duration\": 5\n      },\n      \"position\": {\n        \"x\": 600,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-4\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetActiveNode\",\n      \"title\": \"Set Asset Active (hide)\",\n      \"properties\": {\n        \"assetPath\": \"<your_prop>\",\n        \"activeMode\": \"False\"\n      },\n      \"position\": {\n        \"x\": 900,\n        \"y\": 0\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": []\n}"
+    }
+   ]
+  },
+  {
+   "id": "expressions",
+   "label": "Expressions",
+   "description": null,
+   "items": [
+    {
+     "label": "Cycle through expressions on keypress",
+     "description": "Each key press moves to the next expression in a list.",
+     "tags": [
+      "Expressions",
+      "Variables",
+      "Hotkey"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000003\",\n  \"name\": \"Cycle through expressions on keypress\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Interactions.OnKeystrokeNode\",\n      \"title\": \"On Keystroke\",\n      \"properties\": {\n        \"key\": \"F6\"\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Variables.GetVariableNode\",\n      \"title\": \"Get Variable\",\n      \"properties\": {\n        \"variableName\": \"expr_index\"\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-3\",\n      \"nodeType\": \"Warudo.Core.Nodes.Math.MathNode\",\n      \"title\": \"Add 1\",\n      \"properties\": {\n        \"operation\": \"Add\",\n        \"value\": 1\n      },\n      \"position\": {\n        \"x\": 600,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-4\",\n      \"nodeType\": \"Warudo.Core.Nodes.Math.MathNode\",\n      \"title\": \"Modulo\",\n      \"properties\": {\n        \"operation\": \"Modulo\",\n        \"value\": \"<expression_count>\"\n      },\n      \"position\": {\n        \"x\": 900,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-5\",\n      \"nodeType\": \"Warudo.Core.Nodes.Variables.SetVariableNode\",\n      \"title\": \"Set Variable\",\n      \"properties\": {\n        \"variableName\": \"expr_index\"\n      },\n      \"position\": {\n        \"x\": 1200,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-6\",\n      \"nodeType\": \"Warudo.Core.Nodes.Characters.SetCharacterExpressionNode\",\n      \"title\": \"Set Character Expression\",\n      \"properties\": {\n        \"characterPath\": \"<character>\",\n        \"indexMode\": true\n      },\n      \"position\": {\n        \"x\": 1500,\n        \"y\": 0\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-4\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-5\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-5\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-6\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": [\n    {\n      \"fromNode\": \"node-4\",\n      \"fromPort\": \"result\",\n      \"toNode\": \"node-5\",\n      \"toPort\": \"value\"\n    },\n    {\n      \"fromNode\": \"node-5\",\n      \"fromPort\": \"value\",\n      \"toNode\": \"node-6\",\n      \"toPort\": \"index\"\n    }\n  ]\n}"
+    },
+    {
+     "label": "Spawn particle on expression change",
+     "description": "Play a particle effect on a given expression: sparkles when happy, smoke when angry.",
+     "tags": [
+      "Expressions",
+      "Particles",
+      "Events"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000004\",\n  \"name\": \"Spawn particle on expression change\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Characters.OnCharacterExpressionChangedNode\",\n      \"title\": \"On Character Expression Changed\",\n      \"properties\": {\n        \"expression\": \"Happy\"\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SpawnParticleEffectNode\",\n      \"title\": \"Spawn Particle Effect\",\n      \"properties\": {\n        \"particlePath\": \"sparkles\",\n        \"attachTo\": \"character_head\"\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-3\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.WaitNode\",\n      \"title\": \"Wait\",\n      \"properties\": {\n        \"duration\": 2\n      },\n      \"position\": {\n        \"x\": 600,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-4\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.DestroyAssetNode\",\n      \"title\": \"Destroy Asset\",\n      \"properties\": {\n        \"assetPath\": \"spawned_sparkles\"\n      },\n      \"position\": {\n        \"x\": 900,\n        \"y\": 0\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": []\n}"
+    },
+    {
+     "label": "Play sound on blink",
+     "description": "A small pop when the character blinks, randomised so it doesn't get annoying.",
+     "tags": [
+      "Expressions",
+      "Audio",
+      "Random"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000005\",\n  \"name\": \"Play sound on blink\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Characters.OnCharacterBlinkNode\",\n      \"title\": \"On Character Blink\",\n      \"properties\": {},\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Math.RandomFloatNode\",\n      \"title\": \"Random Float\",\n      \"properties\": {\n        \"min\": 0,\n        \"max\": 1\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-3\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.BranchNode\",\n      \"title\": \"Branch\",\n      \"properties\": {\n        \"condition\": \"LessThan\",\n        \"threshold\": 0.1\n      },\n      \"position\": {\n        \"x\": 600,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-4\",\n      \"nodeType\": \"Warudo.Core.Nodes.Audio.PlaySoundNode\",\n      \"title\": \"Play Sound\",\n      \"properties\": {\n        \"soundPath\": \"blink_sfx.wav\",\n        \"volume\": 0.3\n      },\n      \"position\": {\n        \"x\": 900,\n        \"y\": 0\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"true\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": [\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"result\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"value\"\n    }\n  ]\n}"
+    }
+   ]
+  },
+  {
+   "id": "cameras",
+   "label": "Cameras",
+   "description": null,
+   "items": [
+    {
+     "label": "Camera switch on keypress",
+     "description": "Cut between a main angle and a close-up.",
+     "tags": [
+      "Camera",
+      "Hotkey",
+      "Multi-camera"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000006\",\n  \"name\": \"Camera switch on keypress\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Interactions.OnKeystrokeNode\",\n      \"title\": \"On Keystroke (main)\",\n      \"properties\": {\n        \"key\": \"F1\"\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetPropertyNode\",\n      \"title\": \"Set Main Camera (main)\",\n      \"properties\": {\n        \"assetPath\": \"camera_main\",\n        \"property\": \"IsMainCamera\",\n        \"value\": true\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-3\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetPropertyNode\",\n      \"title\": \"Unset Main Camera (closeup)\",\n      \"properties\": {\n        \"assetPath\": \"camera_closeup\",\n        \"property\": \"IsMainCamera\",\n        \"value\": false\n      },\n      \"position\": {\n        \"x\": 600,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-4\",\n      \"nodeType\": \"Warudo.Core.Nodes.Interactions.OnKeystrokeNode\",\n      \"title\": \"On Keystroke (closeup)\",\n      \"properties\": {\n        \"key\": \"F2\"\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 200\n      }\n    },\n    {\n      \"id\": \"node-5\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetPropertyNode\",\n      \"title\": \"Set Main Camera (closeup)\",\n      \"properties\": {\n        \"assetPath\": \"camera_closeup\",\n        \"property\": \"IsMainCamera\",\n        \"value\": true\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 200\n      }\n    },\n    {\n      \"id\": \"node-6\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetPropertyNode\",\n      \"title\": \"Unset Main Camera (main)\",\n      \"properties\": {\n        \"assetPath\": \"camera_main\",\n        \"property\": \"IsMainCamera\",\n        \"value\": false\n      },\n      \"position\": {\n        \"x\": 600,\n        \"y\": 200\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-4\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-5\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-5\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-6\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": []\n}"
+    },
+    {
+     "label": "Smooth camera transition",
+     "description": "Glide to a new camera position instead of cutting.",
+     "tags": [
+      "Camera",
+      "Animation",
+      "Lerp"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000007\",\n  \"name\": \"Smooth camera transition\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Interactions.OnKeystrokeNode\",\n      \"title\": \"On Keystroke\",\n      \"properties\": {\n        \"key\": \"F3\"\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.MoveAssetToNode\",\n      \"title\": \"Move Asset To\",\n      \"properties\": {\n        \"assetPath\": \"camera_main\",\n        \"targetPath\": \"camera_closeup_anchor\",\n        \"duration\": 0.5,\n        \"easing\": \"EaseInOut\"\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": []\n}"
+    },
+    {
+     "label": "Screen shake on keypress",
+     "description": "A short camera shake for impacts and jumpscares.",
+     "tags": [
+      "Camera",
+      "Hotkey",
+      "Effects"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000008\",\n  \"name\": \"Screen shake on keypress\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Interactions.OnKeystrokeNode\",\n      \"title\": \"On Keystroke\",\n      \"properties\": {\n        \"key\": \"F8\"\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetPropertyNode\",\n      \"title\": \"Shake right\",\n      \"properties\": {\n        \"assetPath\": \"camera_main\",\n        \"property\": \"Position.X\",\n        \"value\": 0.02\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-3\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.WaitNode\",\n      \"title\": \"Wait\",\n      \"properties\": {\n        \"duration\": 0.05\n      },\n      \"position\": {\n        \"x\": 600,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-4\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetPropertyNode\",\n      \"title\": \"Shake left\",\n      \"properties\": {\n        \"assetPath\": \"camera_main\",\n        \"property\": \"Position.X\",\n        \"value\": -0.02\n      },\n      \"position\": {\n        \"x\": 900,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-5\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.WaitNode\",\n      \"title\": \"Wait\",\n      \"properties\": {\n        \"duration\": 0.05\n      },\n      \"position\": {\n        \"x\": 1200,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-6\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetPropertyNode\",\n      \"title\": \"Settle\",\n      \"properties\": {\n        \"assetPath\": \"camera_main\",\n        \"property\": \"Position.X\",\n        \"value\": 0.01\n      },\n      \"position\": {\n        \"x\": 1500,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-7\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.WaitNode\",\n      \"title\": \"Wait\",\n      \"properties\": {\n        \"duration\": 0.05\n      },\n      \"position\": {\n        \"x\": 1800,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-8\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetPropertyNode\",\n      \"title\": \"Reset\",\n      \"properties\": {\n        \"assetPath\": \"camera_main\",\n        \"property\": \"Position.X\",\n        \"value\": 0\n      },\n      \"position\": {\n        \"x\": 2100,\n        \"y\": 0\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-4\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-5\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-5\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-6\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-6\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-7\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-7\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-8\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": []\n}"
+    }
+   ]
+  },
+  {
+   "id": "idle",
+   "label": "Idle & atmosphere",
+   "description": null,
+   "items": [
+    {
+     "label": "Random idle animation",
+     "description": "Fires a random idle animation every 30 seconds to keep the model feeling alive when you're not moving.",
+     "tags": [
+      "Idle",
+      "Animation",
+      "Random",
+      "Timer"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000009\",\n  \"name\": \"Random idle animation\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.OnStartNode\",\n      \"title\": \"On Start\",\n      \"properties\": {},\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.TimerNode\",\n      \"title\": \"Timer\",\n      \"properties\": {\n        \"interval\": 30,\n        \"repeat\": true\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-3\",\n      \"nodeType\": \"Warudo.Core.Nodes.Math.RandomFloatNode\",\n      \"title\": \"Random Float\",\n      \"properties\": {\n        \"min\": 0,\n        \"max\": 1\n      },\n      \"position\": {\n        \"x\": 600,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-4\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.BranchNode\",\n      \"title\": \"Branch\",\n      \"properties\": {\n        \"condition\": \"LessThan\",\n        \"threshold\": 0.5\n      },\n      \"position\": {\n        \"x\": 900,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-5\",\n      \"nodeType\": \"Warudo.Core.Nodes.Characters.PlayCharacterAnimationNode\",\n      \"title\": \"Idle look away\",\n      \"properties\": {\n        \"animationPath\": \"idle_look_away\"\n      },\n      \"position\": {\n        \"x\": 1200,\n        \"y\": -80\n      }\n    },\n    {\n      \"id\": \"node-6\",\n      \"nodeType\": \"Warudo.Core.Nodes.Characters.PlayCharacterAnimationNode\",\n      \"title\": \"Idle stretch\",\n      \"properties\": {\n        \"animationPath\": \"idle_stretch\"\n      },\n      \"position\": {\n        \"x\": 1200,\n        \"y\": 80\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"tick\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-4\",\n      \"fromPort\": \"true\",\n      \"toNode\": \"node-5\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-4\",\n      \"fromPort\": \"false\",\n      \"toNode\": \"node-6\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": [\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"result\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"value\"\n    }\n  ]\n}"
+    },
+    {
+     "label": "Breathing idle (no physics)",
+     "description": "Subtle scale pulse to simulate breathing on a model without built-in physics.",
+     "tags": [
+      "Idle",
+      "Physics",
+      "Math"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000010\",\n  \"name\": \"Breathing idle (no physics)\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.OnStartNode\",\n      \"title\": \"On Start\",\n      \"properties\": {},\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.TimerNode\",\n      \"title\": \"Timer\",\n      \"properties\": {\n        \"interval\": 0.02,\n        \"repeat\": true\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-3\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.GetTimeNode\",\n      \"title\": \"Get Time\",\n      \"properties\": {},\n      \"position\": {\n        \"x\": 600,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-4\",\n      \"nodeType\": \"Warudo.Core.Nodes.Math.MathNode\",\n      \"title\": \"Speed\",\n      \"properties\": {\n        \"operation\": \"Multiply\",\n        \"value\": 0.3\n      },\n      \"position\": {\n        \"x\": 900,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-5\",\n      \"nodeType\": \"Warudo.Core.Nodes.Math.MathNode\",\n      \"title\": \"Sin\",\n      \"properties\": {\n        \"operation\": \"Sin\"\n      },\n      \"position\": {\n        \"x\": 1200,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-6\",\n      \"nodeType\": \"Warudo.Core.Nodes.Math.MathNode\",\n      \"title\": \"Strength\",\n      \"properties\": {\n        \"operation\": \"Multiply\",\n        \"value\": 0.005\n      },\n      \"position\": {\n        \"x\": 1500,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-7\",\n      \"nodeType\": \"Warudo.Core.Nodes.Math.MathNode\",\n      \"title\": \"Add base\",\n      \"properties\": {\n        \"operation\": \"Add\",\n        \"value\": 1\n      },\n      \"position\": {\n        \"x\": 1800,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-8\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetPropertyNode\",\n      \"title\": \"Set Scale Y\",\n      \"properties\": {\n        \"assetPath\": \"<character>\",\n        \"property\": \"Transform.Scale.Y\"\n      },\n      \"position\": {\n        \"x\": 2100,\n        \"y\": 0\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"tick\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-4\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-5\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-5\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-6\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-6\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-7\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-7\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-8\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": [\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"time\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"value\"\n    },\n    {\n      \"fromNode\": \"node-4\",\n      \"fromPort\": \"result\",\n      \"toNode\": \"node-5\",\n      \"toPort\": \"value\"\n    },\n    {\n      \"fromNode\": \"node-5\",\n      \"fromPort\": \"result\",\n      \"toNode\": \"node-6\",\n      \"toPort\": \"value\"\n    },\n    {\n      \"fromNode\": \"node-6\",\n      \"fromPort\": \"result\",\n      \"toNode\": \"node-7\",\n      \"toPort\": \"value\"\n    },\n    {\n      \"fromNode\": \"node-7\",\n      \"fromPort\": \"result\",\n      \"toNode\": \"node-8\",\n      \"toPort\": \"value\"\n    }\n  ]\n}"
+    }
+   ]
+  },
+  {
+   "id": "scenes",
+   "label": "Scenes",
+   "description": null,
+   "items": [
+    {
+     "label": "Scene switch with fade",
+     "description": "Fade to black, switch scene, fade back in.",
+     "tags": [
+      "Scenes",
+      "Transitions",
+      "Hotkey"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000011\",\n  \"name\": \"Scene switch with fade\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Interactions.OnKeystrokeNode\",\n      \"title\": \"On Keystroke\",\n      \"properties\": {\n        \"key\": \"F9\"\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Screen.FadeScreenNode\",\n      \"title\": \"Fade to black\",\n      \"properties\": {\n        \"color\": \"black\",\n        \"duration\": 0.5\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-3\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.WaitNode\",\n      \"title\": \"Wait\",\n      \"properties\": {\n        \"duration\": 0.5\n      },\n      \"position\": {\n        \"x\": 600,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-4\",\n      \"nodeType\": \"Warudo.Core.Nodes.Scene.LoadSceneNode\",\n      \"title\": \"Load Scene\",\n      \"properties\": {\n        \"sceneName\": \"<scene_name>\"\n      },\n      \"position\": {\n        \"x\": 900,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-5\",\n      \"nodeType\": \"Warudo.Core.Nodes.Screen.FadeScreenNode\",\n      \"title\": \"Fade to clear\",\n      \"properties\": {\n        \"color\": \"clear\",\n        \"duration\": 0.5\n      },\n      \"position\": {\n        \"x\": 1200,\n        \"y\": 0\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-4\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-5\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": []\n}"
+    }
+   ]
+  },
+  {
+   "id": "alerts",
+   "label": "Alerts & integrations",
+   "description": null,
+   "items": [
+    {
+     "label": "Twitch alert prop toggle (WebSocket)",
+     "description": "Reacts to stream alerts: shows a prop and plays a sound when someone follows, subs, or donates.",
+     "tags": [
+      "Alerts",
+      "WebSocket",
+      "Twitch",
+      "Audio"
+     ],
+     "json": "{\n  \"id\": \"00000000-0000-0000-0000-000000000012\",\n  \"name\": \"Twitch alert prop toggle (WebSocket)\",\n  \"enabled\": true,\n  \"nodes\": [\n    {\n      \"id\": \"node-1\",\n      \"nodeType\": \"Warudo.Core.Nodes.Networking.OnWebSocketMessageNode\",\n      \"title\": \"On WebSocket Message\",\n      \"properties\": {\n        \"filter\": {\n          \"type\": \"alert\",\n          \"data.type\": \"follow\"\n        }\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-2\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetActiveNode\",\n      \"title\": \"Show alert prop\",\n      \"properties\": {\n        \"assetPath\": \"alert_prop_follow\",\n        \"activeMode\": \"True\"\n      },\n      \"position\": {\n        \"x\": 300,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-3\",\n      \"nodeType\": \"Warudo.Core.Nodes.Audio.PlaySoundNode\",\n      \"title\": \"Play sound\",\n      \"properties\": {\n        \"soundPath\": \"follow_sfx.wav\"\n      },\n      \"position\": {\n        \"x\": 600,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-4\",\n      \"nodeType\": \"Warudo.Core.Nodes.Flow.WaitNode\",\n      \"title\": \"Wait\",\n      \"properties\": {\n        \"duration\": 3\n      },\n      \"position\": {\n        \"x\": 900,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"node-5\",\n      \"nodeType\": \"Warudo.Core.Nodes.Assets.SetAssetActiveNode\",\n      \"title\": \"Hide alert prop\",\n      \"properties\": {\n        \"assetPath\": \"alert_prop_follow\",\n        \"activeMode\": \"False\"\n      },\n      \"position\": {\n        \"x\": 1200,\n        \"y\": 0\n      }\n    }\n  ],\n  \"flowConnections\": [\n    {\n      \"fromNode\": \"node-1\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-2\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-2\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-3\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-3\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-4\",\n      \"toPort\": \"enter\"\n    },\n    {\n      \"fromNode\": \"node-4\",\n      \"fromPort\": \"exit\",\n      \"toNode\": \"node-5\",\n      \"toPort\": \"enter\"\n    }\n  ],\n  \"dataConnections\": []\n}"
+    }
+   ]
+  }
+ ],
+ "howto": [
+  "Open your scene in Warudo and go to the Blueprint editor.",
+  "Click \"Copy JSON\" on a blueprint below to copy the node graph.",
+  "In the Blueprint editor, press Ctrl+V (or Cmd+V on Mac) to paste. The nodes will appear.",
+  "Or use \"Download .json\" and import the file via the Blueprint editor's Import button.",
+  "Replace placeholder values like <your_prop> and <character> with your actual asset names."
+ ]
+}

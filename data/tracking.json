@@ -1,0 +1,279 @@
+{
+ "options": [
+  {
+   "label": "Face Tracking",
+   "description": "Tracks your face to animate your avatar's expressions, lip sync, and head movement.",
+   "items": [
+    {
+     "id": "webcam",
+     "label": "Webcam",
+     "tags": [
+      "2D",
+      "3D"
+     ],
+     "cost": "Free",
+     "hardware": "Any webcam",
+     "blurb": "Built into VTube Studio and NizimaLIVE, no phone, no extra apps. Covers blink, gaze, brow, jaw, mouth open/form, and head tracking. With good lighting and tuning this is genuinely solid for streaming. NVIDIA mode needs an RTX GPU and gives a slight quality bump over MediaPipe. You lose tongue, cheek puff, and a few subtle mouth shapes vs iPhone, but for most streams that's fine.",
+     "links": [
+      {
+       "label": "Face Tracking Comparison",
+       "path": "/live2d/face-tracking-comparison/"
+      },
+      {
+       "label": "Tuning Face Tracking",
+       "path": "/tracking/tuning/"
+      }
+     ]
+    },
+    {
+     "id": "iphone-vbridger",
+     "label": "iPhone + VBridger",
+     "tags": [
+      "2D",
+      "3D"
+     ],
+     "cost": "iFacialMocap $5.99 + VBridger",
+     "hardware": "iPhone with Face ID (A12+)",
+     "blurb": "Full 52 ARKit blendshapes from your iPhone, precisely mapped to VTube Studio. The quality gap over webcam is real but smaller than it used to be, for day-to-day streaming a well-tuned webcam is fine. Where iPhone pulls ahead is tongue, cheek puff, and subtle mouth shapes. Worth it if your rig is built for PerfectSync and you actively use those params. Editor DLC adds custom formula scripting.",
+     "links": [
+      {
+       "label": "VBridger setup",
+       "path": "/live2d/vbridger/"
+      },
+      {
+       "label": "VBridger scripting",
+       "path": "/live2d/vbridger-scripting/"
+      },
+      {
+       "label": "Emotion triggers",
+       "path": "/live2d/vbridger-cat-ears/"
+      }
+     ]
+    },
+    {
+     "id": "nizimalive",
+     "label": "NizimaLIVE",
+     "tags": [
+      "2D",
+      "3D"
+     ],
+     "cost": "Free / ¥550/month",
+     "hardware": "Webcam or iPhone X+",
+     "blurb": "Official app from Live2D Inc., handles tracking, model display, and OBS output in one place, no plugin chain. iPhone mode gives full ARKit 52-blendshape quality (same as VBridger) using a free companion app. Lower CPU load than VTube Studio. Works on macOS. Free tier has a 40-min session limit and watermark.",
+     "links": [
+      {
+       "label": "NizimaLIVE",
+       "path": "/live2d/nizimalive/"
+      },
+      {
+       "label": "Face Tracking Comparison",
+       "path": "/live2d/face-tracking-comparison/"
+      }
+     ]
+    },
+    {
+     "id": "android",
+     "label": "Android + Meowface",
+     "tags": [
+      "2D",
+      "3D"
+     ],
+     "cost": "Free",
+     "hardware": "ARCore-compatible Android phone",
+     "blurb": "Meowface uses ARCore to send up to 52 blendshapes from an Android phone, free alternative to iPhone tracking. Accuracy is device-dependent and degrades in bad lighting, but it's a solid zero-cost option for people without an iPhone. Connect via WiFi to VTube Studio or VBridger.",
+     "links": [
+      {
+       "label": "Face Tracking Comparison",
+       "path": "/live2d/face-tracking-comparison/"
+      }
+     ]
+    },
+    {
+     "id": "vitamins",
+     "label": "Vitamins",
+     "tags": [
+      "2D"
+     ],
+     "cost": "Free",
+     "hardware": "iPhone or Android (via tracking app)",
+     "blurb": "Free VTube Studio plugin that adds JavaScript parameter scripting on top of your existing tracking input. Use it to build custom parameter logic, conditional expression triggers, multi-blendshape blending, smoothing, without paying for VBridger's Editor DLC. Less polished but fully capable.",
+     "links": [
+      {
+       "label": "Vitamins",
+       "path": "/live2d/vitamins/"
+      },
+      {
+       "label": "Emotion triggers guide",
+       "path": "/live2d/vbridger-cat-ears/"
+      }
+     ]
+    },
+    {
+     "id": "eye-tracking",
+     "label": "Eye Tracking",
+     "tags": [
+      "3D"
+     ],
+     "cost": "~$200 (Tobii) or ~$30–60 DIY",
+     "hardware": "Tobii Eye Tracker 5, HMD with built-in tracker, or OpenIris DIY",
+     "blurb": "Dedicated IR eye trackers give precise per-eye gaze, where your eyes are actually pointed, not an estimate. Mainly useful in 3D (VRChat, Warudo) for realistic avatar eye movement and VRCFT expression triggers. Standard face tracking gaze is sufficient for most 2D rigs.",
+     "links": [
+      {
+       "label": "Eye Tracking",
+       "path": "/tracking/eye-tracking/"
+      },
+      {
+       "label": "VRCFT Unified Expressions",
+       "path": "/live2d/vrcft-unified-expressions/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Body Tracking",
+   "description": "Tracks arms, hips and legs to move a 3D avatar beyond the head.",
+   "items": [
+    {
+     "id": "slimevr",
+     "label": "SlimeVR",
+     "tags": [
+      "3D"
+     ],
+     "cost": "~$279 (Butterfly, 6 trackers) / ~$219 (v1.2, 5 trackers)",
+     "hardware": "SlimeVR tracker set (IMU sensors)",
+     "blurb": "IMU-based full-body tracker: small sensor pods on your hips, legs, and chest that infer body position from motion data. No cameras, no line-of-sight requirement. Works in the dark. The new Butterfly Trackers use a USB dongle instead of WiFi (~10g each, 48+ hr battery). Outputs via VMC Protocol to Warudo or VSeeFace. The most popular hardware body tracker for VTubers.",
+     "links": [
+      {
+       "label": "SlimeVR guide",
+       "path": "/bodytracking/slimevr/"
+      },
+      {
+       "label": "Tracking in Warudo",
+       "path": "/warudo/tracking/"
+      }
+     ]
+    },
+    {
+     "id": "xranimator",
+     "label": "XR Animator",
+     "tags": [
+      "3D"
+     ],
+     "cost": "Free",
+     "hardware": "Single webcam",
+     "blurb": "Free app that estimates full-body pose from a single webcam using MediaPipe AI. No hardware needed: stand back far enough to fit your whole body in frame. Less accurate than IMU trackers and struggles with occluded limbs (crossed arms, etc.), but a great zero-cost way to try body tracking before buying hardware. Outputs via VMC.",
+     "links": [
+      {
+       "label": "XR Animator guide",
+       "path": "/bodytracking/xranimator/"
+      }
+     ]
+    },
+    {
+     "id": "vive",
+     "label": "SteamVR / Vive Trackers",
+     "tags": [
+      "3D"
+     ],
+     "hardware": "Base stations + Vive Trackers",
+     "blurb": "Optical body tracking via SteamVR base stations and puck trackers. The most accurate body tracking available for consumer use, sub-millimeter precision, no drift. High cost and you need base stations set up in your room. Primary use is VRChat. Warudo supports SteamVR tracking.",
+     "links": [
+      {
+       "label": "Tracking in Warudo",
+       "path": "/warudo/tracking/"
+      }
+     ]
+    },
+    {
+     "id": "mocopi",
+     "label": "Sony Mocopi",
+     "tags": [
+      "3D"
+     ],
+     "cost": "~$200",
+     "hardware": "Mocopi sensor set (6 IMU pods)",
+     "blurb": "Sony's consumer IMU body tracker, small pods on head, wrists, hips, and ankles. More self-contained than SlimeVR (no Wi-Fi server, phone app based). Supported natively by NizimaLIVE and can output to Warudo. Accuracy is comparable to SlimeVR; drift is slightly more noticeable in long sessions.",
+     "links": [
+      {
+       "label": "Tracking in Warudo",
+       "path": "/warudo/tracking/"
+      },
+      {
+       "label": "NizimaLIVE",
+       "path": "/live2d/nizimalive/"
+      }
+     ]
+    },
+    {
+     "id": "mmd-motion",
+     "label": "MMD Motion Data",
+     "tags": [
+      "3D"
+     ],
+     "cost": "Free",
+     "hardware": "None (pre-recorded files)",
+     "blurb": "Pre-recorded motion capture files in VMD format, dances, poses, animations. Play them back in Warudo on your 3D model without any live tracking hardware. Huge library of fan-made and official MMD motions freely available. Not live tracking, but the easiest way to animate your 3D model for dance content.",
+     "links": [
+      {
+       "label": "MMD Motion Data",
+       "path": "/bodytracking/mmd-motion/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Hand Tracking",
+   "description": "Tracks fingers and hand poses.",
+   "items": [
+    {
+     "id": "leap",
+     "label": "Leap Motion / Ultraleap",
+     "tags": [
+      "3D"
+     ],
+     "cost": "~$70–90",
+     "hardware": "Leap Motion Controller 2",
+     "blurb": "IR sensor that tracks your hands and all finger joints in real time from a desk mount or HMD attachment. Gives your 3D avatar fully articulated hands, pointing, waving, peace signs, driven live by your actual fingers. Layer it over SlimeVR for body + precise hands. No gloves, no markers. Warudo supports it natively.",
+     "links": [
+      {
+       "label": "Leap Motion guide",
+       "path": "/tracking/leap-motion/"
+      },
+      {
+       "label": "Tracking in Warudo",
+       "path": "/warudo/tracking/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "label": "Full blendshape comparison matrix",
+   "path": "/live2d/face-tracking-comparison/"
+  },
+  {
+   "label": "Tuning face tracking",
+   "path": "/tracking/tuning/"
+  },
+  {
+   "label": "Hardware minimums",
+   "path": "/tracking/hardware-minimums/"
+  },
+  {
+   "label": "Tracking in Warudo",
+   "path": "/warudo/tracking/"
+  },
+  {
+   "label": "VRCFT Unified Expressions",
+   "path": "/live2d/vrcft-unified-expressions/"
+  },
+  {
+   "label": "Hardware buying guide",
+   "path": "/buying/hardware/"
+  }
+ ]
+}

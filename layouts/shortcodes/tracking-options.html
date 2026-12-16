@@ -1,0 +1,22 @@
+{{- $d := hugo.Data.tracking -}}
+<div class="not-prose">
+{{- range $d.options }}
+  <h3 class="wiki-h3" id="{{ .label | anchorize }}">{{ .label }}</h3>
+  {{ with .description }}<p class="wiki-hub__desc">{{ . }}</p>{{ end }}
+  <div class="wiki-cards wiki-cards--wide">
+    {{- range .items }}
+    <div class="wiki-card wiki-card--static">
+      <strong>{{ .label }}</strong>
+      <div class="cs-tags">{{ range .tags }}<span class="cs-chip">{{ . }}</span>{{ end }}<span class="cs-chip cs-chip--violet">{{ .cost }}</span></div>
+      {{ with .hardware }}<em class="wiki-card__meta">Hardware: {{ . }}</em>{{ end }}
+      <span>{{ .blurb }}</span>
+      {{ with .links }}<span class="wiki-card__links">{{ range . }}<a href="{{ .path }}">{{ .label }} →</a>{{ end }}</span>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+{{- end }}
+{{ with $d.links }}
+  <h3 class="wiki-h3">Go deeper</h3>
+  <ul class="wiki-linklist">{{ range . }}<li><a href="{{ .path }}">{{ .label }}</a></li>{{ end }}</ul>
+{{ end }}
+</div>

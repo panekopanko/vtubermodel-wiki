@@ -1,0 +1,41 @@
+{
+ "/live2d/": [
+  {
+   "title": "Beginner Live2D tutorials",
+   "author": "chupuko",
+   "authorUrl": "https://www.youtube.com/@chupuko",
+   "video": "NdU4aZOu-cA",
+   "list": "PLs1M2_VbQOf6bDLan8j-Tr7R-k9VDo3Pi",
+   "note": "Playlist. Starts with rigging expressive eyes, step by step."
+  }
+ ],
+ "/live2d/vbridger/": [
+  {
+   "title": "Official VBridger tutorial (2024)",
+   "author": "PiPuProductions",
+   "authorUrl": "https://www.youtube.com/@pipuproductions",
+   "video": "8epLxcu4DA0",
+   "list": "PLVEsYlg63FzD0clWyr6T60v6UBBDs6_8B",
+   "note": "Playlist from VBridger's developer: setup, face tracking and the editor."
+  }
+ ],
+ "/tracking/": [
+  {
+   "title": "Official VBridger tutorial (2024)",
+   "author": "PiPuProductions",
+   "authorUrl": "https://www.youtube.com/@pipuproductions",
+   "video": "8epLxcu4DA0",
+   "list": "PLVEsYlg63FzD0clWyr6T60v6UBBDs6_8B",
+   "note": "iPhone face tracking into VTube Studio, from VBridger's developer."
+  }
+ ],
+ "/streaming/sammi/": [
+  {
+   "title": "Create next-level interactive Twitch streams: OBS and SAMMI tutorial",
+   "author": "shindigs",
+   "authorUrl": "https://www.youtube.com/@shindigs3463",
+   "video": "EREN4yTa9eI",
+   "note": "Building interactive stream effects with SAMMI and OBS."
+  }
+ ]
+}

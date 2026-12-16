@@ -1,0 +1,4 @@
+{{ define "main" }}
+  {{ .Scratch.Set "scope" "single" }}
+  {{ partial "wiki/page.html" . }}
+{{ end }}

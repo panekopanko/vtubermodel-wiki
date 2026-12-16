@@ -1,0 +1,164 @@
+[
+ {
+  "id": "concept",
+  "group": "Concept & design",
+  "text": "Your character concept is final, not \"still deciding\".",
+  "link": {
+   "label": "Making a good concept",
+   "path": "/concept/"
+  }
+ },
+ {
+  "id": "refsheet",
+  "group": "Concept & design",
+  "text": "You have a reference sheet (front, back, colours) with exact hex codes.",
+  "link": {
+   "label": "Reference sheets",
+   "path": "/buying/reference-sheet/"
+  }
+ },
+ {
+  "id": "type",
+  "group": "Concept & design",
+  "text": "You know the model type (Live2D, 3D, chibi, PNGtuber) and the app you'll run it in.",
+  "link": {
+   "label": "Model types",
+   "path": "/vtuber/"
+  }
+ },
+ {
+  "id": "budget",
+  "group": "Budget",
+  "text": "You've budgeted for the whole pipeline. For Live2D, art and rigging are separate commissions.",
+  "link": {
+   "label": "Cost estimator",
+   "path": "/buying/cost-estimator/"
+  }
+ },
+ {
+  "id": "pricing",
+  "group": "Budget",
+  "text": "You've checked current prices, not an old screenshot, and kept extra for revisions.",
+  "link": null
+ },
+ {
+  "id": "tos",
+  "group": "The artist",
+  "text": "You've read their full TOS and saved a copy (it can change later).",
+  "link": null
+ },
+ {
+  "id": "portfolio",
+  "group": "The artist",
+  "text": "You've seen recent work, and motion demos for rigs.",
+  "link": {
+   "label": "Good vs bad artists",
+   "path": "/buying/good-vs-bad-artists/"
+  }
+ },
+ {
+  "id": "scams",
+  "group": "The artist",
+  "text": "You've checked for scam red flags: no samples, pressure to rush, odd payment requests.",
+  "link": {
+   "label": "How not to get scammed",
+   "path": "/buying/scams/"
+  }
+ },
+ {
+  "id": "timeline",
+  "group": "The artist",
+  "text": "Their turnaround fits your timeline.",
+  "link": null
+ },
+ {
+  "id": "revisions",
+  "group": "The artist",
+  "text": "You know how many revisions are included and what counts as one.",
+  "link": null
+ },
+ {
+  "id": "refund",
+  "group": "The artist",
+  "text": "You know their cancellation and refund policy.",
+  "link": null
+ },
+ {
+  "id": "commercial",
+  "group": "The artist",
+  "text": "Commercial use is allowed if you monetise.",
+  "link": null
+ },
+ {
+  "id": "psd",
+  "group": "The artist",
+  "text": "For Live2D art: they deliver a separated PSD.",
+  "link": {
+   "label": "Buying art",
+   "path": "/buying/art/"
+  }
+ },
+ {
+  "id": "brief",
+  "group": "Communication & terms",
+  "text": "Everything you want is written down and agreed before you pay.",
+  "link": {
+   "label": "Scope document",
+   "path": "/buying/scope-document/"
+  }
+ },
+ {
+  "id": "contact",
+  "group": "Communication & terms",
+  "text": "You've agreed how and how often you'll talk (and it's not only DMs, which can vanish).",
+  "link": null
+ },
+ {
+  "id": "payment",
+  "group": "Communication & terms",
+  "text": "You're paying with buyer protection (PayPal Goods & Services). Never Friends & Family or crypto upfront.",
+  "link": null
+ },
+ {
+  "id": "ip",
+  "group": "Communication & terms",
+  "text": "You know who owns the design (you should) and that the artist may post it (normal).",
+  "link": null
+ },
+ {
+  "id": "tracking",
+  "group": "Hardware",
+  "text": "You know your tracking setup and have the camera or phone.",
+  "link": {
+   "label": "Hardware",
+   "path": "/buying/hardware/"
+  }
+ },
+ {
+  "id": "pc",
+  "group": "Hardware",
+  "text": "Your PC meets the minimums for your software.",
+  "link": {
+   "label": "Hardware minimums",
+   "path": "/tracking/hardware-minimums/"
+  }
+ },
+ {
+  "id": "test",
+  "group": "After delivery",
+  "text": "You've tested the files in your app before the commission closes.",
+  "link": null
+ },
+ {
+  "id": "backup",
+  "group": "After delivery",
+  "text": "You've backed up the files in two places.",
+  "link": null
+ },
+ {
+  "id": "review",
+  "group": "After delivery",
+  "text": "You've left a review if they did good work.",
+  "link": null
+ }
+]
