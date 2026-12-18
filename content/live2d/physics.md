@@ -25,6 +25,19 @@ Make one **physics group** per moving thing (front hair, left ear, skirt) so eac
 
 Those values are for hair; lighter and heavier parts are on their own pages.
 
+## Template settings
+
+Starting points for common physics groups. **Default 1:1** is the base: the output follows the input one to one, and every other group can start from it. Pick a preset, copy the settings, and tune them to your model: every rig's deformers are a different size, so the same numbers never look identical twice.
+
+{{< physics-presets >}}
+
+The card follows the order of Cubism's physics settings window:
+
+1. **Input settings:** the range of the input. For **Position X** and **Angle**, set the **minimum**, **centre** and **maximum**.
+2. **Input:** the parameters that push the pendulum. Each has a **type** (Position X or Angle) and an **effectiveness**: how much it counts.
+3. **Physics model:** the pendulum chain. Pendulum 0 is the fixed root. Each pendulum after it has a **duration** (its length), **shaking** (how freely it swings), **reaction** (how quickly it responds; lower trails more) and **overall acceleration** (how fast it settles).
+4. **Output:** the parameter each pendulum drives, and how strongly the swing moves it (the **maximum**, or a scale).
+
 ## Small face physics
 
 Small physics on the face makes it feel soft and alive. Rig these after face movement and before hair (see [Order of work](/live2d/#work-order)):
@@ -49,6 +62,12 @@ Keep the ranges small. Face physics should be felt more than seen.
 - **Front and back desynced:** Duplicate the physics group front to back and make small manual adjustments. They should share the same physics group or have matching settings. Different Delay values between front and back reads as broken on head rotation.
 - **Hair barely moves:** Check Rig, then Physics
 - **Floaty in VTube Studio:** physics that looks right in the editor can be too floaty with real tracking at 60 fps. Always test in your tracking app.
+
+## Conditional physics
+
+Conditional physics only apply in a certain state: a jacket that swings only while it's toggled on, or hair that only moves once it's let down. A switch parameter decides which version of the part is active, and each version keeps its own physics. Vyris2D's tutorial walks through the whole setup: skinning, parameter transfer, the switch toggle, physics, fixing glue, blend shape weights and the VTube Studio setup. Their [study file](https://ko-fi.com/s/d7a3a957a6) is on Ko-fi.
+
+{{< video id="Dpo_e_T1Hok" title="How to Rig Conditional Physics in Live2D (The EASY Way)" author="Vyris2D" authorUrl="https://www.youtube.com/@Vyris2D" note="Switch toggle, physics setup, glue fix and blend shape weights, with a study file" >}}
 
 ## Going further
 

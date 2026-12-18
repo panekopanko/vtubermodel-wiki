@@ -99,6 +99,20 @@
     );
   });
 
+  // ── Physics presets: copy as text ───────────────────────────────────────
+  $$("[data-pp-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = $(".wiki-pp__text", btn.closest(".wiki-pp__card")).textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied";
+      } catch {
+        btn.textContent = "Copy failed";
+      }
+      setTimeout(() => (btn.textContent = "Copy settings"), 1500);
+    });
+  });
+
   // ── Blueprints: copy / download ──────────────────────────────────────────
   $$(".wiki-bp").forEach((bp) => {
     const json = () => $("code", bp).textContent;

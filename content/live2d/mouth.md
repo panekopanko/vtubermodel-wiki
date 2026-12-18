@@ -44,6 +44,10 @@ A real mouth pulls the whole face with it. Linking the face to the mouth is what
 
 **Mouth sideways:** when the mouth pulls to one side, the face follows. On that side the brow moves down and the skin under the eye squishes up; the other brow lifts slightly. This turns a plain sideways mouth into a smirk.
 
+**Template settings** for the mouth jiggle ([explained here](/live2d/physics/#template-settings)):
+
+{{< physics-presets only="mouth" >}}
+
 Drive these with parameter links or physics, not separate toggles, so they move together with tracking. Physics adds a little lag, which reads as softer. Keep the ranges small: the face should react, not dance. The cheeks and lower lids need their own layers: see [Art: Face & Head](/live2d/art/face/).
 
 ## Mouth opening: Japanese vs Western method

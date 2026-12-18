@@ -42,9 +42,31 @@ Hair sits at different depths around the head, so give it **parallax** on Angle 
 
 Name each deformer so you can find it again: `_XY` for head-follow, `_PH` for physics. See [Naming](/live2d/#naming).
 
+## Hair shadows
+
+Hair casts shadows on the face, and each piece of hair needs its own shadow so it can move with that piece. Draw each one as a Multiply layer in the full shape of the hair that casts it (see [Art: Hair](/live2d/art/hair/)).
+
+**Watch for doubled shadows.** Where two Multiply shadows overlap, they multiply twice and that spot goes darker than the rest. MosoUriya's tip shows how to fix it in three steps, so the shadows stay one even tone wherever they overlap.
+
+{{< video id="84hgNEqI_l0" title="Live2D Tips 01: fixing overlapping Multiply shadows in three steps" author="MosoUriya妄想販售屋" authorUrl="https://www.youtube.com/@mosouriya" note="Chinese. Separate hair shadows without doubling up where they overlap" >}}
+
 ## Physics
 
 Every hair group gets its own physics group with the head angles as inputs and one output per segment. General settings (pendulum, mobility, delay, influence root to tip) are on [Jiggle Physics](/live2d/physics/#settings).
+
+### One physics group per axis
+
+A clean way to organise hair physics is to give **every axis its own physics group**, instead of one group per hair piece that does everything:
+
+| Hair | Physics groups |
+|------|----------------|
+| **Front** | Front hair X, Front hair Y, Front hair Z |
+| **Side** | Side hair X, Side hair Y, Side hair Z |
+| **Back** | Back hair X, Back hair Y, Back hair Z, Back hair S |
+
+**X** is left/right sway, **Y** is up/down bounce, **Z** is depth, and **S** is how the back hair spreads and compresses. Each group gets only the inputs that suit its axis, for example head and body X for the X group, and head and body Y for the Y group. Because the axes are separate, you can tune the sway without touching the bounce, and find any setting by name.
+
+{{< video id="QtvzIUHGEOo" title="Hair physics: Live2D tutorial" author="sanvo" authorUrl="https://www.youtube.com/@sanvobun" note="Separates each axis of the hair into its own physics group" >}}
 
 ### Front hair parameters
 
@@ -64,6 +86,12 @@ Every hair group gets its own physics group with the head angles as inputs and o
 - **HairBack Y1–Y2 (up to Y3):** Vertical bounce. Short/medium hair: Y1–Y2. Long hair that hangs to the waist or lower: add Y3 for the trailing end movement.
 - **HairBack Z1:** Single depth param for the back, handles forward lean. Long hair may need Z1 only; the X/Y params carry most of the motion.
 - **HairBack S1–S2:** Scale/spread params: controls how the back hair fans out or compresses. S1 handles the overall spread on AngleX, S2 adds secondary compression for thick layered back hair.
+
+### Template settings
+
+Starting points to copy into Cubism, explained on [Jiggle Physics](/live2d/physics/#template-settings).
+
+{{< physics-presets only="hair-front,hair-side,hair-back" >}}
 
 ### By hair type
 

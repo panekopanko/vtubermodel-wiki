@@ -40,9 +40,22 @@ Clothing and accessories are **physics** and **toggles**: skirts and ribbons swi
 ## Drawing it
 
 - **Split a skirt into front, sides and back,** so each panel can swing on its own.
-- **Draw tails straight.** Bending a straight tail looks better than straightening a curved one.
 - **Draw what's underneath.** Anything that can move or toggle off needs complete art below it.
 - **Put each toggle in its own folder** at the top of the PSD, so the rigger can find it.
+
+## Tails
+
+```
+[Back]
+  Tail_Tip           a separate tip colour or tuft (optional)
+  Tail               drawn straight, one layer
+  Tail_Shadow        Multiply, where it passes behind the body
+```
+
+- **Draw it straight.** Bending a straight tail looks better than straightening a curved one, and the rigger can pose it any way.
+- **Draw the base hidden behind the body,** so no gap opens when it swings.
+- **One layer is enough** for most tails: the rigger meshes it densely along its length. Split off the tip only if it should move or change colour on its own.
+- **Leave room around it** on the canvas so it can swing without leaving the edge.
 
 ## Common mistakes
 
@@ -51,3 +64,4 @@ Clothing and accessories are **physics** and **toggles**: skirts and ribbons swi
 | Skirt as one layer | Swings as one stiff piece |
 | Nothing drawn under a toggle | A hole when it's switched off |
 | Accessory merged into hair or clothes | Can't have its own physics |
+| Tail drawn curled | Can't be straightened without stretching |

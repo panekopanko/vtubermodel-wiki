@@ -1,0 +1,602 @@
+[
+ {
+  "id": "default",
+  "group": "Default",
+  "name": "Default 1:1",
+  "feel": "Output follows input",
+  "note": "The base pendulum: the output follows the input one to one. Start every physics group from this, then tune it.",
+  "inputs": [
+   {
+    "param": "Input parameter",
+    "type": "Angle",
+    "weight": 100
+   }
+  ],
+  "points": [
+   {
+    "length": 10,
+    "mobility": 0.33,
+    "delay": 5.73,
+    "accel": 7.77
+   }
+  ],
+  "outputs": [
+   {
+    "param": "Output parameter",
+    "point": 1,
+    "max": 100
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    0,
+    25,
+    50
+   ]
+  }
+ },
+ {
+  "id": "hair-front",
+  "group": "Hair",
+  "name": "Front hair",
+  "feel": "Light, quick flick",
+  "note": "Bangs that react fast and settle fast. Use one group per side if the bangs are split.",
+  "inputs": [
+   {
+    "param": "ParamAngleX",
+    "type": "X",
+    "weight": 60
+   },
+   {
+    "param": "ParamAngleZ",
+    "type": "Angle",
+    "weight": 60
+   },
+   {
+    "param": "ParamBodyAngleX",
+    "type": "X",
+    "weight": 40
+   },
+   {
+    "param": "ParamBodyAngleZ",
+    "type": "Angle",
+    "weight": 40
+   }
+  ],
+  "points": [
+   {
+    "length": 3,
+    "mobility": 0.95,
+    "delay": 0.9,
+    "accel": 1.5
+   }
+  ],
+  "outputs": [
+   {
+    "param": "ParamHairFront",
+    "point": 1,
+    "type": "Angle",
+    "scale": 1.5
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    -10,
+    0,
+    10
+   ]
+  }
+ },
+ {
+  "id": "hair-side",
+  "group": "Hair",
+  "name": "Side hair",
+  "feel": "Sways, settles quickly",
+  "note": "Two points so the tip trails the root. Make a separate group for each side.",
+  "inputs": [
+   {
+    "param": "ParamAngleX",
+    "type": "X",
+    "weight": 60
+   },
+   {
+    "param": "ParamAngleZ",
+    "type": "Angle",
+    "weight": 60
+   },
+   {
+    "param": "ParamBodyAngleX",
+    "type": "X",
+    "weight": 40
+   },
+   {
+    "param": "ParamBodyAngleZ",
+    "type": "Angle",
+    "weight": 40
+   }
+  ],
+  "points": [
+   {
+    "length": 3,
+    "mobility": 0.95,
+    "delay": 0.85,
+    "accel": 1.5
+   },
+   {
+    "length": 4,
+    "mobility": 0.9,
+    "delay": 0.8,
+    "accel": 1.3
+   }
+  ],
+  "outputs": [
+   {
+    "param": "ParamHairSide1",
+    "point": 1,
+    "type": "Angle",
+    "scale": 1.3
+   },
+   {
+    "param": "ParamHairSide2",
+    "point": 2,
+    "type": "Angle",
+    "scale": 1.5
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    -10,
+    0,
+    10
+   ]
+  }
+ },
+ {
+  "id": "hair-back",
+  "group": "Hair",
+  "name": "Long back hair",
+  "feel": "Heavy, follows late",
+  "note": "Three points for hair past the shoulders. Lower delay further down the chain makes the ends trail.",
+  "inputs": [
+   {
+    "param": "ParamAngleX",
+    "type": "X",
+    "weight": 50
+   },
+   {
+    "param": "ParamAngleZ",
+    "type": "Angle",
+    "weight": 50
+   },
+   {
+    "param": "ParamBodyAngleX",
+    "type": "X",
+    "weight": 50
+   },
+   {
+    "param": "ParamBodyAngleZ",
+    "type": "Angle",
+    "weight": 50
+   }
+  ],
+  "points": [
+   {
+    "length": 3,
+    "mobility": 0.95,
+    "delay": 0.8,
+    "accel": 1.2
+   },
+   {
+    "length": 5,
+    "mobility": 0.9,
+    "delay": 0.7,
+    "accel": 1.1
+   },
+   {
+    "length": 5,
+    "mobility": 0.9,
+    "delay": 0.6,
+    "accel": 1.0
+   }
+  ],
+  "outputs": [
+   {
+    "param": "ParamHairBack1",
+    "point": 1,
+    "type": "Angle",
+    "scale": 1.2
+   },
+   {
+    "param": "ParamHairBack2",
+    "point": 2,
+    "type": "Angle",
+    "scale": 1.4
+   },
+   {
+    "param": "ParamHairBack3",
+    "point": 3,
+    "type": "Angle",
+    "scale": 1.6
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    -10,
+    0,
+    10
+   ]
+  }
+ },
+ {
+  "id": "ears",
+  "group": "Face",
+  "name": "Animal ears",
+  "feel": "Springy flick",
+  "note": "Short and snappy. For ears that react to your expression, see VBridger Cat Ears.",
+  "inputs": [
+   {
+    "param": "ParamAngleX",
+    "type": "X",
+    "weight": 40
+   },
+   {
+    "param": "ParamAngleY",
+    "type": "X",
+    "weight": 30
+   },
+   {
+    "param": "ParamAngleZ",
+    "type": "Angle",
+    "weight": 60
+   }
+  ],
+  "points": [
+   {
+    "length": 2,
+    "mobility": 0.95,
+    "delay": 0.95,
+    "accel": 1.8
+   }
+  ],
+  "outputs": [
+   {
+    "param": "ParamEarL",
+    "point": 1,
+    "type": "Angle",
+    "scale": 1.0
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    -10,
+    0,
+    10
+   ]
+  }
+ },
+ {
+  "id": "eye-highlight",
+  "group": "Face",
+  "name": "Eye highlights",
+  "feel": "Tiny wobble",
+  "note": "Mix several inputs so the highlights drift on their own. Keep the output scale low.",
+  "inputs": [
+   {
+    "param": "ParamAngleX",
+    "type": "X",
+    "weight": 40
+   },
+   {
+    "param": "ParamAngleY",
+    "type": "X",
+    "weight": 30
+   },
+   {
+    "param": "ParamEyeBallX",
+    "type": "X",
+    "weight": 30
+   },
+   {
+    "param": "ParamEyeLOpen",
+    "type": "X",
+    "weight": 20
+   }
+  ],
+  "points": [
+   {
+    "length": 1,
+    "mobility": 1.0,
+    "delay": 1.0,
+    "accel": 2.0
+   }
+  ],
+  "outputs": [
+   {
+    "param": "ParamEyeHighlightX",
+    "point": 1,
+    "type": "X",
+    "scale": 0.5
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    -10,
+    0,
+    10
+   ]
+  }
+ },
+ {
+  "id": "lashes",
+  "group": "Face",
+  "name": "Lash jiggle",
+  "feel": "One flick per blink",
+  "note": "Driven only by the eye opening, so the lashes bounce on every blink and then stop.",
+  "inputs": [
+   {
+    "param": "ParamEyeLOpen",
+    "type": "X",
+    "weight": 100
+   }
+  ],
+  "points": [
+   {
+    "length": 1,
+    "mobility": 0.95,
+    "delay": 1.0,
+    "accel": 2.0
+   }
+  ],
+  "outputs": [
+   {
+    "param": "ParamLashL",
+    "point": 1,
+    "type": "X",
+    "scale": 0.8
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    -10,
+    0,
+    10
+   ]
+  }
+ },
+ {
+  "id": "mouth",
+  "group": "Face",
+  "name": "Mouth jiggle",
+  "feel": "Bounce, then still",
+  "note": "Snappy enough that it doesn't wobble through every word.",
+  "inputs": [
+   {
+    "param": "ParamMouthOpenY",
+    "type": "X",
+    "weight": 100
+   }
+  ],
+  "points": [
+   {
+    "length": 1,
+    "mobility": 0.9,
+    "delay": 1.0,
+    "accel": 2.0
+   }
+  ],
+  "outputs": [
+   {
+    "param": "ParamMouthJiggle",
+    "point": 1,
+    "type": "X",
+    "scale": 0.6
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    -10,
+    0,
+    10
+   ]
+  }
+ },
+ {
+  "id": "chest",
+  "group": "Body",
+  "name": "Chest",
+  "feel": "Weighty bounce",
+  "note": "Body inputs only, so the head doesn't shake it. Make one group per side with slightly different delay so they move out of sync.",
+  "inputs": [
+   {
+    "param": "ParamBodyAngleY",
+    "type": "X",
+    "weight": 60
+   },
+   {
+    "param": "ParamBodyAngleX",
+    "type": "X",
+    "weight": 40
+   }
+  ],
+  "points": [
+   {
+    "length": 2,
+    "mobility": 0.9,
+    "delay": 0.7,
+    "accel": 1.2
+   }
+  ],
+  "outputs": [
+   {
+    "param": "ParamChestY",
+    "point": 1,
+    "type": "X",
+    "scale": 1.0
+   },
+   {
+    "param": "ParamChestX",
+    "point": 1,
+    "type": "X",
+    "scale": 0.6
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    -10,
+    0,
+    10
+   ]
+  }
+ },
+ {
+  "id": "skirt",
+  "group": "Body",
+  "name": "Skirt",
+  "feel": "Swish and trail",
+  "note": "Make one group per panel (front, sides, back). Mirror the back so it swings against the front.",
+  "inputs": [
+   {
+    "param": "ParamBodyAngleX",
+    "type": "X",
+    "weight": 60
+   },
+   {
+    "param": "ParamBodyAngleZ",
+    "type": "Angle",
+    "weight": 40
+   }
+  ],
+  "points": [
+   {
+    "length": 4,
+    "mobility": 0.9,
+    "delay": 0.7,
+    "accel": 1.2
+   },
+   {
+    "length": 4,
+    "mobility": 0.9,
+    "delay": 0.6,
+    "accel": 1.0
+   }
+  ],
+  "outputs": [
+   {
+    "param": "ParamSkirt1",
+    "point": 1,
+    "type": "Angle",
+    "scale": 1.2
+   },
+   {
+    "param": "ParamSkirt2",
+    "point": 2,
+    "type": "Angle",
+    "scale": 1.4
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    -10,
+    0,
+    10
+   ]
+  }
+ },
+ {
+  "id": "sleeve",
+  "group": "Body",
+  "name": "Sleeve",
+  "feel": "Loose flutter",
+  "note": "Use whatever actually moves the arm as the main input.",
+  "inputs": [
+   {
+    "param": "ParamArmLA",
+    "type": "Angle",
+    "weight": 70
+   },
+   {
+    "param": "ParamBodyAngleX",
+    "type": "X",
+    "weight": 30
+   }
+  ],
+  "points": [
+   {
+    "length": 3,
+    "mobility": 0.9,
+    "delay": 0.75,
+    "accel": 1.2
+   }
+  ],
+  "outputs": [
+   {
+    "param": "ParamSleeveL",
+    "point": 1,
+    "type": "Angle",
+    "scale": 1.2
+   }
+  ],
+  "norm": {
+   "position": [
+    -10,
+    0,
+    10
+   ],
+   "angle": [
+    -10,
+    0,
+    10
+   ]
+  }
+ }
+]

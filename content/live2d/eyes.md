@@ -45,6 +45,10 @@ Small motion that follows the tracking makes the eyes look wet, soft and alive. 
 
 **Smile pupils:** the mouth can drive the eyes too. Link MOUTH FORM to the same `PupilScale` parameter in the other direction, so smiling makes the pupils a little bigger: happy eyes look softer and warmer. Use physics (MOUTH FORM in, `PupilScale` out) so the change eases in rather than snapping with every word. Keep it subtle and positive only: a frown shouldn't shrink the pupils, or they'll flicker while you talk.
 
+**Template settings** for the highlights and lashes ([explained here](/live2d/physics/#template-settings)):
+
+{{< physics-presets only="eye-highlight,lashes" >}}
+
 Keep every range tiny. Eye physics should be felt, not seen, or the eyes look like they're vibrating. Settings in general: [Jiggle Physics](/live2d/physics/).
 
 ## Eye expressions

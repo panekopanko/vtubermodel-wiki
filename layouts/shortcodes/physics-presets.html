@@ -1,0 +1,104 @@
+{{- /* Physics preset viewer. Usage: {{< physics-presets >}} for all, or {{< physics-presets only="hair-front,hair-side" >}} */ -}}
+{{- $all := hugo.Data.physics_presets -}}
+{{- $sets := $all -}}
+{{- with .Get "only" }}{{ $ids := split . "," }}{{ $sets = where $all "id" "in" $ids }}{{ end -}}
+<div class="wiki-pp not-prose" data-tabs>
+  {{- if gt (len $sets) 1 }}
+  <div class="wiki-pp__bar" role="tablist">
+    {{- $last := "" }}
+    {{- range $i, $p := $sets }}
+      {{- if ne $p.group $last }}<span class="wiki-pp__grp">{{ $p.group }}</span>{{ $last = $p.group }}{{ end }}
+      <button type="button" role="tab" aria-selected="{{ cond (eq $i 0) "true" "false" }}" data-tab="{{ $p.id }}">{{ $p.name }}</button>
+    {{- end }}
+  </div>
+  {{- end }}
+  {{- range $i, $p := $sets }}
+  <section class="wiki-pp__card" role="tabpanel" data-panel="{{ $p.id }}"{{ if ne $i 0 }} hidden{{ end }}>
+    <div class="wiki-pp__preview" aria-hidden="true">
+      {{- $total := 0 }}{{ range $p.points }}{{ $total = add $total .length }}{{ end }}
+      {{- $dur := add 1.4 (mul 0.12 $total) }}
+      <svg viewBox="-60 -8 120 150" width="120" height="150">
+        <line class="wiki-pp__ceil" x1="-26" y1="0" x2="26" y2="0"/>
+        <circle class="wiki-pp__root" r="4"/>
+        {{- $px := div 120.0 (math.Max $total 6) }}
+        {{- range $k, $pt := $p.points }}
+        {{- $len := mul $pt.length $px }}
+        {{- $amp := add 4 (mul (mul $pt.mobility $pt.accel) (add 4 (mul $k 3))) }}
+        {{- $lag := add (mul (sub 1 $pt.delay) 0.8) (mul $k 0.1) }}
+        <g class="wiki-pp__swing" style="--amp:{{ $amp }}deg;--dur:{{ $dur }}s;--lag:{{ $lag }}s">
+          <line class="wiki-pp__seg" x1="0" y1="0" x2="0" y2="{{ $len }}"/>
+          <circle class="wiki-pp__pt" cy="{{ $len }}" r="{{ cond (eq (add $k 1) (len $p.points)) 6 4.5 }}"/>
+          <g transform="translate(0 {{ $len }})">
+        {{- end }}
+        {{- range $p.points }}</g></g>{{ end }}
+      </svg>
+      <span class="wiki-pp__feel">{{ $p.feel }}</span>
+    </div>
+    <div class="wiki-pp__body">
+      <header class="wiki-pp__head">
+        <h4>{{ $p.name }}</h4>
+        <button type="button" class="wiki-pp__copy" data-pp-copy>Copy settings</button>
+      </header>
+      {{ with $p.note }}<p class="wiki-pp__note">{{ . }}</p>{{ end }}
+      <ol class="wiki-pp__steps">
+        <li>
+          <h5><span>1</span>Input settings</h5>
+          <table class="wiki-pp__pts wiki-pp__normtbl">
+            <thead><tr><th></th><th>Min</th><th>Centre</th><th>Max</th></tr></thead>
+            <tbody>
+              <tr><td>Position X</td><td>{{ index $p.norm.position 0 }}</td><td>{{ index $p.norm.position 1 }}</td><td>{{ index $p.norm.position 2 }}</td></tr>
+              <tr><td>Angle</td><td>{{ index $p.norm.angle 0 }}</td><td>{{ index $p.norm.angle 1 }}</td><td>{{ index $p.norm.angle 2 }}</td></tr>
+            </tbody>
+          </table>
+        </li>
+        <li>
+          <h5><span>2</span>Input</h5>
+          <ul class="wiki-pp__inputs">
+            {{- range $p.inputs }}
+            <li><code>{{ .param }}</code><span class="wiki-pp__type">{{ cond (eq .type "X") "Position X" .type }}</span><span class="wiki-pp__bar-track"><span style="width:{{ .weight }}%"></span></span><b>{{ .weight }}%</b></li>
+            {{- end }}
+          </ul>
+          <p class="wiki-pp__hint">Parameter · type · effectiveness</p>
+        </li>
+        <li>
+          <h5><span>3</span>Physics model</h5>
+          <table class="wiki-pp__pts">
+            <thead><tr><th>Pendulum</th><th>Duration</th><th>Shaking</th><th>Reaction</th><th>Accel.</th></tr></thead>
+            <tbody>
+              <tr class="is-root"><td>0</td><td colspan="4">root, fixed</td></tr>
+              {{- range $k, $pt := $p.points }}
+              <tr><td>{{ add $k 1 }}</td><td>{{ $pt.length }}</td><td>{{ $pt.mobility }}</td><td>{{ $pt.delay }}</td><td>{{ $pt.accel }}</td></tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </li>
+        <li>
+          <h5><span>4</span>Output</h5>
+          <ul class="wiki-pp__outs">
+            {{- range $p.outputs }}
+            <li><code>{{ .param }}</code><span>pendulum {{ .point }}{{ with .type }} · {{ cond (eq . "X") "Position X" . }}{{ end }}{{ with .scale }} · ×{{ . }}{{ end }}{{ with .max }} · maximum {{ . }}{{ end }}</span></li>
+            {{- end }}
+          </ul>
+        </li>
+      </ol>
+<pre class="wiki-pp__text" hidden>{{ $p.name }} ({{ $p.feel }})
+1. Input settings
+  Position X  min {{ index $p.norm.position 0 }}  centre {{ index $p.norm.position 1 }}  max {{ index $p.norm.position 2 }}
+  Angle       min {{ index $p.norm.angle 0 }}  centre {{ index $p.norm.angle 1 }}  max {{ index $p.norm.angle 2 }}
+2. Input
+{{- range $p.inputs }}
+  {{ .param }}  type {{ cond (eq .type "X") "Position X" .type }}  effectiveness {{ .weight }}%
+{{- end }}
+3. Physics model (pendulum 0 is the fixed root)
+{{- range $k, $pt := $p.points }}
+  pendulum {{ add $k 1 }}  duration {{ $pt.length }}  shaking {{ $pt.mobility }}  reaction {{ $pt.delay }}  overall acceleration {{ $pt.accel }}
+{{- end }}
+4. Output
+{{- range $p.outputs }}
+  {{ .param }}  from pendulum {{ .point }}{{ with .type }}  type {{ cond (eq . "X") "Position X" . }}{{ end }}{{ with .scale }}  scale {{ . }}{{ end }}{{ with .max }}  maximum {{ . }}{{ end }}
+{{- end }}
+Source: vtubermodel.wiki/live2d/physics/ (starting point, tune to your model)</pre>
+    </div>
+  </section>
+  {{- end }}
+</div>

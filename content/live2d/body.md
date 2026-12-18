@@ -21,6 +21,10 @@ Body X drives the chain. Make torso, shoulders and pelvis output params with off
 - **Body Y (bounce):** ±0.5–1 for breathing, large negative values for landing a jump. Connect hair and chest physics.
 - **Body Z (lean):** usually the most visible motion. Drive Angle Z from it with a small multiplier so the head follows.
 
+**Make it look 3D.** When the body turns, deform it with perspective instead of sliding it flat: the near side widens, the far side narrows, and the shoulders, chest and waist curve around the turn.
+
+{{< video id="veayXrSj19A" title="Techniques for making a character look 3D" author="MosoUriya妄想販售屋" authorUrl="https://www.youtube.com/@mosouriya" note="Chinese. Highlights from a Live2D course livestream on giving body deformation depth" >}}
+
 ## Position and scale
 
 | Parameter | Use |
@@ -46,6 +50,8 @@ Arms in Live2D are driven by parameters, not physics. Physics is applied to slee
 
 {{< video id="BTYjaX8qRlw" title="Tips on how to create smooth arm physics in Live2D" author="Koumori's Workshop" authorUrl="https://www.youtube.com/@koumorisworkshop" note="Smooth arm physics, shown on a commissioned VTuber model" >}}
 
+
+{{< physics-presets only="sleeve" >}}
 
 - **Sleeve flutter:** Wide or flowing sleeves get a short Pendulum chain (2–3 segments) mapped to ArmL/ArmR input. Mobility 0.3–0.5, short Delay.
 - **Cuff accessories:** Wristbands, bangles and cuffs: Spring, 1–2 segments, Mobility 0.4, mapped to ArmLAngle.
