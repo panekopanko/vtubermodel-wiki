@@ -1,0 +1,121 @@
+VBridger Cat Ears: a guide from vtubermodel.wiki
+Web version: https://vtubermodel.wiki/live2d/cat-ears/ (more emotions: https://vtubermodel.wiki/live2d/vbridger-cat-ears/)
+Screenshots from the original guide are not included in this text version.
+Licensed CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+==============================================================
+
+VBridger Cat Ears!
+
+This isn't your run of the mill cat ears with physics, as it READS your expression and twists the ear like an actual cat!
+
+Firstly, I needed to know the dead basics on how the cat moves its ear based on expressions.  After a quick google search, I have determined 2 expressions that gives a lot of life to the ears, namely angry and fear/sad(in which case I just named this sad)
+
+The quick outline of what I did would be:
+
+1. create formulas in VBridger
+2. add tracking parameters in live2D cubism
+3. use the tracking parameters as inputs for the cat ear physics
+4. link the VBridger parameters to the tracking parameters in VTS
+
+
+== Creating Formulas in VBridger ==
+
+!! MAKE SURE YOU HAVE THE NVIDIA TRACKER BETA VERSION OF THE APP !!
+
+This can be accessed by right clicking VBridger in the library, selecting properties, and clicking the beta tab.  Select nvidia_tracker_beta from the drag-down and you are done!
+
+I chose Vbridger for the parameters instead of the usual physics settings because it has:
+
+* pre-made expressions that I just need to copy and paste
+* there is a handy function that I will make use to give hard values
+* My client already opted for a VBridger mouth already so why not lol
+
+Seeing the math can be intimidating, but if you break it down with concepts instead of panicking at the sight of numbers and letters together, it's rather straightforward!
+
+So to put it in words, what we want for the anger parameter, for example, is to:
+
+Give the number 1 if the brows are down, and the mouthSmile is close to 'u', or else give the number 0
+
+Looking at VBridger, we already can see that brows and mouthSmile are already present!  That is like 90% of what we need already!
+
+This is where we need a little brain juice.  We need to know what these VBridger parameters output.  We can do this by testing out the brow and mouthSmile values with Vbridger's debug mode, and doing the motion ourselves.
+
+By moving my brows IRL up or down, it is close to 0 if my brows are down, and 1 if they are up.  And by moving my mouth, the mouthSmile is close to 0 when frowning, and close to +1 when smiling.
+
+With these in mind we can determine that if BOTH these parameters are close to 0(frown + brows down).  What you need to do is basically add the two parameters!
+
+ANGRY = (COPY PASTE THE FORMULA FOR BROWS) + (COPY PASTE THE FORMULA FOR MOUTH SMILE)
+
+On the sad expression, we simply invert the brows formula, by subtracting brows from 1.
+
+SAD = (1 - (COPY PASTE THE FORMULA FOR BROWS)) + (COPY PASTE THE FORMULA FOR MOUTH SMILE)
+
+Do note that there are a gazillion ways to go about this, so it is ultimately up to you which values you choose if you want to create your own!
+
+This is not yet over though, because if we have multiple expressions, like sad, angry, happy... a number besides a hard 0 or 1 value will make the physics shake everywhere since there are a ton of values clashing with one another.
+
+We can limit the values to 1 or 0 only by making use of vbridger's approx() function.
+
+approx(A, B, DELTA)
+
+In a nutshell, if A is close enough to B, then we give the value 1, else, it gives the value 0.  The value on how close we want them to be is defined by the Delta.
+
+Refer to the formula above for the A,B, and Delta, here are some case examples
+
+Case 1:
+approx(8, 10, 5) → 1
+8 is close enough to 10 within the margin of 5
+
+Case 2:
+approx(0.5, 10, 5) → 0
+0.5 is NOT close enough to 10 within the margin of 5
+
+Case 3:
+approx(0.5 - 0.3, 0, 0.4) → 1
+0.5 - 0.3, which results to 0.2,  is close enough to 0 within the margin of 0.4.  Do note that instead of a single value, we can also use an equation.
+
+Now back to the angry and sad formula. What we basically want is that if the resulting angry or sad equation is within an acceptable threshold, we return 1!  You should see where this is coming.  In code, we basically do this:
+
+approx(ANGRY OR SAD FORMULA FROM A WHILE AGO, 0, 0.4)
+
+Do take note that the 0.4 of the threshold value may be fine tuned because my face is not the same as your face.  In conclusion, the complete code for anger and sad will be as follows:
+
+ANGER:
+approx((.5+(browOuterUp_R+browOuterUp_L-browDown_L-browDown_R)/4) + ((2-((mouthFrown_L+mouthFrown_R+mouthPucker)/1)+((mouthSmile_R+mouthSmile_L+((mouthDimple_L+mouthDimple_R)/2))/1))/4), 0, 0.4)
+
+SAD:
+approx(1 - (.5+(browOuterUp_R+browOuterUp_L-browDown_L-browDown_R)/4)  + ((2-((mouthFrown_L+mouthFrown_R+mouthPucker)/1)+((mouthSmile_R+mouthSmile_L+((mouthDimple_L+mouthDimple_R)/2))/1))/4), 0, 0.4)
+
+And in Vbridger, it should roughly look like this:
+
+Do take note of the changing values based on the face’s expressions.
+
+You can play around and make your own custom expression inputs by experimenting!
+
+== Add Tracking Parameters in Live2D Cubism ==
+
+Simply add in the parameters you made in VBridger as blank parameters.  Make sure the default values and range matches the ones you made in VBridger.  These will be used as physics inputs later on
+
+
+== Cat Ear Physics Group Setup ==
+
+I split each of the left and right ear params into:
+
+* earX1 (left/right): the twisting of the ear
+* earZ1 and earZ2 (left/right): the up and down ear motion
+
+Recalling the diagram of the cats, the earZ1 moves down when the cat is sad, and up when the cat is angry.  The ear X1 twists inwards in both cases when the cat is sad and angry.
+
+This is the input that I did for the ears Z1.  I made it so that the ears also are affected by physics and mouth movement, so you can see a bunch of tracking and mouth parameters.  In my case, I did not use the VBridger inputs on the earsZ1 because I wanted the non rounded values of the eyebrows instead.
+
+The earsX1 is a little bit more complicated.  I want to put angry or sad into 1 parameter, so I decided to make a physics setting that becomes 1 of angry OR sad is 1.
+
+This is my input and output settings for “Cat Ear X Expression”.  It’s basically outputted with a huge scale, meaning that even if one of the sad OR angry expression input is 1, the output of Cat Ear Expression X is also 1.  With this at hand, we can now use this as an input for the cat ear X1.
+
+We simply set the cat ear X expression as an input, and as a consequence, when either angry or sad is activated, the ear twists inward!
+
+== Linking the VBridger parameters to the tracking parameters in VTS ==
+
+Be sure to link the Vbridger parameters to the Tracking parameters we defined in live2D in VtubeStudio!
+
+After all this, the magic should happen!

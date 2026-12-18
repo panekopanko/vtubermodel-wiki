@@ -82,7 +82,7 @@ Lipsync expressions are driven by audio analysis or phoneme detection in the str
 
 Apps blend between these shapes in real time based on detected speech phonemes. The shapes don't need to be extreme: subtle movement often looks better than wide-open shapes.
 
-For ARKit/VBridger setups, the full 52-blendshape set replaces these five shapes with individual jaw, lip, cheek, and tongue shapes.
+For ARKit/VBridger setups, the full 52-blendshape set replaces these five shapes with individual jaw, lip, cheek, and tongue shapes. Sculpt them from the multi-angle reference videos on [miniface.org](https://miniface.org/).
 
 ---
 

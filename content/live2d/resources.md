@@ -11,7 +11,7 @@ weight: 450
 | [live2dnote.com](https://live2dnote.com/) | Unofficial community wiki: parameter specs, rigging guides |
 | [Character Design References](https://characterdesignreferences.com/) | Visual library for expression and pose reference |
 | [FACS Cheat Sheet](https://en.wikipedia.org/wiki/Facial_Action_Coding_System) | Facial Action Coding System: maps muscles to expressions |
-| [52 ARKit Blendshapes Guide](https://pooyadeperson.com/) | Full ARKit face tracking target reference |
+| [ARKit 52 Facial Blendshapes](https://miniface.org/) | Every ARKit shape with FACS, muscles and multi-angle reference videos |
 
 ## Art preparation guides
 

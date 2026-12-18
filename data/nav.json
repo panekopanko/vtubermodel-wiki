@@ -149,8 +149,38 @@
   "label": "Art Preparation",
   "items": [
    {
-    "label": "Art Separation Basics",
+    "label": "Overview",
     "path": "/live2d/art-separation/"
+   },
+   {
+    "heading": "Examples by part"
+   },
+   {
+    "label": "Eyes & Brows",
+    "path": "/live2d/art/eyes/"
+   },
+   {
+    "label": "Mouth",
+    "path": "/live2d/art/mouth/"
+   },
+   {
+    "label": "Face & Head",
+    "path": "/live2d/art/face/"
+   },
+   {
+    "label": "Hair",
+    "path": "/live2d/art/hair/"
+   },
+   {
+    "label": "Body & Arms",
+    "path": "/live2d/art/body/"
+   },
+   {
+    "label": "Clothing & Accessories",
+    "path": "/live2d/art/clothing/"
+   },
+   {
+    "heading": "PerfectSync & tools"
    },
    {
     "label": "Separation for PerfectSync",
@@ -179,24 +209,46 @@
     "path": "/live2d/"
    },
    {
-    "label": "Universal Parameters",
-    "path": "/live2d/universal-parameters/"
+    "heading": "Rig by part"
    },
    {
-    "label": "Face Parameters",
-    "path": "/live2d/face-parameters/"
+    "label": "Eyes & Brows",
+    "path": "/live2d/eyes/"
    },
    {
-    "label": "Head & Body Parameters",
-    "path": "/live2d/head-body-parameters/"
+    "label": "Mouth",
+    "path": "/live2d/mouth/"
    },
    {
-    "label": "Physics & Secondary Motion",
+    "label": "Head Turns",
+    "path": "/live2d/head-turns/"
+   },
+   {
+    "label": "Jiggle Physics",
     "path": "/live2d/physics/"
+   },
+   {
+    "label": "Hair",
+    "path": "/live2d/hair/"
+   },
+   {
+    "label": "Body & Arms",
+    "path": "/live2d/body/"
+   },
+   {
+    "label": "Chest",
+    "path": "/live2d/chest/"
+   },
+   {
+    "label": "Clothing & Accessories",
+    "path": "/live2d/clothing/"
    },
    {
     "label": "Augmented Physics",
     "path": "/live2d/augmented-physics/"
+   },
+   {
+    "heading": "Expressive tracking"
    },
    {
     "label": "ARKit 52 Blendshapes",
@@ -215,6 +267,13 @@
     "path": "/live2d/vbridger-cat-ears/"
    },
    {
+    "label": "VBridger Cat Ears",
+    "path": "/live2d/cat-ears/"
+   },
+   {
+    "heading": "Apps & reference"
+   },
+   {
     "label": "VTube Studio",
     "path": "/live2d/vtubestudio/"
    },
@@ -225,6 +284,10 @@
    {
     "label": "NizimaLIVE",
     "path": "/live2d/nizimalive/"
+   },
+   {
+    "label": "Parameter Reference",
+    "path": "/live2d/parameters/"
    },
    {
     "label": "Resources & Study Files",

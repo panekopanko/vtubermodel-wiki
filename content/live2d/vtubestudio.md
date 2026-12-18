@@ -30,6 +30,8 @@ Expressions are saved keyframe states of one or more parameters. You trigger the
 | **Transition time** | How long the model blends from current state to expression |
 | **Use fade** | Smooth interpolation on expression enter/exit |
 
+Fades are linear. For toggles that bounce into place (glasses dropping on, ears popping up), rig a [physics switch](/live2d/augmented-physics/#physics-switch-smooth-toggles) in Cubism.
+
 ---
 
 ## Twitch & YouTube integration

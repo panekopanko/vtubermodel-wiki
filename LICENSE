@@ -5,7 +5,7 @@ vtubermodel.wiki is licensed in three parts:
    layouts/, assets/js/, assets/css/, config/, Dockerfile, docker-compose.yml, nginx.conf
 
 2. Written content: Creative Commons Attribution-ShareAlike 4.0 International
-   Wiki pages and their data: content/ and data/
+   Wiki pages, their data and text downloads: content/, data/ and static/downloads/
    Full text in LICENSE-CONTENT, or https://creativecommons.org/licenses/by-sa/4.0/
    Attribution: "vtubermodel.wiki by panekopanko" with a link to https://vtubermodel.wiki/
 

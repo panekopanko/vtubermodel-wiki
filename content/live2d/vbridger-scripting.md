@@ -282,4 +282,4 @@ Vector mode lets you output spatial data for VMC-compatible 3D applications (War
 
 ## Worked examples
 
-See [Emotion Triggers](/live2d/vbridger-cat-ears/): auto-triggering expressions and physics from `approx()` and `if()` formulas.
+See [Emotion Triggers](/live2d/vbridger-cat-ears/): auto-triggering expressions and physics from `approx()` and `if()` formulas, plus an [accumulator](/live2d/vbridger-cat-ears/#gradual-build-up-the-accumulator) that builds an effect up over a few seconds and fades it out.

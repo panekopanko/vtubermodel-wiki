@@ -141,19 +141,36 @@
   "description": "Live2D project files made for learning. Open them in Cubism Editor to see how the rig is built.",
   "resources": [
    {
+    "title": "VBridger Cat Ears",
+    "author": "vtubermodel.wiki",
+    "url": "/downloads/vbridger-cat-ears.txt",
+    "type": "Download (.txt)",
+    "price": "Free",
+    "level": "Intermediate",
+    "color": "#d480ff",
+    "description": "Cat ears that read your expression and twist like a real cat's: VBridger approx() formulas for angry and sad, Cubism tracking parameters, the ear physics groups, and linking it all in VTube Studio. Web version: vtubermodel.wiki/live2d/cat-ears/",
+    "tags": [
+     "VBridger",
+     "Physics",
+     "Emotion triggers",
+     "Cat ears"
+    ]
+   },
+   {
     "title": "Hair Physics Example Project & Tutorial",
     "author": "Kuroama / Cozy Forge",
     "url": "https://kuroama-cozy-forge.itch.io/live2d-hair-physics-example-project-tutorial",
     "type": "Study file",
     "level": "Intermediate – Advanced",
     "color": "#d480ff",
-    "description": "The most thorough hair physics study resource available. Covers meshing, warp deformer hierarchy, rigging technique, and physics settings for two different hair types. Includes PSD files, example CMO3 files, and tutorial videos with English voiceover.",
+    "description": "The most thorough hair physics study file available. A full .cmo3 project plus a tutorial video with English voiceover: meshing, warp deformer hierarchy, rigging technique and physics settings for two hair types. For study, not as a template.",
     "tags": [
      "Hair",
      "Physics",
      "Deformers",
      "Meshing"
-    ]
+    ],
+    "price": "$60"
    },
    {
     "title": "Lean Example CMO3",
@@ -214,6 +231,22 @@
   "label": "Reference & documentation",
   "description": null,
   "resources": [
+   {
+    "title": "ARKit 52 Facial Blendshapes",
+    "author": "Pooya Moradi M. & Melinda Ozel",
+    "url": "https://miniface.org/",
+    "type": "Reference",
+    "price": "Free",
+    "level": null,
+    "color": "#d480ff",
+    "description": "The visual reference for all 52 ARKit blendshapes: FACS action units, muscle anatomy and multi-angle reference videos for each shape. For PerfectSync rigs in Live2D and blendshapes on 3D models.",
+    "tags": [
+     "ARKit",
+     "PerfectSync",
+     "Blendshapes",
+     "FACS"
+    ]
+   },
    {
     "title": "live2dnote",
     "author": "Community",

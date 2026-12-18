@@ -3,7 +3,7 @@ title: "Live2D Photoshop Scripts"
 description: "Photoshop scripts that speed up art separation and PSD preparation for Live2D Cubism."
 weight: 310
 ---
-Photoshop scripts that speed up separation and PSD prep for Live2D. PSD settings are on [Art Separation Basics](/live2d/art-separation/#psd-requirements). Convert to sRGB (Edit → Convert to Profile → sRGB IEC61966-2.1) **before** the final merge, or blend-mode layers may shift colour.
+Photoshop scripts that speed up separation and PSD prep for Live2D. PSD settings are on [Art Preparation](/live2d/art-separation/#psd-requirements). Convert to sRGB (Edit → Convert to Profile → sRGB IEC61966-2.1) **before** the final merge, or blend-mode layers may shift colour.
 
 ## Official scripts
 
@@ -34,10 +34,10 @@ Draw one side and let `l2r.jsx` or `mirror.jsx` build the other (see [Symmetry](
 ## Workflow
 
 ```
-1. Work in name_separation.psd (clipping and effects intact)
-2. Duplicate to name_import.psd
+1. Work in name_separation.psd (mirrored, clipping and effects intact)
+2. Art finished: duplicate to name_import.psd
 3. visibleonly.jsx        remove hidden layers
-4. Merge each part to one layer
+4. Bake layer styles, merge each part to one layer, final names
 5. Live2D_Cleaning.jsx    remove pixel dust
 6. Live2D_Preprocess.jsx  apply masks, remove paths
 7. Check: unique names, RGB 8-bit, sRGB

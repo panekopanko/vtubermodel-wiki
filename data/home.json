@@ -179,11 +179,35 @@
    "label": "Art Preparation",
    "path": "/live2d/art-separation/",
    "color": "#ff6eb4",
-   "description": "PSD layer separation, PerfectSync prep, underfill, and Photoshop scripts.",
+   "description": "What to cut for each part of the rig, with example layer trees, PSD settings and scripts.",
    "items": [
     {
-     "label": "Art Separation Basics",
+     "label": "Overview",
      "path": "/live2d/art-separation/"
+    },
+    {
+     "label": "Eyes & Brows",
+     "path": "/live2d/art/eyes/"
+    },
+    {
+     "label": "Mouth",
+     "path": "/live2d/art/mouth/"
+    },
+    {
+     "label": "Face & Head",
+     "path": "/live2d/art/face/"
+    },
+    {
+     "label": "Hair",
+     "path": "/live2d/art/hair/"
+    },
+    {
+     "label": "Body & Arms",
+     "path": "/live2d/art/body/"
+    },
+    {
+     "label": "Clothing & Accessories",
+     "path": "/live2d/art/clothing/"
     },
     {
      "label": "Separation for PerfectSync",
@@ -208,23 +232,47 @@
    "label": "Live2D Rigging",
    "path": "/live2d/",
    "color": "#ff9fd0",
-   "description": "Parameters, physics, ARKit blendshapes, PerfectSync, VBridger scripting.",
+   "description": "Rig part by part: eyes, mouth, head turns, hair, body, chest, clothing and physics. Then ARKit, VBridger and VTube Studio.",
    "items": [
     {
      "label": "Overview",
      "path": "/live2d/"
     },
     {
-     "label": "Universal Parameters",
-     "path": "/live2d/universal-parameters/"
+     "label": "Eyes & Brows",
+     "path": "/live2d/eyes/"
     },
     {
-     "label": "Face Parameters",
-     "path": "/live2d/face-parameters/"
+     "label": "Mouth",
+     "path": "/live2d/mouth/"
     },
     {
-     "label": "Head & Body Parameters",
-     "path": "/live2d/head-body-parameters/"
+     "label": "Head Turns",
+     "path": "/live2d/head-turns/"
+    },
+    {
+     "label": "Jiggle Physics",
+     "path": "/live2d/physics/"
+    },
+    {
+     "label": "Hair",
+     "path": "/live2d/hair/"
+    },
+    {
+     "label": "Body & Arms",
+     "path": "/live2d/body/"
+    },
+    {
+     "label": "Chest",
+     "path": "/live2d/chest/"
+    },
+    {
+     "label": "Clothing & Accessories",
+     "path": "/live2d/clothing/"
+    },
+    {
+     "label": "Augmented Physics",
+     "path": "/live2d/augmented-physics/"
     },
     {
      "label": "ARKit 52 Blendshapes",
@@ -240,18 +288,27 @@
     },
     {
      "label": "Emotion Triggers",
-     "path": "/live2d/vbridger-cat-ears/",
-     "description": "Auto-trigger expressions from your real face using approx() and if() formulas"
+     "path": "/live2d/vbridger-cat-ears/"
+    },
+    {
+     "label": "VBridger Cat Ears",
+     "path": "/live2d/cat-ears/"
+    },
+    {
+     "label": "VTube Studio",
+     "path": "/live2d/vtubestudio/"
     },
     {
      "label": "Vitamins",
-     "path": "/live2d/vitamins/",
-     "description": "Free VTube Studio plugin for JavaScript parameter scripting, alternative to VBridger Editor"
+     "path": "/live2d/vitamins/"
     },
     {
      "label": "NizimaLIVE",
-     "path": "/live2d/nizimalive/",
-     "description": "Official Live2D tracking app: standalone alternative to VTube Studio + VBridger"
+     "path": "/live2d/nizimalive/"
+    },
+    {
+     "label": "Parameter Reference",
+     "path": "/live2d/parameters/"
     },
     {
      "label": "Resources & Study Files",

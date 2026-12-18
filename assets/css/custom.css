@@ -181,6 +181,8 @@ html:not(.dark) { --wk-line: rgba(var(--color-secondary-500), 0.15); }
 .wiki-nav__group[open] summary::after { transform: rotate(90deg); }
 .wiki-nav__group summary:hover { background: rgba(var(--color-secondary-400), 0.08); }
 .wiki-nav__group ul { list-style: none; margin: 0.1rem 0 0.4rem 0.75rem; padding: 0 0 0 0.25rem; border-left: 1px solid var(--wk-line); }
+.wiki-nav__sub { margin: 0.7rem 0 0.2rem; padding: 0 0.6rem; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-muted); }
+.wiki-nav__sub:first-child { margin-top: 0.2rem; }
 
 /* ---------- Header & body ---------- */
 .wiki__head { margin-bottom: 1.5rem; }

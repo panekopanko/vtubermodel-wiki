@@ -6,7 +6,7 @@
   {{- with .path }}{{ if not (in $flat .) }}{{ $flat = $flat | append . }}{{ end }}{{ end -}}
   {{- $sec := .label -}}
   {{- range .items }}
-    {{- if not (in $flat .path) }}
+    {{- if and .path (not (in $flat .path)) }}
       {{- $flat = $flat | append .path -}}
       {{- $labels = merge $labels (dict .path (cond (eq .label "Overview") (printf "%s overview" $sec) .label)) -}}
     {{- end }}

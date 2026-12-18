@@ -1,10 +1,25 @@
 ---
-title: "Art Separation Basics"
-seoTitle: "Live2D Art Separation: Layer Structure for Rigging"
-description: "How to prepare art for Live2D rigging. Layer separation guide: what needs separating, naming conventions, common mistakes, and PSD structure."
+title: "Art Preparation"
+seoTitle: "Live2D Art Preparation: Separating a VTuber Model Part by Part"
+description: "Preparing art for Live2D: what to separate for each layer of the rig, examples by part, PSD settings, layer rules, naming and exporting."
 weight: 280
 ---
 Art separation splits a finished illustration into layers Live2D can move independently. It decides what the rigger can do: poor separation means missing features, not just extra work.
+
+## Cut for the four layers of the rig
+
+A rig is built in [four layers](/live2d/#the-four-layers-of-a-rig), and the art has to serve each one:
+
+| Rig layer | Parts | What the art needs |
+|-----------|-------|--------------------|
+| **1. Tracked movement** | Eyes, brows, mouth, face, ears | The most care. Every blink, word and turn shows these, so cut them cleanly and draw what's hidden |
+| **2. Secondary movement** | Neck, torso, arms, hands | Full joints and a tall neck, so nothing gaps when the body moves |
+| **3. Physics** | Hair, chest, clothing, accessories | Every clump or panel that should swing on its own layer, drawn in full |
+| **4. Toggles** | Expressions, outfits, props | One folder each, with complete art underneath |
+
+**Get the face right first.** If the eyes and mouth are cut badly, the rigger can't fix it, and the tracked movement everything else builds on will never look good.
+
+{{< hub "art-prep" >}}
 
 ## PSD requirements
 
@@ -21,11 +36,24 @@ At 1080p the head should be at least 1920 px wide. You can scale down later but 
 
 **Left and right are the model's**, not the viewer's: the side on your screen's left is the model's right. Name every layer this way.
 
+## Drawing, then exporting
+
+**Keep it mirrored until the end.** While you draw, keep symmetrical parts (eyes, brows, ears, hands, both sides of the outfit) as mirrored copies of one side. Every change then lands on both sides at once and the model stays balanced. Only break the symmetry, and add one-sided details like moles, a side part or different eye colours, once the art is finished. The [mirror scripts](/live2d/live2d-utils/#symmetry) keep linked parts in sync for you.
+
+**When the art is finished, export a new version** for Live2D. Keep the working file as it is, with its clipping layers, styles and notes, and save a separate import file:
+
+1. Save a copy: `name_separation.psd` → `name_import.psd` (version later ones as `name_import_t01.psd`).
+2. **Bake down layer styles.** Rasterize effects (Photoshop: Layer → Rasterize → Layer Style) and merge clipping layers and masks into their parts.
+3. **Bake down layer names.** Rename everything to its final name, remove notes and temporary names, and check that every name is unique. See [Live2D naming](/live2d/#naming).
+4. Import that file into Cubism.
+
+When the art changes later, edit the working file and export a fresh import file. Never paint into the import file.
+
 ## Layer rules
 
 - **Groups become Parts, layers become ArtMeshes.** Nest groups for nested parts.
 - **One moving part, one layer.** Cubism can't split a merged layer.
-- **Merge each part to one flat layer before import.** Cubism can't import clipping masks or effects. Keep a working file and import a merged copy: `name_separation.psd` → `name_import.psd` (version as `name_import_t01.psd`).
+- **Merge each part to one flat layer before import.** Cubism can't import clipping masks or effects. Import a baked copy, never your working file: see [Drawing, then exporting](#drawing-then-exporting).
 - **Unique names.** Duplicate names can silently delete layers.
 - **Hidden layers still import.** Delete what you don't want.
 - **Blend modes:** only Normal, Add (highlights, glow) and Multiply (shadows) work. Swap Screen, Overlay and others for these or merge them in. Layer masks must be merged. Opacity is kept and can be animated.
@@ -33,67 +61,40 @@ At 1080p the head should be at least 1920 px wide. You can scale down later but 
 
 ## Naming
 
-No spaces (`LEyeLineTop` or `L_Eye_Line_Top`), never `Layer 1`, and include the side. Use the form `[Side][Part][Number]`, e.g. `LForearm`, `FrontHairCenter`, `BackHairB`. Prefixes: `L`/`R`, `Mid`, `Upper`/`Lower`, `Front`/`Back`, `Inner`/`Outer`.
+No spaces, never `Layer 1`, and always include the side. Name the part first and put the side and type at the end: `Forearm_L`, `Hair_Front_Center`, `Eye_L_Ln`. Common suffixes are `_L`/`_R`, `_HL` (highlight), `_Ln` (line), `_Msk` (mask) and `_Fx` (effect). The full list, including deformer names, is in [Live2D naming](/live2d/#naming).
 
 ## Folder structure
 
 Group by body part, then side, then depth (front layers higher):
 
 ```
-[Front parts & expressions]  one subfolder per toggle
+[Toggle_*]          one folder per toggle, at the top
 [Head]
-  [FrontHair]  LBang, MidBang, RBang
-  [SideHair]   LSideHair, RSideHair
-  HairShading
-  LEyebrow, REyebrow
-  [LEye]  LHighlight, LPupil, LIris, LUpperLash, LSideLash, LLowerLash, LLid, LEyeWhite
-  [REye]  same as LEye
+  [Hair_Front]      Hair_Front_L, Hair_Front_Center, Hair_Front_R
+  [Hair_Side]       Hair_Side_L, Hair_Side_R
+  Brow_L, Brow_R
+  [Eye_L]           Eye_L_HL, Lash_Upper_L, Pupil_L, Iris_L, EyeWhite_L
+  [Eye_R]
   Nose
-  [Mouth] UpperLip, LowerLip, UpperTeeth, LowerTeeth, Tongue, InnerMouth
-  Blush, FaceBase, LEar, REar
-[Torso & Neck]  Outerwear, Chest, [Neck], BaseTorso, [TorsoBack]
-[LowerHalf]     Skirt, [LLeg], [RLeg]
-[Arms]          [LArm] LForearm, LHindArm, LHand / [RArm]
-[BackParts]     [BackHair] (each long strand), BackHairBase, Tail, Wings
+  [Mouth]           Lip_Upper_Ln, Lip_Lower_Ln, Teeth_Upper, Teeth_Lower, Tongue, Mouth_Interior
+  [Face]            Cheek_L, Cheek_R, Face_Ln, FaceBase, Ear_L, Ear_R
+[Arm_L]             Hand_L, Arm_Lower_L, Arm_Upper_L
+[Torso]             Outfit, Chest_L, Chest_R, Torso, Neck, Torso_Back
+[Arm_R]
+[Legs]              Skirt, Leg_L, Leg_R
+[Back]              Hair_Back_1, Hair_Back_2, Hair_Back_Base, Tail, Wing_L, Wing_R
 ```
+
+Each part page has a detailed example.
 
 Gap-filling layers go in their own group below the main parts (see [Back-face Fill](/live2d/backface-fill/)).
 
-## How much to separate
+## Common file mistakes
 
-| Tier | Face | Hair | Body | You get |
-|------|------|------|------|---------|
-| **Beginner** | Eye whites, irises, upper lashes, brows, upper and lower lip, mouth interior, face base | One layer each for front, side, back | Head and torso | Blink, mouth open, head tilt, basic hair physics |
-| **Medium** | Adds pupils, highlights, lower lashes, blush, nose, ears, mouth corners, teeth, jaw outline, neck | 4–6 layers, accessories separate | Torso, upper and lower arms, main outfit | Full face tracking, winks, all standard expressions, head XYZ, arm sway |
-| **Advanced** | Adds upper and lower eyelids, tongue, mouth backdrop, nostrils | 8–14+ layers, every clump that moves differently | Torso front and back, shoulders, hands (or fingers), every clothing layer and accessory | Smooth turns, full-body motion, layered hair and outfit physics, micro-expressions |
-
-For PerfectSync, the mouth needs more: see [Separation for PerfectSync](/live2d/vbridger-art-separation/).
-
-## Notes by area
-
-- **Eyes:** lashes, highlights, iris and pupil can be split further (separate highlights jiggle on blinks). Brows can sit above or below the hair.
-- **Mouth:** extend skin past the outer edges of both lips so they cover the inner mouth when it opens.
-- **Nose:** keep it mostly symmetrical. One that leans looks wrong on turns.
-- **Ears:** draw the whole ear even where the face covers it. Animal ears need front and back layers.
-- **Face base:** no hard shading (it stretches on turns). Keep soft blush on the base and strong blush on its own toggle layer. Separating the outline lets the chin line fade when looking up.
-- **Hairline:** add a thin "buzzcut" layer over the head so turns don't show bald spots.
-- **Hair:** draw every strand in full even where it's covered, or gaps appear when it moves. Long hair needs 6–12 layers. Hair resting on the shoulder goes in the torso folder. Separate highlights give a parallax effect.
-- **Shadows:** give each hard shadow its own Multiply layer, drawn in the full shape of what casts it. It can be clipped in Live2D. Soft shading can stay in the colour layer, but not at joints or on the face.
-- **Neck:** draw it tall, up to about nose height. The rigger can shorten it but can't add what isn't drawn.
-- **Arms:** forearm, upper arm and hand, with the joints fully drawn.
-- **Tails:** draw them straight. Bending a straight tail looks better than straightening a curved one.
-
-## Common mistakes
+Part-specific mistakes are on each part page.
 
 | Mistake | Result |
 |---------|--------|
-| Face merged with hair | They can't move separately |
-| Lashes merged with eye whites | No blink |
-| Both eyes on one layer | No wink |
-| Teeth merged with lips | Lips can't move without the teeth |
-| Hair as one layer | Moves as one rigid piece |
-| Short neck, no hairline layer | Gaps and bald spots on turns |
-| Hard shading on the face | Stretches on turns |
 | CMYK, unmerged clipping layers | Import fails |
 | Unsupported blend modes | Renders wrong |
 | Duplicate names | Layers silently deleted |

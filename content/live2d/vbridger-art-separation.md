@@ -3,7 +3,7 @@ title: "Art Separation for VBridger"
 description: "Standard Live2D art separation gets you a working model. VBridger art separation gets you a model that can use all 52 ARKit blendshapes: individual lip…"
 weight: 290
 ---
-Standard separation gets a working model. Separation for VBridger and PerfectSync lets the model use all 52 ARKit blendshapes: separate lip corners, lip halves, cheek puff, tongue and more. The difference is almost all in the mouth. Read [Art Separation Basics](/live2d/art-separation/) first.
+Standard separation gets a working model. Separation for VBridger and PerfectSync lets the model use all 52 ARKit blendshapes: separate lip corners, lip halves, cheek puff, tongue and more. The difference is almost all in the mouth. Read [Art Preparation](/live2d/art-separation/) first.
 
 A standard mouth (lips, teeth, tongue, interior) is enough for MouthOpenY and MouthForm. ARKit sends separate values for each lip corner and each half of each lip, plus rolling, puckering and funnelling, so each piece must move on its own.
 

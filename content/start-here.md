@@ -15,8 +15,8 @@ Pick the path that fits you. For quick answers, see the [FAQ](/tldr/).
 
 ## I want to learn to rig
 
-1. Prepare the PSD: [Art Separation Basics](/live2d/art-separation/), [Photoshop Scripts](/live2d/photoshop-scripts/).
-2. Learn parameters: [Universal](/live2d/universal-parameters/), [Face](/live2d/face-parameters/), [Head & Body](/live2d/head-body-parameters/).
+1. Prepare the PSD: [Art Preparation](/live2d/art-separation/), [Photoshop Scripts](/live2d/photoshop-scripts/).
+2. Rig part by part, starting from the [Live2D overview](/live2d/): [Eyes & Brows](/live2d/eyes/), [Mouth](/live2d/mouth/), [Head Turns](/live2d/head-turns/), [Hair](/live2d/hair/), [Body & Arms](/live2d/body/).
 3. Go further: [Back-face Fill](/live2d/backface-fill/), [PerfectSync](/live2d/perfectsync/), [ARKit 52](/live2d/arkit/).
 4. Test with tracking: [VBridger](/live2d/vbridger/), [Tuning Face Tracking](/tracking/tuning/).
 

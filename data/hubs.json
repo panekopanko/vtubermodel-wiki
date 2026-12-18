@@ -90,34 +90,90 @@
  ],
  "live2d": [
   {
-   "label": "Parameters",
-   "description": "What parameters a Live2D rig has and what they control.",
+   "label": "Rig by part",
+   "description": "Work through the model in this order, smallest parts first.",
    "items": [
     {
-     "label": "Universal Parameters",
-     "path": "/live2d/universal-parameters/",
-     "description": "Standard parameter names, IDs and ranges"
+     "label": "Eyes & Brows",
+     "path": "/live2d/eyes/",
+     "description": "Blinks, gaze, eye physics, expressions and toggles (angry, sad, dead, tears)"
     },
     {
-     "label": "Face Parameters",
-     "path": "/live2d/face-parameters/",
-     "description": "Eyes, brows, mouth and cheeks"
+     "label": "Mouth",
+     "path": "/live2d/mouth/",
+     "description": "Mouth shapes, visemes, jaw, Japanese vs Western opening"
     },
     {
-     "label": "Head & Body Parameters",
-     "path": "/live2d/head-body-parameters/",
-     "description": "Head rotation, body sway, breathing, arm and hand poses"
+     "label": "Head Turns",
+     "path": "/live2d/head-turns/",
+     "description": "Angle X/Y/Z, XY corners and linking the face to the head"
     },
+    {
+     "label": "Jiggle Physics",
+     "path": "/live2d/physics/",
+     "description": "How physics works, settings, eye, ear and mouth jiggle"
+    },
+    {
+     "label": "Hair",
+     "path": "/live2d/hair/",
+     "description": "Art, deformers, head-turn parallax and hair physics"
+    },
+    {
+     "label": "Body & Arms",
+     "path": "/live2d/body/",
+     "description": "Body sway, breathing, arms, hand poses and sleeves"
+    },
+    {
+     "label": "Chest",
+     "path": "/live2d/chest/",
+     "description": "The four bust parameters and settings by size"
+    },
+    {
+     "label": "Clothing & Accessories",
+     "path": "/live2d/clothing/",
+     "description": "Skirts, frills, fabric weight and accessories"
+    },
+    {
+     "label": "Augmented Physics",
+     "path": "/live2d/augmented-physics/",
+     "description": "Put the whole head on physics so everything moves as one"
+    }
+   ]
+  },
+  {
+   "label": "Expressive tracking",
+   "description": "More face shapes, and expressions driven by your real face.",
+   "items": [
     {
      "label": "ARKit 52 Blendshapes",
      "path": "/live2d/arkit/",
      "description": "All 52 ARKit shapes and what they do"
+    },
+    {
+     "label": "PerfectSync",
+     "path": "/live2d/perfectsync/",
+     "description": "Rigging all 52 ARKit blendshapes in Live2D"
+    },
+    {
+     "label": "VBridger Scripting & Editor",
+     "path": "/live2d/vbridger-scripting/",
+     "description": "Custom parameter formulas with examples"
+    },
+    {
+     "label": "Emotion Triggers",
+     "path": "/live2d/vbridger-cat-ears/",
+     "description": "Auto-trigger expressions from your real face using approx() and if() formulas"
+    },
+    {
+     "label": "VBridger Cat Ears",
+     "path": "/live2d/cat-ears/",
+     "description": "Ears that read your expression and twist like a real cat's"
     }
    ]
   },
   {
    "label": "Tracking apps",
-   "description": "Software that sends face tracking data to your Live2D model.",
+   "description": "Where the rig gets used.",
    "items": [
     {
      "label": "Face Tracking Comparison",
@@ -152,34 +208,14 @@
    ]
   },
   {
-   "label": "Advanced rigging",
-   "description": "Physics, PerfectSync, scripting, and expression automation.",
+   "label": "Reference",
+   "description": null,
    "items": [
     {
-     "label": "Physics & Secondary Motion",
-     "path": "/live2d/physics/",
-     "description": "Hair, bust, clothing and arm physics settings"
+     "label": "Parameter Reference",
+     "path": "/live2d/parameters/",
+     "description": "Every standard and face parameter by tracking app"
     },
-    {
-     "label": "PerfectSync",
-     "path": "/live2d/perfectsync/",
-     "description": "Rigging all 52 ARKit blendshapes in Live2D"
-    },
-    {
-     "label": "VBridger Scripting & Editor",
-     "path": "/live2d/vbridger-scripting/",
-     "description": "Custom parameter formulas with examples"
-    },
-    {
-     "label": "Emotion Triggers",
-     "path": "/live2d/vbridger-cat-ears/",
-     "description": "Auto-trigger expressions from your real face using approx() and if() formulas"
-    }
-   ]
-  },
-  {
-   "label": "Resources",
-   "items": [
     {
      "label": "Resources & Tools",
      "path": "/live2d/resources/",
@@ -434,6 +470,70 @@
      "label": "PNGtuber",
      "path": "/pngtuber/",
      "description": "Static or animated PNG that reacts to your mic. Minimal setup, very low hardware requirements."
+    }
+   ]
+  }
+ ],
+ "art-prep": [
+  {
+   "label": "Examples by part",
+   "description": "An example layer tree for each part, how much to separate, and what goes wrong.",
+   "items": [
+    {
+     "label": "Eyes & Brows",
+     "path": "/live2d/art/eyes/",
+     "description": "Whites, irises, lashes, highlights and brows"
+    },
+    {
+     "label": "Mouth",
+     "path": "/live2d/art/mouth/",
+     "description": "Lips, teeth, tongue and the mouth interior"
+    },
+    {
+     "label": "Face & Head",
+     "path": "/live2d/art/face/",
+     "description": "Face base, outline, nose, cheeks, ears and hairline"
+    },
+    {
+     "label": "Hair",
+     "path": "/live2d/art/hair/",
+     "description": "Front, side and back clumps, highlights and shadows"
+    },
+    {
+     "label": "Body & Arms",
+     "path": "/live2d/art/body/",
+     "description": "Neck, torso, chest, arms, hands and legs"
+    },
+    {
+     "label": "Clothing & Accessories",
+     "path": "/live2d/art/clothing/",
+     "description": "Skirts, frills, ribbons, tails and toggles"
+    }
+   ]
+  },
+  {
+   "label": "PerfectSync & tools",
+   "description": null,
+   "items": [
+    {
+     "label": "Separation for PerfectSync",
+     "path": "/live2d/vbridger-art-separation/",
+     "description": "The extra mouth cuts for all 52 ARKit shapes"
+    },
+    {
+     "label": "Back-face Fill (Underfill)",
+     "path": "/live2d/backface-fill/",
+     "description": "Flat fills that hide gaps on head turns"
+    },
+    {
+     "label": "Photoshop Scripts",
+     "path": "/live2d/photoshop-scripts/",
+     "description": "Official Live2D scripts and the Material Separation panel"
+    },
+    {
+     "label": "live2d-utils Scripts",
+     "path": "/live2d/live2d-utils/",
+     "description": "Split, mirror and recolour parts from layer names"
     }
    ]
   }

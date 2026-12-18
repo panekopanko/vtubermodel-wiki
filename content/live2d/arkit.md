@@ -4,7 +4,7 @@ seoTitle: "ARKit 52 Blendshapes: Live2D Face Tracking Reference"
 description: "Complete ARKit 52 blendshape reference for Live2D: all face tracking targets with FACS muscle anatomy and Live2D parameter mapping."
 weight: 380
 ---
-An iPhone's TrueDepth camera outputs 52 facial blendshapes, each from 0.0 (neutral) to 1.0 (full). Each maps to FACS action units and specific muscles. Source: [Ultimate Guide to ARKit 52 Blendshapes](https://pooyadeperson.com/portfolio-item/the-ultimate-guide-to-creating-arkits-52-facial-blendshapes/) by Pooya Deperson and Melinda Ozel.
+An iPhone's TrueDepth camera outputs 52 facial blendshapes, each from 0.0 (neutral) to 1.0 (full). Each maps to FACS action units and specific muscles. Source: [ARKit 52 Facial Blendshapes](https://miniface.org/) by Pooya Moradi M. and Melinda Ozel. Open it next to this page while rigging: every shape has muscle anatomy and multi-angle reference videos, which show the movement far better than a table.
 
 ## Brows (5)
 

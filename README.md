@@ -61,7 +61,7 @@ The previous version of the site served `/live2d/perfectsync`; Hugo serves `/liv
 ## License
 
 - **Code** (layouts, shortcodes, scripts, styles, config): [MIT](LICENSE)
-- **Written content** (`content/`, `data/`): [CC BY-SA 4.0](LICENSE-CONTENT). Reuse and adapt it, credit "vtubermodel.wiki by panekopanko" with a link, and share changes under the same license.
+- **Written content** (`content/`, `data/`, `static/downloads/`): [CC BY-SA 4.0](LICENSE-CONTENT). Reuse and adapt it, credit "vtubermodel.wiki by panekopanko" with a link, and share changes under the same license.
 - **Artwork** (`assets/img/`, `static/live2dgifs/`, logos and icons): all rights reserved.
 
 See [LICENSE](LICENSE) for details. The Blowfish theme has its own MIT license.

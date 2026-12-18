@@ -6,6 +6,8 @@ weight: 390
 ---
 PerfectSync is a rigging standard where a Live2D model implements all 52 ARKit blendshapes as individual parameters. A model rigged for PerfectSync uses every muscle-level input from ARKit: giving the most expressive, accurate face tracking possible.
 
+What each shape should look like: the [ARKit 52 Blendshapes](/live2d/arkit/) table here, and the reference videos on [miniface.org](https://miniface.org/).
+
 ## Standard vs PerfectSync
 
 | | Standard Rig | PerfectSync Rig |

@@ -10,7 +10,11 @@
         <summary>{{ .label }}</summary>
         <ul>
           {{- range .items }}
+          {{- if .heading }}
+          <li class="wiki-nav__sub">{{ .heading }}</li>
+          {{- else }}
           <li><a href="{{ .path }}"{{ if eq .path $cur }} class="is-active" aria-current="page"{{ end }}>{{ .label }}</a></li>
+          {{- end }}
           {{- end }}
         </ul>
       </details>

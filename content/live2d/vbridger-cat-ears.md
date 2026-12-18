@@ -6,6 +6,8 @@ weight: 410
 ---
 VBridger's Editor DLC lets you detect when you're making a specific face and output a clean **0 or 1** signal, which you can use to auto-trigger a Live2D expression, drive physics, or control any parameter in VTube Studio.
 
+> **Full example:** [VBridger Cat Ears](/live2d/cat-ears/), ears that read your expression and twist like a real cat's, step by step.
+
 This page covers how to build those detection formulas and wire them into VTS expressions or physics.
 
 Original technique by [ButzYung](https://github.com/ButzYung).
@@ -199,7 +201,7 @@ Now when your formula outputs 1, VTS fires the expression automatically.
 
 ### As a physics input (e.g. cat ears)
 
-Create the parameter in Live2D Cubism as a blank tracking parameter (range 0–1, no keyframes), then assign it as an input to your physics group. See [VBridger Expression-Driven Cat Ears](/live2d/vbridger-cat-ears/) for a full walkthrough of this specific use case.
+Create the parameter in Live2D Cubism as a blank tracking parameter (range 0–1, no keyframes), then assign it as an input to your physics group. See [VBridger Cat Ears](/live2d/cat-ears/) for a full walkthrough of this specific use case.
 
 ### Linking in VTS
 
@@ -219,6 +221,48 @@ if(ANGRY > 0.5 || SAD > 0.5, 1, 0)
 Or in a physics group, input both ANGRY and SAD with a very high scale, so that if either is 1, the combined output saturates to 1.
 
 ---
+
+## Gradual build-up: the accumulator
+
+The triggers above snap straight to 0 or 1. For an effect that **builds up** while you hold an expression (anger slowly rising, a blush spreading) and **fades** when you stop, use an accumulator. This technique and its formulas are by [KuronikaNoir](https://x.com/KuronikaNoir/status/2133778109044507077?s=20).
+
+The idea:
+
+1. A **trigger** starts the build-up.
+2. While it's held, the value **accelerates** towards 1.
+3. When it's released, the value **falls back**, a little faster.
+
+Make three output parameters:
+
+**IsFrown** (min / default / max: `0, 0, 1`), the trigger:
+
+```
+if(MouthSmile < 0.3, 1, 0)
+```
+
+**AngryROG** (min / default / max: `-1, 0, 1`), the rate of growth per update. The minimum **must be -1**, or the value can never go down.
+
+```
+if(IsFrown,
+   (AngryAccumulator + 1 / (exp(3) - 1)) * (exp(3 / 180) - 1),
+   (AngryAccumulator + 1 / (exp(3) - 1)) * (exp(-3 / 120) - 1))
+```
+
+**AngryAccumulator** (min / default / max: `0, 0, 1`), the value you use:
+
+```
+clamp(AngryAccumulator + AngryROG, 0, 1)
+```
+
+Then bind the parameters you want to control (an anger overlay, a vein, shaking, cat ears) to **AngryAccumulator** in VTube Studio.
+
+**How it works:** AngryAccumulator reads its own previous value and adds AngryROG every update. Rising, each update multiplies it (plus a small offset) by `exp(3/180)`, which is exponential growth: slow at first, then faster. It reaches exactly 1 after **180 updates, about 3 seconds** at VBridger's ~60 updates per second. Falling, each update multiplies by `exp(-3/120)`, reaching exactly 0 after **120 updates, about 2 seconds**.
+
+**Make it your own:**
+
+- **Change the trigger.** `MouthSmile < 0.3` fires whenever you're not smiling. For real anger, use the [ANGRY](#angry) formula from this page as the trigger instead.
+- **Change the timing.** Replace `180` with the rise time in seconds × 60, and `120` with the fall time × 60.
+- **Rename for other effects.** The same three parameters work for any build-up: `IsBlushing`, `BlushROG`, `BlushAccumulator`.
 
 ## Building your own formula
 
